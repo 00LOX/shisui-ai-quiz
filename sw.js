@@ -1,4 +1,4 @@
-const name='shisui-'+self.registration.scope+'-ppt10-v2', files=['index.html','180.png','192.png','512.png','manifest.webmanifest']
+const name='shisui-'+self.registration.scope+'-focus14-v3', files=['index.html','180.png','192.png','512.png','manifest.webmanifest']
 self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{

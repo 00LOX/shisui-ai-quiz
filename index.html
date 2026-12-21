@@ -35,8 +35,8 @@ themeBtn.onclick=()=>{store.studyTheme=document.documentElement.classList.toggle
 paintTheme()
 </script></header>
 <noscript>请用支持 JavaScript 的浏览器或 HTML 查看器打开，文件预览不能答题。</noscript><small id=notice>离线版 · 记录仅保存在本机</small><div id=offline style="font-size:14px;margin-bottom:12px" role=status>正在准备离线题库…</div><main hidden id=home><div class=stats id=stats></div>
-<nav><select id=mode><option value=exam>模拟考试 · 140 题</option><option value=all>全部题库</option><option value=new>未做题</option><option value=err>错题重练</option><option value=1>第 1 章</option><option value=2>第 2 章</option><option value=3>第 3 章</option><option value=4>第 4 章</option><option value=5>第 5 章</option><option value=6>第 6 章</option></select><select id=kind><option value=-1>全部题型</option><option value=0>单选题</option><option value=1>多选题</option><option value=2>判断题</option></select><button id=setup>章节权重</button><button id=reset>换一组</button></nav>
-<div id=bar hidden style="position:sticky;top:0;background:#f6f7f2;padding:8px 0" class=row><strong id=time></strong>140 题 · 100 分<button id=hand>交卷</button></div><article id=card></article><footer>数字键选项 · 空格确认 / 下一题 · 手机点按操作<br>模拟按分值分配：判断 20%，单选与多选合计 80%</footer></main>
+<nav><select id=mode><option value=exam>模拟考试 · 140 题</option><option value=focus>重点刷题 · 第 1＋4 章</option><option value=all>全部题库</option><option value=new>未做题</option><option value=err>错题重练</option><option value=1>第 1 章</option><option value=2>第 2 章</option><option value=3>第 3 章</option><option value=4>第 4 章</option><option value=5>第 5 章</option><option value=6>第 6 章</option></select><select id=kind><option value=-1>全部题型</option><option value=0>单选题</option><option value=1>多选题</option><option value=2>判断题</option></select><button id=setup>章节权重</button><button id=reset>换一组</button></nav>
+<div id=bar hidden style="position:sticky;top:0;background:#f6f7f2;padding:8px 0" class=row><strong id=time></strong>140 题 · 100 分<button id=hand>交卷</button></div><div id=priority hidden class=tip></div><article id=card></article><footer>数字键选项 · 空格确认 / 下一题 · 手机点按操作<br>模拟按分值分配：判断 20%，单选与多选合计 80%</footer></main>
 <dialog id=dlg></dialog>
 <script>
 const $=s=>document.getElementById(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),letters='ABCDEFGHIJ',types=['单选','多选','判断'],key='studyPin'
@@ -61,9 +61,37 @@ function tick(){if(!end)return;let n=Math.max(0,Math.ceil((end-Date.now())/1000)
 setInterval(tick,250)
 $('hand').onclick=()=>{if(!busy&&confirm('确认交卷？未答题计 0 分。')&&end)finish()}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function stats(){let n=Object.keys(S).length,m=Object.values(S).filter(x=>!x).length;$('stats').innerHTML='已练 <b>'+n+'</b> / '+B.length+'　错题 <b>'+m+'</b>　正确率 '+(n?Math.round(100*(n-m)/n)+'%':'—')}
+function focusPool(){
+ const k=+$('kind').value
+ return B.map((_,i)=>i).filter(i=>[1,4].includes(+B[i].c)&&(k<0||B[i].t===k))
+}
+function focusBatch(){
+ const pool=focusPool()
+ function mix(items){
+  let a=shuffle(items.filter(i=>B[i].c==1)),b=shuffle(items.filter(i=>B[i].c==4)),out=[]
+  if(Math.random()<.5)[a,b]=[b,a]
+  while(a.length||b.length){if(a.length)out.push(a.pop());if(b.length)out.push(b.pop())}
+  return out
+ }
+ let fresh=mix(pool.filter(i=>S[i]==null)),wrong=mix(pool.filter(i=>S[i]===0)),out=[]
+ if(!fresh.length&&!wrong.length)return mix(pool).slice(0,20)
+ while(out.length<20&&(fresh.length||wrong.length)){
+  let q=(out.length%3===2&&wrong.length)||!fresh.length?wrong:fresh
+  out.push(q.shift())
+ }
+ return out
+}
+function stats(){
+ const focus=$('mode').value==='focus'
+ $('priority').hidden=!focus
+ if(focus){
+ let pool=focusPool(),fresh=pool.filter(i=>S[i]==null).length,wrong=pool.filter(i=>S[i]===0).length
+ $('priority').innerHTML='<b>第 1＋4 章 · '+pool.length+' 题</b>　未做 '+fresh+'　错题 '+wrong+'<br><small>'+(fresh+wrong?'每组最多 20 题 · 两道新题穿插一道错题':'优先题已清空 · 可随机复习')+'</small>'
+ }
+let n=Object.keys(S).length,m=Object.values(S).filter(x=>!x).length;$('stats').innerHTML='已练 <b>'+n+'</b> / '+B.length+'　错题 <b>'+m+'</b>　正确率 '+(n?Math.round(100*(n-m)/n)+'%':'—')}
 function start(){let mode=$('mode').value,k=+$('kind').value;pos=score=0;sel='';done=false;let all=B.map((_,i)=>i),exam=mode=='exam';$('kind').hidden=exam;$('setup').hidden=!exam
 end=0;examOn=exam;ids=[];attempt=0;counts=[0,0,0];$('bar').hidden=true
+if(mode==='focus')stats()
 if(exam){
 stats();$('card').innerHTML='<span class=pill>人工智能通识 · '+(isPPT()?'按 PPT 分值组卷':'自定义随机组卷')+'</span><h2>模拟考试</h2><strong>140 题　100 分　60 分钟</strong><div class=tip>单选　80 题 × 0.5 分 = 40 分<br>多选　20 题 × 2 分 = 40 分<br>判断　40 题 × 0.5 分 = 20 分</div><small>'+(isPPT()?'<b>第 1–6 章分值：26 / 8 / 15 / 26 / 14 / 11</b><br>第 1、4 章共 52 分。<br>':'')+'题型数量和单题分值为模拟设置。多选全对才得分，确认后显示解析。到时自动交卷，刷新或切换模式会重置本卷。</small><p><button id=begin class=main>开始考试</button></p>'
 $('begin').onclick=()=>{
@@ -93,10 +121,10 @@ seen.add(key);out.push(id);n--
 }}
 ids=out;end=Date.now()+3600000;$('bar').hidden=false;tick();render()}
 return}
-ids=exam?[]:shuffle(all.filter(i=>(k<0||B[i].t==k)&&(mode=='all'||mode==B[i].c||mode=='new'&&S[i]==null||mode=='err'&&S[i]===0)));render()}
+ids=mode==="focus"?focusBatch():exam?[]:shuffle(all.filter(i=>(k<0||B[i].t==k)&&(mode=='all'||mode==B[i].c||mode=='new'&&S[i]==null||mode=='err'&&S[i]===0)));render()}
 for(let e of ['mode','kind'])$(e).onchange=()=>{$(e).blur();start()}
 $('reset').onclick=start
-function render(){stats();let x=B[ids[pos]],card=$('card');if(!x){card.innerHTML='<h2>'+(ids.length?'本轮答对 '+score+' / '+ids.length:'当前没有符合条件的题目')+'</h2><button class=main onclick="start()">重新抽题</button>';return}
+function render(){stats();let x=B[ids[pos]],card=$('card');if(!x){card.innerHTML='<h2>'+(ids.length?'本轮答对 '+score+' / '+ids.length:'当前没有符合条件的题目')+'</h2><button class=main onclick="start()">'+($('mode').value==='focus'?'下一组重点题':'重新抽题')+'</button>';return}
 let correct=sel==x.a
 card.innerHTML='<div class=row><span class=pill>第 '+x.c+' 章 · '+types[x.t]+(end?' · '+points[x.t]+' 分':'')+'</span><small>'+(pos+1)+' / '+ids.length+'</small></div><progress max='+ids.length+' value='+(pos+Number(done))+'></progress><h2>'+esc(x.q)+'</h2>'+x.o.map((v,i)=>{let l=letters[i],picked=sel.includes(l);return '<button aria-pressed="'+picked+'" class="opt '+(done?x.a.includes(l)?'good':picked?'bad':'':picked?'on':'')+'" onclick="pick('+i+')"><b>'+l+'</b>'+esc(v)+'</button>'}).join('')+(done?'<div class=tip><strong class="'+(correct?'hit':'miss')+'" style="color:'+(correct?'#13654e':'#ac422f')+'">'+(correct?'答对了':'答错了')+'</strong>　正确答案：'+(x.t==2?x.o[letters.indexOf(x.a)]:x.a)+'<br>'+esc(x.e||hint(x))+'</div>':'')+'<div class="row actions" style="margin-top:24px"><small>'+(done?'本轮已答对 '+score+' 题':x.t==1?'可选多项，全部选对才得分':'请选择一项')+'</small><button class=main id=go '+(!sel?'disabled':'')+' onclick="submitQ()">'+(done?pos+1==ids.length?'查看结果':'下一题 →':'确认答案')+'</button></div>'}
 function pick(i){let x=B[ids[pos]],l=letters[i];if(!x||done||busy||i>=x.o.length)return;sel=x.t!=1?l:sel.includes(l)?sel.replace(l,''):[...sel,l].sort().join('');render()}
