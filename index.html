@@ -40,15 +40,17 @@ paintTheme()
 <dialog id=dlg></dialog>
 <script>
 const $=s=>document.getElementById(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),letters='ABCDEFGHIJ',types=['单选','多选','判断'],key='studyPin'
-let B,S,ids=[],pos=0,sel='',done=false,busy=false,score=0,w=JSON.parse(store.weights||'[1,1,1,1]'),info
+let B,S,ids=[],pos=0,sel='',done=false,busy=false,score=0,w=[26,8,15,26,14,11],info
 async function api(data){
 let status=JSON.parse(store.aiRecords||'{}')
 if(data.id!==undefined){status[data.id]=Number(data.answer===B[data.id].a);store.aiRecords=JSON.stringify(status)}
 return {status}}
 function modal(html){$('dlg').innerHTML=html+'<p><button onclick="this.closest(\'dialog\').close()">关闭</button></p>';$('dlg').showModal()}
-$('setup').onclick=()=>modal('<strong>模拟练习 · 章节相对权重</strong><p>未找到官方比例，默认等权。填 2 表示抽中机会约为 1 的两倍，0 表示不抽。</p>'+w.map((v,i)=>'<p class=row>第 '+(1+i)+' 章<input type=number min=0 max=100 value='+v+'></p>').join('')+'<button class=main onclick="save()">保存并重新组题</button>')
-function save(){let a=Array.from(document.querySelectorAll('dialog input'),x=>+x.value);if(!a.some(Boolean)||a.some(v=>v<0||v>100))return alert('请填写 0–100，至少一章大于 0');store.weights=JSON.stringify(w=a);$('dlg').close();$('mode').value='exam';start()}
-if(w.length===4)w.unshift(1,1)
+$('setup').onclick=()=>modal('<strong>模拟练习 · 章节相对权重</strong><p>先导知识 PPT 第 10 页：六章依次占 26、8、15、26、14、11 分。自定义仅按相对权重随机抽取，本次打开有效。</p>'+w.map((v,i)=>'<p class=row>第 '+(1+i)+' 章<input type=number min=0 max=100 value='+v+'></p>').join('')+'<button class=main onclick="save()">保存并重新组题</button> <button onclick="restorePPT()">恢复课件分值</button>')
+function restorePPT(){w=official.slice();$('dlg').close();start()}
+function save(){let a=Array.from(document.querySelectorAll('dialog input'),x=>+x.value);if(!a.some(Boolean)||a.some(v=>v<0||v>100))return alert('请填写 0–100，至少一章大于 0');w=a;$('dlg').close();$('mode').value='exam';start()}
+const official=[26,8,15,26,14,11],quota=[[22,5,12,21,10,10],[5,2,3,5,3,2],[10,3,6,11,6,4]]
+function isPPT(){return w.join()==official.join()}
 let examOn=false,end=0,counts=[0,0,0],points=[.5,2,.5],attempt=0
 function finish(){
  end=0;ids=[];sel='';done=false;$('bar').hidden=true
@@ -63,11 +65,24 @@ function stats(){let n=Object.keys(S).length,m=Object.values(S).filter(x=>!x).le
 function start(){let mode=$('mode').value,k=+$('kind').value;pos=score=0;sel='';done=false;let all=B.map((_,i)=>i),exam=mode=='exam';$('kind').hidden=exam;$('setup').hidden=!exam
 end=0;examOn=exam;ids=[];attempt=0;counts=[0,0,0];$('bar').hidden=true
 if(exam){
-stats();$('card').innerHTML='<span class=pill>人工智能通识 · 六章随机组卷</span><h2>模拟考试</h2><strong>140 题　100 分　60 分钟</strong><div class=tip>单选　80 题 × 0.5 分 = 40 分<br>多选　20 题 × 2 分 = 40 分<br>判断　40 题 × 0.5 分 = 20 分</div><small>题型数量和单题分值为模拟设置。多选全对才得分，确认后显示解析。到时自动交卷，刷新或切换模式会重置本卷。</small><p><button id=begin class=main>开始考试</button></p>'
+stats();$('card').innerHTML='<span class=pill>人工智能通识 · '+(isPPT()?'按 PPT 分值组卷':'自定义随机组卷')+'</span><h2>模拟考试</h2><strong>140 题　100 分　60 分钟</strong><div class=tip>单选　80 题 × 0.5 分 = 40 分<br>多选　20 题 × 2 分 = 40 分<br>判断　40 题 × 0.5 分 = 20 分</div><small>'+(isPPT()?'<b>第 1–6 章分值：26 / 8 / 15 / 26 / 14 / 11</b><br>第 1、4 章共 52 分。<br>':'')+'题型数量和单题分值为模拟设置。多选全对才得分，确认后显示解析。到时自动交卷，刷新或切换模式会重置本卷。</small><p><button id=begin class=main>开始考试</button></p>'
 $('begin').onclick=()=>{
 let seen=new Set(),out=[]
 for(let t of [0,1,2]){
 let groups=w.map((_,j)=>shuffle(all.filter(i=>B[i].c==j+1&&B[i].t==t)))
+if(isPPT()){
+let section=[]
+for(let j=0;j<6;j++){
+ let need=quota[t][j]
+ while(need&&groups[j].length){
+ let id=groups[j].pop(),key=B[id].q.replace(/\s/g,'')
+ if(seen.has(key))continue
+ seen.add(key);section.push(id);need--
+ }
+ if(need)return alert('本章题量不足，请重新组卷')
+}
+out.push(...shuffle(section));continue
+}
 let n=[80,20,40][t]
 while(n){
 let sum=w.reduce((s,v,i)=>s+(groups[i].length?v:0),0)
