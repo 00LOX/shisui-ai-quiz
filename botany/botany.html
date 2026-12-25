@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="拾穗植物学"><meta name="theme-color" content="#167558"><title>拾穗 · 植物学单文件版</title><meta name="shisui-phone" content="botany"><meta name="app-kind" id="kind" content="file"><style>:root{--bg:#f6f8f5;--panel:#fff;--ink:#1b322c;--muted:#63766e;--hint:#74867e;--line:#dfe7e1;--sub:#f4f7f4;--green:#137458;--solid:#117456;--pale:#e8f6ee;--border:#61a88b;--red:#b13f37;--rosy:#fff1ed;--gold:#986211;--sand:#fff5d9;--shade:0 3px 9px #28563404;--hero:#e4f2e7;color-scheme:light}
+:root.dark{--bg:#101c19;--panel:#192b26;--ink:#eaf4ed;--muted:#acbeb4;--hint:#9fb3ac;--line:#334941;--sub:#22382f;--green:#83dbb2;--solid:#147354;--pale:#204638;--border:#589476;--red:#ffaaa2;--rosy:#452b28;--gold:#eac471;--sand:#463b20;--hero:#213e34;color-scheme:dark}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}button,select,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;background:none;padding:0;border-radius:10px;transition:background .16s,color .16s,box-shadow .15s;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--border);outline-offset:2px}svg{flex:none;display:block}h1{font-size:30px;line-height:1.35;font-weight:750;letter-spacing:.02em}h2,h3{font-size:19px;line-height:1.55}h2,.actions,.tools,nav,.row,.meta,.stats,.filters,.feedback b{display:flex;align-items:center;gap:10px}h2 svg{color:var(--green)}.row{justify-content:space-between}small,.quiet,.iconBtn,footer,.hint{font-size:14px;color:var(--muted)}p{line-height:1.8;color:var(--muted);margin:12px 0}.wrap{width:min(1080px,92%);margin:auto}
+header{background:var(--panel);border-bottom:1px solid var(--line)}header .wrap{height:76px;display:grid;grid-template-columns:1fr auto 1fr}.brand{justify-self:start;gap:7px;font-size:23px;color:var(--green);font-weight:750;letter-spacing:.06em}.brand span{font-size:16px;border-left:1px solid var(--line);padding-left:15px;margin-left:7px;color:var(--muted);letter-spacing:.03em;font-weight:500}.tools{justify-self:end;gap:6px}.iconBtn{width:38px;height:38px}.quiet{font-weight:550;min-height:38px;padding:0 5px;color:var(--green)}nav{gap:24px;height:100%}nav button{color:var(--muted);font-weight:550;height:100%;padding:0 8px;position:relative;font-size:16px}nav button.sel{color:var(--green);font-weight:700}nav button.sel:after{content:"";background:var(--green);height:3px;position:absolute;inset:auto 7px -1px;border-radius:3px}nav b{background:var(--rosy);color:var(--red);padding:0 6px;border-radius:12px;font-size:12px}
+.hero{overflow:hidden;border-radius:22px;background:linear-gradient(107deg,var(--hero) 25%,#eaf4e6 63%,#f3f6de);position:relative;margin:28px 0 23px}.art{position:absolute;right:0;bottom:0;height:100%;pointer-events:none}.dark .art{filter:brightness(.78);opacity:.75}.dark .hero{background:var(--hero)}.heroText{position:relative;padding:27px 0 29px 36px;width:46%;max-width:490px}.hero h1{font-size:31px;display:flex;align-items:center;gap:10px;color:#163f32}.dark .hero h1{color:var(--ink)}.info{color:var(--muted);padding:4px}.stats{margin:21px 0 15px;gap:0}.stats div{font-size:14px;color:var(--muted);flex:1;position:relative}.stats div+div{padding-left:9%}.stats div+div:before{content:"";height:33px;border-left:1px solid #65998048;position:absolute;left:0;top:13px}.stats strong{display:block;color:var(--ink);font-size:27px;line-height:1.26;margin-top:3px}.stats small{font-size:17px;font-weight:500}.track{height:6px;border-radius:10px;background:#689f8133;overflow:hidden;flex:1}.track i{display:block;background:var(--green);height:100%;border-radius:10px}.columns{display:grid;grid-template-columns:1.26fr 1fr;gap:23px}.card,.resume,dialog{background:var(--panel);border-radius:20px;border:1px solid var(--line);padding:25px 28px;box-shadow:var(--shade)}.card{min-width:0}.cap{margin-bottom:21px}.count,.meta span,.meta em{border-radius:8px;background:var(--pale);color:var(--green);font-size:13px;font-weight:600;padding:4px 10px;font-style:normal}.field{display:flex;align-items:center;margin-bottom:16px;gap:10px}.lbl{font-weight:550;color:var(--muted);width:76px}.seg{display:flex;flex:1;gap:5px;border-radius:12px;padding:4px;background:var(--sub)}.seg button{flex:1;border-radius:9px;min-height:38px;padding:5px 3px;color:var(--muted);font-weight:500;font-size:14px;gap:6px}.field:first-of-type .seg button:first-child{flex:1.2}.seg .on{color:var(--green);background:var(--panel);font-weight:650;box-shadow:0 1px 5px #1b3d2a12,0 0 0 1px #52866926}.extra{margin:6px 0 21px}.extra button{font-size:14px;gap:10px;font-weight:500;min-height:31px}.extra i{border-radius:20px;width:35px;height:20px;background:#bfccc4;position:relative}.extra i:after{content:"";position:absolute;left:3px;top:3px;border-radius:50%;width:14px;height:14px;background:white;transition:transform .15s}.extra [aria-checked=true] i{background:var(--solid)}.extra [aria-checked=true] i:after{transform:translateX(15px)}.primary,.solid,.sub{font-weight:600;min-height:44px;padding:10px 20px;border-radius:12px}.primary,.solid{background:var(--solid);color:#fff}.wide{width:100%;font-size:17px;min-height:52px;gap:15px;letter-spacing:.02em}.sub{background:var(--sub);color:var(--green)}.chapters{display:flex;flex-direction:column}.chapters .cap{margin-bottom:14px}.chList{flex:1;display:grid;grid-template-rows:repeat(7,1fr);gap:3px}.chapter{padding:6px 13px;min-height:46px;width:100%;gap:13px;border-radius:11px;border:1px solid transparent}.chName{flex:1;text-align:left;font-weight:500}.num{border-radius:8px;font:600 13px/1.1 system-ui,sans-serif;width:31px;height:29px;background:var(--sub);color:var(--muted);display:grid;place-items:center}.chapter small{font-size:13px}.on.chapter{background:var(--pale);border-color:#87bda664;color:var(--green)}.on .chName{font-weight:650}.on .num,.on .pick{background:var(--solid);color:#fff;border-color:var(--solid)}.pick{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #bdcdc5}.mobileCh{display:none}.settings{display:flex;flex-direction:column;justify-content:space-between}.resume{margin:18px 0;padding:12px 22px}.resume .solid{font-size:14px;min-height:37px;padding:7px 12px}.resume b{color:var(--green)}footer,.hint{text-align:center;padding:23px 0 36px;color:var(--hint);font-size:13px}
+.desk,.narrow{margin:24px auto 48px;width:min(780px,92%)}.head{padding:5px 0 19px}.progress{margin-bottom:21px;gap:20px}.progress strong{font-size:19px}.progress small{font-weight:500}.problem{padding:30px 34px}.meta{color:var(--muted);font-size:14px;flex-wrap:wrap;gap:8px}.meta em{color:var(--gold);background:var(--sand)}.meta span,.meta em{padding:3px 8px;font-size:13px}.problem h2{font-size:22px;line-height:1.7;margin:16px 0 24px;display:block}.opts{display:grid;gap:12px}.opts.many{grid-template-columns:1fr 1fr}.opt,.sheet button{border:1.5px solid var(--line);border-radius:13px;min-height:56px;padding:11px 17px;font-size:17px;gap:15px;text-align:left}.opt span{flex:1}.opt i{font:600 15px/1 system-ui;width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:var(--sub);color:var(--muted)}.opt:disabled{opacity:1}.chosen,.good,.bad{color:var(--green);border-color:var(--border)!important;background:var(--pale)}.bad{background:var(--rosy);color:var(--red);border-color:#dc9a90!important}.chosen i,.good i,.bad i{background:var(--solid);color:white}.bad i{background:#b44538}.feedback,.explain{margin:20px 0 0;padding:16px 20px;border-radius:13px}.feedback p,.explain p{margin:6px 0 0;color:var(--ink)}.bottom{margin-top:26px;gap:16px}.bottom .primary{min-width:145px}.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:9px;padding:5px}.sheet button{min-height:41px;padding:3px;font-size:14px;border-radius:8px}.sheet .here{outline:2px solid var(--green);outline-offset:1px}
+dialog{color:var(--ink);width:min(480px,92%);max-height:83dvh;margin:auto;box-shadow:0 10px 45px #081a132b}dialog::backdrop{background:#142c2359;backdrop-filter:blur(3px)}dialog .cap{margin-bottom:12px}dialog .actions{margin-top:24px;justify-content:end}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:12px 20px;color:var(--panel);background:var(--ink);font-size:14px;border-radius:12px;max-width:90vw;width:max-content;z-index:100}.hist{display:flex;justify-content:space-between;width:100%;padding:14px 5px;text-align:left;border-top:1px solid var(--line);border-radius:0}.hist div{flex:1}.hist small{display:block;font-size:13px}.hist b,.score h1,.explain b{color:var(--green)}.score,.empty{text-align:center}.score h1{margin:8px 0}.score .actions{justify-content:center}.empty{padding:44px 18px}.empty>svg{margin:auto;color:var(--green)}.empty h2{margin-top:10px;justify-content:center}.filters{margin:20px 0 10px}input,select{border:1px solid var(--line);background:var(--panel);padding:11px 15px;border-radius:10px;min-width:0}input{flex:1}.narrow{width:100%;max-width:780px;margin-top:32px}.libnav{margin:19px 0}.libnav small{font-size:16px}article{margin:15px 0}article h3{font-size:18px;margin:10px 0}.line{line-height:1.9}details{margin:16px 0}summary{color:var(--green);cursor:pointer;font-weight:600}.explain{background:var(--sub);margin:10px 0}.explain span{display:inline-block;margin-left:24px}.red{color:var(--red)}article .sub{font-size:14px;min-height:35px;padding:8px 14px}
+@media(hover:hover){.primary:hover:not(:disabled),.solid:hover{background:#095e45}.iconBtn:hover,.quiet:hover,.chapter:not(.on):hover,.sub:hover,.hist:hover{background:var(--pale);color:var(--green)}.seg button:hover,nav button:hover{color:var(--green)}.opt:hover:not(:disabled){border-color:var(--border)}}
+@media(max-width:1040px){.wrap{width:94%}.columns{gap:16px;grid-template-columns:1.2fr 1fr}.card{padding:22px}.heroText{width:47%}.art{right:-45px}.field{gap:5px}.lbl{width:66px}.chapter{gap:9px;padding:6px 9px}.brand span{font-size:14px;margin-left:0;padding-left:9px}nav{gap:10px}.seg button{font-size:13px}}
+@media(max-width:860px){.wrap{max-width:670px;width:92%}header .wrap{display:flex;flex-wrap:wrap;height:auto;gap:0;padding-top:10px}nav{order:3;width:100%;height:52px;justify-content:space-between}.brand span{font-size:16px}.hero{margin:19px 0 17px}.art{width:61%;height:auto;right:-7%}.heroText{padding:23px 0 23px 23px;width:51%}.stats div+div{padding-left:6%}.stats strong{font-size:22px}.stats div{font-size:13px}.hero h1{font-size:25px}.stats{margin:14px 0 10px}.columns{display:block}.chapters{display:none}.mobileCh{display:flex;justify-content:flex-start;width:100%;background:var(--pale);color:var(--green);font-weight:600;padding:11px 13px;margin:0 0 18px}.mobileCh svg:last-child{margin-left:auto}.seg button{font-size:14px}.lbl{width:74px}.hint{display:none}}
+@media(max-width:600px){body{font-size:14px}header .wrap{padding-top:8px}.brand{font-size:21px;gap:5px}.brand svg{width:31px}.brand span{font-size:14px}.tools{gap:1px}.tools button{width:34px}nav{gap:0;height:48px}nav button{font-size:14px;gap:4px;padding:0 2px}nav button.sel:after{left:2px;right:2px}nav svg{width:16px}nav b{padding:0 4px;font-size:10px}
+ .hero{margin:15px 0;border-radius:17px}.heroText{padding:18px 0 19px 17px;width:65%}.hero h1{font-size:23px;gap:4px}.art{width:auto;height:82%;right:-95px;mask-image:linear-gradient(to right,transparent 38%,#000 63%)}.stats{margin:12px 0 10px}.stats div{font-size:12px;white-space:nowrap}.stats div:first-child{flex:1.12}.stats div+div{padding-left:5%}.stats div+div:before{height:25px;top:10px}.stats strong{font-size:20px}.stats small{font-size:12px}.track{height:5px}.card,dialog{padding:17px;border-radius:16px}.cap{margin-bottom:15px}h2{font-size:17px}.field{gap:6px;margin-bottom:13px}.lbl{width:57px;font-size:13px}.seg{gap:1px;padding:3px}.seg button{font-size:13px;gap:4px;min-height:37px;padding:4px 0}.field:has([data-do="set:b:0"]) .seg button:first-child{flex:1.6}.extra{margin:1px 0 14px}.extra small,small{font-size:12px}.wide{min-height:48px;font-size:16px}.mobileCh{margin-bottom:15px}.resume{font-size:13px;margin:12px 0;padding:11px;gap:5px}.resume button{white-space:nowrap}.desk{margin-top:10px}.head{padding-bottom:8px}.progress{margin-bottom:10px;gap:12px}.problem h2{font-size:19px;margin:12px 0 20px}.meta{gap:5px;font-size:12px}.meta span,.meta em{padding:3px 6px;font-size:12px}.opt{font-size:16px;padding:10px 12px;gap:10px;min-height:50px}.many .opt{gap:6px;font-size:14px;padding:7px;min-height:44px}.opts{gap:10px}.many{gap:7px}.many i{width:23px;height:25px}.bottom{margin-top:19px}.primary,.sub{padding:10px 15px}.feedback,.explain{padding:13px}.narrow h1{font-size:24px}.narrow{margin-top:20px}.quiet{font-size:13px}.explain span{margin-left:10px}input,select{padding:10px;font-size:14px}article h3{font-size:16px}footer{font-size:12px;padding-top:16px}.actions{gap:7px}}
+@media(max-width:390px){nav svg{display:none}.field{gap:4px}.seg button{font-size:12px}.card{padding:15px}.heroText{width:70%}.art{right:-111px}.stats div{font-size:11px}.lbl{width:54px}.head{font-size:13px}.head .quiet{padding:0;gap:3px}.chapter{gap:7px}.chapter .pick{display:none}}
+@media (max-width:600px){.art{right:clamp(-73px,19vw - 122px,-12px);height:85%;mask-image:linear-gradient(to right,transparent 35%,#000 60%)}.stats div{flex-shrink:0}.heroText{width:65%}}
+@media (max-width:360px){.heroText{width:70%}.art{right:-76px;height:80%}}
+
+:root{--hairshadow:0 1px 2px #20392c06;--pad:clamp(20px,2.65vw,36px)}
+:root:not(.dark){--bg:#f6f8f7;--line:#dce4de;--muted:#596d66;--ink:#162f28;--sub:#f3f6f4;--green:#086b51;--solid:#087354}
+body{font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tools .iconBtn:has(span){width:auto;padding:0 9px;gap:6px}.tools .iconBtn span{font-size:14px;white-space:nowrap}.tools svg{width:18px}
+.wrap{width:min(1100px,93%)}nav{gap:18px}nav button{font-size:15px}header .wrap{height:69px}.hero{margin:24px 0 20px;border-radius:18px}.heroText{width:54%;max-width:570px;padding:25px 0 25px 34px}.hero .stats{display:grid;grid-template-columns:1.22fr 1.15fr 1.07fr .95fr;margin-top:16px}.stats div+div{padding-left:20%}.stats small{font-size:16px}.stats strong{font-size:26px}.hero h1{font-size:28px}.columns{gap:20px}.card{border-radius:16px;box-shadow:var(--hairshadow)}.card h2{font-size:18px}.cap{margin-bottom:20px}
+.seg{padding:3px;border-radius:10px;border:1px solid var(--line);gap:2px}.seg button{border-radius:7px;min-height:37px;position:relative}.seg .on{box-shadow:0 1px 3px #2239291b,0 0 0 1px var(--line)}.seg button:not(.on):has(+button:not(.on)):after{content:'';position:absolute;right:-2px;height:18px;border-right:1px solid var(--line)}.field{margin-bottom:15px}.field:has([data-do="set:b:0"]) .seg button:first-child{flex:1}.chapter{border-radius:9px;gap:12px}.chapter .num{font-size:12px}.chapter.on{border-color:rgba(49,144,107,.31)}.primary,.sub,.solid{border-radius:10px}.settings .wide{min-height:49px;font-size:16px}.extra{margin:5px 0 17px}.extra small{font-size:13px}.count{border-radius:20px;font-weight:550}.score .actions,.libnav .actions{flex-wrap:wrap}article .actions{gap:10px}article .quiet{font-size:13px}.score .actions{margin:18px 0 0}.score h1{font-size:36px}details .explain{background:var(--sub)}
+.study{width:min(1200px,94%);margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.studyTop{display:grid;grid-template-columns:1fr minmax(240px,30%) 1fr;align-items:center;gap:15px;min-height:75px}.studyTop b{font-size:16px;white-space:nowrap}.studyTop .actions:last-child{justify-self:end;gap:14px}.studyTop .actions:first-child b{border-left:1px solid var(--line);padding-left:18px}.studyTop .quiet{color:var(--muted);gap:4px;white-space:nowrap}.studyTop .iconBtn{flex:none}.studyCount{display:flex;gap:14px;align-items:center}.studyCount strong{font-size:20px;white-space:nowrap}.studyCount small{font-size:14px;white-space:nowrap;font-weight:500}.studyTop .quit{font-size:14px;font-weight:600;color:var(--green);border:1px solid var(--line);padding:8px 14px;background:var(--panel);white-space:nowrap}#clock{font-size:16px;letter-spacing:.02em;color:var(--green)}
+.studyMain{display:flex;flex:1;align-items:center}.study .problem{width:100%;padding:0;box-shadow:0 4px 18px #1c462b04;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(66vh,640px)}
+.questionBlock,.answerBlock{padding:var(--pad);display:flex;flex-direction:column;min-width:0;position:relative}.questionBlock{background:linear-gradient(128deg,var(--hero),var(--sub));border-right:1px solid var(--line);isolation:isolate;overflow:hidden}
+.questionBlock .row{min-height:39px}.questionBlock .meta span{background:var(--panel);border:1px solid var(--line)}.questionBlock .meta{font-size:14px}.questionBlock .meta em{background:var(--sand)}
+.questionBlock h2{margin:clamp(20px,4vh,46px) 0 12px;line-height:1.65;font-size:clamp(22px,2.22vw,30px);font-weight:650;letter-spacing:.015em;text-wrap:pretty}
+.questionBlock .iconBtn{flex:none;color:var(--muted)}.botanic{position:relative;flex:1;min-height:0;margin:0 calc(-1 * var(--pad)) calc(-1 * var(--pad));overflow:hidden;z-index:-1}.botanic img{position:absolute;height:auto;bottom:0;right:0;width:100%;opacity:.93;max-height:100%;object-fit:contain;object-position:right bottom}.dark .botanic img{filter:brightness(.71)}
+.answerBlock{justify-content:center;gap:19px}.inst{display:flex;justify-content:space-between;align-items:center}.inst b{font-size:16px;font-weight:600}.inst small{font-size:13px;color:var(--muted)}.opts{gap:13px}.study .opt{width:100%;background:var(--panel);min-height:61px;line-height:1.55;font-size:18px;border:1.5px solid var(--line);padding:12px 16px;border-radius:13px;font-weight:500;gap:12px}
+.opt .indicator{width:20px;height:20px;border:1.5px solid #b8c9c1;border-radius:50%;flex:none;display:grid;place-items:center}.opt .indicator:has(svg){background:var(--solid);color:white;border-color:transparent}.opt.bad .indicator:has(svg){background:#b33b2d}.multiple .indicator{border-radius:6px}.study .opt.chosen,.study .opt.good{background:var(--pale);color:var(--green);box-shadow:inset 0 0 0 1px var(--border)}.study .opt.bad{background:var(--rosy);color:var(--red)}.study .opt i{width:32px;height:32px;flex:none;border-radius:8px}.study .binary .opt{min-height:92px;font-size:22px;gap:16px}.tfpic{display:none}.study .opt .optText{flex:1}.study .opts.many{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.study .many .opt{gap:9px;padding:9px 12px;font-size:16px;min-height:53px}.questionBlock .feedback{border:1px solid transparent;background:var(--panel);margin-top:20px;padding:17px 18px;line-height:1.7}.questionBlock .feedback b{font-size:16px;gap:6px;flex-wrap:wrap}.feedback b span{font-weight:500;font-size:14px;margin-left:auto}.feedback p{font-size:16px;margin-top:9px;line-height:1.75}
+.study .bottom{padding:18px 0 max(20px,env(safe-area-inset-bottom));margin-top:0}.bottom .primary,.bottom .sub{min-height:49px;font-size:16px}.bottom .sub{background:var(--panel);border:1px solid var(--line);color:var(--ink)}.bottom .buttonsLeft,.bottom .buttonsRight{display:flex;flex:1}.bottom .buttonsRight{justify-content:flex-end}.jumpStrip{display:flex;gap:7px}.jumpStrip button{border:1px solid var(--line);background:var(--panel);border-radius:9px;min-width:37px;padding:0 5px;height:37px;font-size:14px;color:var(--muted)}.jumpStrip .good,.jumpStrip .chosen{background:var(--pale);color:var(--green)}.jumpStrip .bad{background:var(--rosy);color:var(--red)}.jumpStrip .here{outline:2px solid var(--green);outline-offset:1px;font-weight:700;color:var(--green)}
+.focusView .study{width:97%}.focusView .studyTop{min-height:57px}.focusView .study .bottom{padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+@media(hover:hover){.study .opt:not(:disabled):hover{border-color:var(--border);background:var(--pale)}.jumpStrip button:hover,.studyTop button:hover{background:var(--pale);color:var(--green)}}
+@media(max-width:1110px){.tools .iconBtn span{display:none}.heroText{max-width:54%}.hero .art{right:-33px}.studyTop .actions:last-child{gap:6px}.study .opt{font-size:17px}.study .many .opt{padding:9px;font-size:15px;gap:7px}.studyTop .actions:first-child{gap:5px}.studyTop .actions:first-child b{padding-left:12px}.study .answerBlock{gap:14px}.study .problem{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}.questionBlock .meta{gap:6px;font-size:13px}.questionBlock .meta span,.questionBlock .meta em{padding:3px 5px}.questionBlock .row{gap:2px}.questionBlock .feedback{padding:12px 14px}.questionBlock .feedback p{font-size:15px}.questionBlock .feedback b{font-size:15px}.feedback b span{font-size:13px}}
+@media(min-width:820px) and (orientation:landscape){
+ .study{height:100vh;height:100dvh;min-height:0}
+ .studyMain{min-height:0;padding:2px 0}.study .problem{height:100%;max-height:730px;min-height:0}
+ .questionBlock,.answerBlock{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.answerBlock{justify-content:flex-start}
+ .inst{margin-top:auto}.answerBlock .opts{margin-bottom:auto}
+ .questionBlock .feedback{margin-top:clamp(14px,2.5vh,33px)}
+ .studyTop{min-height:clamp(54px,9.5dvh,82px)}.study .bottom{padding:clamp(10px,2.2dvh,21px) 0 max(15px,env(safe-area-inset-bottom))}
+}
+@media(min-width:820px) and (orientation:landscape) and (max-height:740px){
+ .study{--pad:20px}.study .bottom{padding:10px 0 max(10px,env(safe-area-inset-bottom))}.study .bottom button:not(.jumpStrip *){min-height:44px}.questionBlock h2{margin:16px 0 8px;font-size:22px;line-height:1.52}.study .opt{min-height:50px;padding:8px 12px;gap:9px;font-size:16px}.study .many .opt{min-height:46px;padding:6px 10px;font-size:15px}.study .opts,.study .opts.many{gap:9px}.questionBlock .feedback{padding:12px}.questionBlock .feedback p{font-size:14px}.studyTop .actions:last-child{gap:5px}
+}
+@media(min-width:820px) and (max-width:980px) and (orientation:landscape){
+ .studyTop{grid-template-columns:auto 1fr auto;gap:12px}.studyTop .actions:last-child{gap:4px}.studyCount{gap:8px}.studyCount small{font-size:12px}.study{width:96%;--pad:18px}.study .opt{font-size:16px;padding:9px 11px;gap:9px}.study .many .opt{font-size:14px;padding:7px;gap:5px}.study .many .indicator{display:none}.questionBlock .meta{font-size:12px}.questionBlock .meta span,.questionBlock .meta em{font-size:12px}.questionBlock h2{font-size:21px}
+}
+@media(min-width:820px) and (orientation:landscape) and (max-height:610px){
+ .study{--pad:14px}.studyTop{min-height:48px}.study .bottom{padding:7px 0}.study .many .opt{min-height:39px;padding:4px 8px}.study .opt{font-size:15px;padding:6px 10px;min-height:43px}.study .opt i{width:26px;height:26px}.study .opts,.study .opts.many{gap:6px}.questionBlock h2{font-size:20px;margin:10px 0;line-height:1.45}.study .answerBlock{gap:9px}.questionBlock .feedback{margin-top:8px}.study .questionBlock .feedback p{line-height:1.55}
+}
+@media(max-width:930px){.stats div+div{padding-left:13%}.heroText{width:57%;max-width:57%}.hero .art{right:-75px}nav{gap:10px}.tools .iconBtn:has(span){width:34px;padding:0}}
+@media(max-width:860px){header .wrap{height:auto}.hero .art{right:-8%;width:55%}.hero .stats{margin-top:16px}.heroText{padding:19px 0 19px 19px;width:61%;max-width:61%}.stats div+div{padding-left:11%}.stats strong{font-size:23px}.stats small{font-size:14px}.hero h1{font-size:25px}}
+@media(max-width:819px),(orientation:portrait){
+ .study{width:min(94%,790px)}.studyTop{min-height:68px;grid-template-columns:auto 1fr auto;gap:12px}.studyCount{gap:10px}.studyCount>small{display:none}.study .problem{display:flex;flex-direction:column;min-height:0;border-radius:17px}
+ .study .questionBlock{border:none;padding:24px}.botanic{display:none}.questionBlock h2{margin:18px 0 0;font-size:23px;line-height:1.6}.study .answerBlock{padding:23px 24px 25px}.studyMain{align-items:flex-start}.study .bottom{position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(14px,env(safe-area-inset-bottom));z-index:2}.study .opt{min-height:60px}
+ .study .binary .opts{display:grid;grid-template-columns:1fr 1fr}.study .binary .opt{min-height:85px;font-size:20px}
+ .questionBlock .feedback{margin-top:20px}.questionBlock .meta{font-size:14px}
+}
+@media(max-width:690px){
+ .studyTop{grid-template-columns:auto 1fr auto;gap:7px;min-height:57px}.studyTop .actions:first-child b,.studyTop .actions:last-child .iconBtn,.studyCount .track{display:none}.studyTop .actions:last-child{gap:5px}.studyTop .quit,.studyTop .quiet{padding:6px 7px;gap:3px;font-size:13px}.studyTop .actions:first-child .quiet{padding-left:0}.studyTop .quit{white-space:nowrap}.studyTop b,#clock{font-size:14px}.studyCount{justify-content:center}.studyCount strong{font-size:16px}.studyCount strong small{font-size:12px}.jumpStrip{display:none}.study .bottom .primary{min-width:130px}.bottom .sub,.bottom .primary{font-size:15px}
+ .study .answerBlock{padding:16px}.study .questionBlock{padding:12px 16px 17px}.questionBlock .meta{font-size:12px}.questionBlock h2{font-size:19px;line-height:1.65;margin:10px 0 0}.study .opt{min-height:51px;padding:9px 10px;font-size:16px;gap:9px}.study .opt i{width:26px;height:27px}.study .binary .opt{font-size:17px;min-height:69px;gap:7px}.study .many .opt{font-size:14px;min-height:46px;gap:6px;padding:7px 6px}.study .many .opt i{width:21px;height:24px}.study .many .indicator{display:none}.study .opts,.study .opts.many{gap:9px}.inst b{font-size:15px}.inst small{font-size:12px}.indicator{width:18px!important;height:18px!important}.questionBlock .feedback{margin-top:13px}.questionBlock .feedback p{font-size:14px}.score h1{font-size:30px}.libnav .primary,.libnav .sub{padding:8px 11px;min-height:40px;font-size:14px}.libnav .actions{gap:6px}
+}
+@media(max-width:600px){
+ .hero{margin:15px 0}.hero .art{height:79%;width:auto;right:-85px;bottom:0;mask-image:linear-gradient(to right,transparent 44%,#000 63%)}.heroText{width:74%;max-width:74%;padding:17px 0 17px 15px}.hero .stats{margin:12px 0 11px;grid-template-columns:1.3fr 1fr 1fr .95fr}.stats div{font-size:11px;white-space:nowrap}.stats div+div{padding-left:11%}.stats strong{font-size:19px}.stats small{font-size:12px}.hero h1{font-size:22px}.stats div+div:before{height:26px;top:9px}.tools{gap:0}nav button{font-size:14px}.card h2{font-size:17px}.cap{margin-bottom:13px}.field{margin-bottom:11px}.extra small{font-size:12px}.extra{margin:2px 0 13px}.wide{font-size:16px}.chapter{gap:8px}article .actions{gap:6px}article .sub{font-size:13px;padding:8px 10px}.score .actions{gap:8px}
+}
+@media(max-width:385px){.heroText{width:79%;max-width:79%}.hero .art{right:-101px}.stats div{font-size:10px}.stats small{font-size:11px}.stats strong{font-size:17px}.extra small{font-size:11px}.study .binary .opt{font-size:16px;padding:7px}.study .many .opt{font-size:13px;padding:6px 4px;gap:4px}.studyTop .quit,.studyTop .quiet{font-size:12px;padding:5px 4px}.studyTop .actions:last-child{gap:3px}.questionBlock .meta{font-size:11px}.studyTop .quiet svg{width:15px}.study .answerBlock{padding:13px}}
+.botanic img.art{width:100%;bottom:0;right:0;mask-image:none}
+.marked .botanic img{max-height:145px;opacity:.52}
+.feedback .mine{margin-top:6px;font-size:14px;color:var(--muted)}
+.itemFoot{flex-wrap:wrap}
+@media(max-width:600px){.field:has([data-do="set:b:0"]) .seg button:first-child{flex:1.58}.itemFoot{gap:4px}.itemFoot .actions{margin-left:auto}.hero+.columns{margin-top:13px}footer{font-size:11px}}
+
+/* Visible practice time, timed exam countdown and completed session times. */
+.studyTimer,.durationReport{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--green);font-variant-numeric:tabular-nums}
+.studyTimer{padding:5px 10px;border-radius:9px;background:var(--pale);line-height:1.5}
+.clockLabel{font-size:13px}
+.studyTimer #clock{font-size:16px;font-weight:670}
+.studyTop{grid-template-columns:1fr minmax(185px,26%) 1.35fr}
+.studyTop .actions:last-child{gap:10px}
+.resume .studyTimer{margin-left:12px;vertical-align:middle}
+.durationReport{font-size:14px;padding:7px 14px;background:var(--pale);border-radius:10px}
+.durationReport b{margin-left:4px;font-size:16px;letter-spacing:.015em}
+.durationReport span+span{padding-left:13px;margin-left:7px;border-left:1px solid var(--border)}
+.hist small{margin-top:2px;font-variant-numeric:tabular-nums}
+@media(max-width:1080px){
+ .studyTop{grid-template-columns:auto 1fr auto}
+ .studyTop .actions:last-child{gap:5px}
+ .studyTop .studyCount{max-width:300px;width:100%;justify-self:center}
+ .studyTimer{padding:5px 8px;gap:5px}
+}
+@media(max-width:880px){
+ .studyTop .clockLabel{display:none}
+ .studyTop .studyCount{max-width:225px}
+}
+@media(max-width:760px){
+ .studyTop .actions:first-child b{display:none}
+ .studyTop .studyCount{max-width:200px}
+}
+@media(max-width:690px){
+ .studyTop{gap:6px}
+ .studyTop .studyTimer{padding:5px 7px;gap:4px}
+ .studyTop .studyTimer #clock{font-size:14px}
+ .studyTop .studyTimer svg{width:14px}
+ .resume .studyTimer{display:flex;width:max-content;margin:4px 0 0;font-size:13px;padding:1px 6px}
+ .resume .studyTimer #clock{font-size:14px}
+ .durationReport{font-size:13px;padding:6px 10px}
+ .durationReport b{font-size:14px}
+ .durationReport span+span{padding-left:9px;margin-left:3px}
+}
+@media(max-width:420px){
+ .studyTop [data-do=sheet] svg,.studyTop .studyTimer svg{display:none}
+ .studyTop .quiet,.studyTop .quit{padding-left:4px;padding-right:4px}
+ .studyTop .actions:last-child{gap:3px}
+ .hist small{font-size:12px}
+}
+@media(max-width:360px){
+ .studyTop{gap:3px}
+ .studyTop .actions:first-child svg,.durationReport svg{display:none}
+ .studyTop .studyTimer{padding:4px}
+ .studyTop .studyTimer #clock,.durationReport,.durationReport b{font-size:12px}
+ .studyTop .studyCount strong{font-size:14px}
+ .durationReport{padding:5px 7px;gap:3px}
+}
+
+.rp{margin:16px 0;padding:17px 21px;border:1px solid var(--line);background:var(--panel);border-radius:17px;box-shadow:var(--shade);text-align:left}
+.rpHead,.rpActions,.rpDay,.rpPrompt>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rpHead h2{font-size:17px;gap:7px}
+.rpHead select,.rpChunks{font-size:14px;border-radius:9px;padding:7px 9px;background:var(--sub);color:var(--ink);border:1px solid var(--line)}
+.rp p{font-size:14px;margin:6px 0 13px;color:var(--muted)}
+.rp p strong{color:var(--ink);margin:0 .2em}
+.rpActions{justify-content:flex-start;gap:6px 14px;flex-wrap:wrap}
+.rpActions .solid,.rpDay .sub{font-size:14px;min-height:40px;padding:8px 14px;white-space:nowrap}
+.rpActions .quiet{font-size:14px;gap:3px}
+.rpActions .rpChat{margin-left:auto}
+.rpActions [aria-expanded=true] svg{transform:rotate(90deg)}
+.rpDetails{margin:12px 0 0;max-height:42vh;overflow:auto}
+.rpDay{padding:12px 0;border-top:1px solid var(--line)}
+.rpDay:last-child{padding-bottom:2px}
+.rpDay b{font-size:14px}
+.rpDay small,.rpPrompt small{display:block;font-size:13px;line-height:1.65;margin-top:4px}
+.rpPrompt textarea{display:block;box-sizing:border-box;margin:10px 0 4px;width:100%;font:inherit;font-size:15px;line-height:1.65;color:var(--ink);background:var(--sub);height:31vh;min-height:135px;resize:vertical;border:1px solid var(--line);padding:12px 14px;border-radius:10px}
+.rpPrompt small{color:var(--green)}
+.rpPrompt>div{justify-content:flex-end;flex-wrap:wrap;margin-top:15px}
+.rpPrompt a{text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:560px){
+ .rp{padding:14px 15px}.rpHead{gap:4px;flex-wrap:wrap}.rpHead h2{font-size:15px;gap:4px}.rpHead select{font-size:13px;padding:6px}.rpActions{gap:2px 9px}.rpActions .rpChat{margin-left:0}.rpActions .quiet,.rpActions .solid{font-size:13px}.rpActions .solid{padding:7px 11px}.rpPrompt .primary,.rpPrompt .sub{font-size:14px;padding:8px 13px}.rpDay .sub{padding:7px 11px}
+}
+
+.examHero .heroText{padding:20px 0 19px 30px}
+.examHero .stats{margin:12px 0 9px}
+.examHero .stats strong{line-height:1.25;font-size:25px}
+.examRule{font-size:13px;color:var(--muted);line-height:1.6}
+.examSettings .cap{margin-bottom:15px}
+.examSettings .field{margin-bottom:11px}
+.examSettings .field:has([data-do="set:b:0"]) .seg button{flex:1}
+.examSettings .seg button{min-height:35px}
+.examSettings .chapter{min-height:46px}
+.examHint{margin:0 0 11px;gap:7px}
+.examHint small,.examHint button{font-size:13px}
+.examHint button{min-height:32px;white-space:nowrap}
+.quotaEdit label{margin:13px 0;gap:15px}
+.quotaEdit label small{flex:1;text-align:right}
+.quotaEdit input{width:96px;flex:none;font-size:16px}
+.quotaEdit input:disabled{opacity:.5}
+.quotaEdit input:invalid{border-color:var(--red)}
+.quotaEdit p{text-align:right;font-size:14px}
+.examSwitch{white-space:nowrap;font-size:14px;gap:5px}
+.sheetTitle{margin:13px 4px 5px}
+.sheetTools{background:var(--sub);border-radius:10px;padding:5px 10px;min-height:46px}
+.sheetTools .quiet{min-height:34px}
+.sheet .chosen{font-weight:650}
+.scoreParts{display:flex;gap:18px;padding:14px 0 3px;max-width:550px;margin:auto}
+.scoreParts>div{flex:1;min-width:0;display:grid;gap:4px;text-align:left}
+.scoreParts b{font-weight:580;font-size:15px}
+.scoreParts .track{margin-top:3px}
+@media(max-width:1040px){.examSettings .field{margin-bottom:10px}.examSettings .seg button{font-size:13px}.examHero .stats strong{font-size:23px}}
+@media(min-width:861px) and (max-height:840px){.examHero{margin:16px 0}.examHero .heroText{padding:13px 0 13px 28px}.examHero .stats{margin:8px 0 4px}.examHero .stats strong{font-size:22px}.examHero h1{font-size:25px}.examSettings .card{padding-top:18px;padding-bottom:18px}.examSettings .cap{margin-bottom:12px}.examSettings .field{margin-bottom:9px}.examSettings .seg button{min-height:33px}.examSettings .wide{min-height:46px}}
+@media(max-width:860px){
+ .examHero{margin:15px 0}
+ .examHero .heroText{padding:15px 0 15px 20px}
+ .examSettings .mobileCh{margin-bottom:14px}
+ .examSettings .field{margin-bottom:12px}
+ .examSettings .seg button{min-height:38px}
+}
+@media(max-width:600px){
+ .examHero .heroText{padding:13px 0 12px 16px;max-width:79%;width:79%}
+ .examHero h1{font-size:21px}
+ .examHero .stats{margin:9px 0 6px;grid-template-columns:1.14fr 1fr 1fr 1fr}
+ .examHero .stats strong{font-size:20px}
+ .examHero .stats div{font-size:12px}
+ .examRule{font-size:11px;white-space:nowrap}
+ .examSettings .settings{padding:16px}
+ .examSettings .cap{margin-bottom:12px}
+ .examSettings .mobileCh{margin-bottom:13px;padding:10px 12px}
+ .examSettings .seg button{min-height:35px;font-size:13px}
+ .examSettings .field{margin-bottom:10px}
+ .examSettings .field:has([data-do="set:min:0"]) .seg button{font-size:12px}
+ .examSettings .seg{gap:1px}
+ .examHint{margin-bottom:8px}
+ .examHint small,.examHint button{font-size:12px}
+ .examSettings .wide{min-height:46px}
+ .scoreParts{gap:9px}
+ .scoreParts b{font-size:12px}
+ .scoreParts small{font-size:12px}
+ .submitActions button{font-size:13px;padding:8px 10px}
+ .submitActions{gap:6px;flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .examHero .heroText{max-width:82%;width:82%;padding-left:12px}
+ .examHero .stats div{font-size:11px}
+ .examHero .stats strong{font-size:18px}
+ .examHero .art{right:-110px}
+ .examRule{font-size:10px}
+ .examSettings .settings{padding:13px}
+ .examSettings .seg button{font-size:12px;gap:3px;white-space:nowrap}
+ .examSettings .field:has([data-do="set:min:0"]) .seg button{font-size:11px}
+ .examSettings .lbl{font-size:12px;width:50px}
+ .examHint small{font-size:11px}
+ .examHint button{font-size:11px;padding:0}
+}
+
+/* Full-paper exam */
+.pv{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);--paperW:980px}
+.pvBar{background:var(--panel);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);box-shadow:0 2px 8px #1e493f05;z-index:1}
+.pvTools{width:min(94%,1040px);min-height:66px;margin:auto;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.pvTool,.pvFinish,.pvEnd button{font-weight:580;min-height:40px;font-size:15px;padding:0 11px;color:var(--muted);gap:6px}
+.pvTool:first-child{padding-left:0}
+.pv .pvFinish{background:var(--solid);color:white;padding:0 21px}
+.pvProgress{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;color:var(--muted)}
+.pvProgress .track{max-width:180px}
+.pvScroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:14px}
+.pvPage{margin:24px auto max(42px,env(safe-area-inset-bottom));padding:35px clamp(22px,4.4vw,60px) 0;width:min(var(--paperW),94%);background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shade)}
+.pvTitle{text-align:center;margin-bottom:29px}
+.pvBrand,.pvInfo,.pvJump,.pvPartHead>div,.pvEnd,.pvStem{display:flex;align-items:center}
+.pvBrand{justify-content:center;color:var(--green);font-size:15px;font-weight:700;letter-spacing:.08em;gap:4px}
+.pvBrand svg{width:22px;height:25px}
+.pvBrand:before,.pvBrand:after{content:'';display:block;height:1px;width:50px;background:var(--line);margin:0 10px}
+.pvTitle h1{font-family:'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif;font-size:clamp(25px,3vw,34px);letter-spacing:.09em;margin:10px 0 14px}
+.pvInfo,.pvJump{justify-content:center}
+.pvInfo{line-height:1.2;font-weight:550;font-size:15px}
+.pvInfo span{padding:0 20px;border-left:1px solid var(--line)}
+.pvInfo span:first-child{border-left:0}
+.pvTitle p{font-size:14px;margin:16px 0 0;color:var(--muted)}
+.pvJump{margin:20px auto 0;gap:12px}
+.pvJump button{font-size:14px;font-weight:600;padding:9px 16px;background:var(--sub);min-height:42px}
+.pvJump span{color:var(--green);font-weight:600}
+.pvPartHead{padding:17px 0 14px;border-top:2px solid var(--green);border-bottom:1px solid var(--line)}
+.pvPartHead>div{justify-content:space-between;gap:12px}
+.pvPartHead h2{color:var(--green);font-size:21px;letter-spacing:.02em}
+.pvPartHead span{font-size:14px;color:var(--muted);white-space:nowrap}
+.pvPartHead p{font-size:14px;color:var(--muted);margin:4px 0 0}
+.pvQ{padding:22px 0;border-bottom:1px dashed var(--line)}
+.pvQ:last-child{border:0;padding-bottom:30px}
+.pvStem{align-items:baseline;gap:10px;font-size:18px;font-weight:550;line-height:1.82;overflow-wrap:anywhere}
+.pvStem>span{flex:none;white-space:nowrap;font-size:16px;font-weight:650;color:var(--muted);min-width:26px;text-align:right}
+.pvQ[aria-current] .pvStem>span{color:var(--green)}
+.pvOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:13px 0 0 36px}
+.pvOptions button{border:1px solid var(--line);border-radius:9px;min-height:45px;padding:9px 12px;justify-content:flex-start;font-size:16px;text-align:left;gap:10px;line-height:1.6;overflow-wrap:anywhere}
+.pvOptions button span{display:inline-grid;place-items:center;flex:none;border:1px solid var(--line);background:var(--sub);color:var(--muted);border-radius:50%;width:24px;height:24px;font:600 13px/1 system-ui,sans-serif}
+.pvMulti button span{border-radius:5px}
+.pvLong .pvOptions{grid-template-columns:1fr}
+.pvJudge{display:grid;grid-template-columns:minmax(0,1fr) minmax(226px,27%);align-items:center;gap:24px;padding:18px 0}
+.pvJudge .pvOptions{margin:0;gap:8px}
+.pvJudge .pvOptions button{justify-content:center;gap:7px;padding:7px}
+.pvJudge .pvOptions button span{font:600 17px/1 system-ui,sans-serif}
+.pvOptions button[aria-pressed=true]{border-color:var(--border);background:var(--pale);box-shadow:inset 0 0 0 1px var(--border);color:var(--green);font-weight:600}
+.pvOptions button[aria-pressed=true] span{color:white;background:var(--solid);border-color:var(--solid)}
+.pvEnd{border-top:1px solid var(--line);gap:10px;padding:20px 0;justify-content:flex-end}
+.pvEnd button:first-child{margin-right:auto;padding-left:0}
+.pvEnd [data-paper-next]{color:var(--green);background:var(--sub)}
+@media(hover:hover){
+ .pvTool:hover,.pvEnd button:not(.pvFinish):hover,.pvJump button:hover{color:var(--green);background:var(--pale)}
+ .pvOptions button:hover{border-color:var(--border)}
+ .pvFinish:hover{filter:brightness(.94)}
+}
+@media(max-width:900px){
+ .pvTools{gap:6px}.pvTool{padding:0 6px}.pvProgress .track{max-width:100px}.pvPage{padding-top:25px}.pvStem{font-size:17px}.pvJudge{gap:14px;grid-template-columns:minmax(0,1fr) 209px}
+}
+@media(max-width:760px){
+ .pvProgress .track{display:none}.pvBar .iconBtn{display:none}
+ .pvTools{min-height:57px}.pvBar .pvFinish{padding:0 14px}
+ .pvJudge{display:block}.pvJudge .pvOptions{margin:12px 0 0 36px}
+ .pvOptions{gap:8px}.pvOptions button{padding:8px}
+ .pvPage{margin:16px auto 30px}.pvInfo span{padding:0 14px}
+}
+@media(max-width:580px){
+ .pvTools{width:95%;gap:4px;min-height:54px}
+ .pvTool{font-size:14px;padding:0 5px;gap:2px}
+ .pvTool svg,.pvBar .clockLabel,.pvBar .studyTimer svg{display:none}
+ .pvBar .studyTimer{padding:3px 6px}.pvBar #clock{font-size:14px}
+ .pvProgress{font-size:12px}
+ .pvBar .pvFinish{padding:0 12px;min-height:36px;font-size:14px}
+ .pvPage{width:100%;margin:0 auto;padding:19px 17px max(5px,env(safe-area-inset-bottom));border:0;border-radius:0;box-shadow:none}
+ .pvTitle h1{font-size:25px;margin:8px 0 13px}
+ .pvInfo{font-size:14px}.pvInfo span{padding:0 11px}
+ .pvTitle p{font-size:13px;line-height:1.65;margin:12px auto 0;text-wrap:balance}
+ .pvTitle{margin-bottom:19px}.pvJump{gap:6px;margin-top:14px}
+ .pvJump button{font-size:13px;flex:1;gap:0;flex-direction:column;padding:6px 0;border-radius:8px}
+ .pvJump span{font-size:12px}
+ .pvPartHead{padding:13px 0 10px}.pvPartHead h2{font-size:18px}.pvPartHead span,.pvPartHead p{font-size:13px}
+ .pvQ{padding:16px 0}.pvQ:last-child{padding-bottom:22px}
+ .pvStem{font-size:16px;gap:7px;line-height:1.72}.pvStem>span{min-width:0;font-size:15px}
+ .pvOptions,.pvJudge .pvOptions{margin:11px 0 0;gap:7px}.pvOptions button{font-size:15px;gap:7px;min-height:44px}.pvOptions button span{width:22px;height:22px}
+ .pvLong .pvOptions,.pvSingle .pvOptions{grid-template-columns:1fr}
+ .pvEnd{gap:7px;padding:14px 0}.pvEnd button{font-size:14px;padding:0 9px}.pvEnd .pvFinish{padding:0 15px}
+}
+@media(max-width:389px){
+ .pvTools{gap:2px}.pvTool{font-size:13px;padding:0 4px}.pvBar .pvFinish{padding:0 8px;font-size:13px}
+ .pvBar #clock{font-size:13px}.pvProgress{font-size:11px}.pvBar .studyTimer{padding:2px 4px}
+ .pvEnd button{font-size:13px;padding:0 6px}.pvPage{padding-left:13px;padding-right:13px}
+}
+
+.phoneStrip{margin:9px auto 0;padding:1px 0;font-size:14px;color:var(--green)}
+.phoneStrip.migrate{background:var(--pale);border-radius:15px;padding:9px 14px 13px;margin-top:14px}
+.phoneRow,.phoneTools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phoneRow button{min-height:36px;font-weight:600}
+.phoneStrip .install{font-size:13px;padding:0 4px}
+.phoneStrip .restore{padding:0 13px;color:#fff;background:var(--solid);border-radius:11px}
+.phoneRow .connection{justify-content:flex-start;font-size:13px;text-align:left;line-height:1.4}
+.readyDot{border-radius:8px;background:#d99631;width:8px;height:8px;flex:none}
+.readyDot.ok{background:var(--green)}
+.readyDot.bad{background:var(--red)}
+.installHint{font-size:13px;line-height:1.65;color:var(--ink);margin-top:6px}
+.phoneStrip+.hero{margin-top:9px}
+#dialog ol{padding-left:22px}
+@media(max-width:380px){.phoneTools,.phoneRow{gap:5px}.phoneStrip .restore{font-size:13px;padding:0 9px}.phoneStrip.migrate{padding:8px 10px 10px}.phoneStrip .connection {gap:5px;font-size:12px}.phoneTools{flex:none}}
+@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+
+#dialog [data-do=personalHTML]{margin:15px 0 10px}#textBackup{width:100%;min-height:128px;padding:12px;font:16px/1.5 monospace;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--sub)}
+#launch{max-width:30rem;margin:8vh auto;padding:18px}#launch h1{font-size:24px}
+#dialog .actions{flex-wrap:wrap}#dialog .actions button{min-height:42px}
+</style></head>
+<body><div id="launch"><h1>拾穗 · 植物学</h1><p>如果一直停留在这里，当前预览器未运行 JavaScript。iPhone「文件」的预览可能不支持答题，请用支持 JavaScript 的 HTML 应用打开。电脑上可用浏览器打开。</p></div><script type="application/json" id="seed"></script><div id="app"></div><dialog id="dialog"></dialog><div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<noscript>请在支持 JavaScript 的浏览器中打开本文件。</noscript>
+<script>
+const shell=document.documentElement.innerHTML
+const singleFile=document.getElementById('kind').content==='file'||location.protocol==='file:'
+const bank=[{"n":"1","t":"判断","q":"一粒稻谷就是一粒种子。","o":["正确","错误"],"a":"B","note":"“一粒种子”改为“一个颖果”或“一个果实”。","b":0,"c":1,"id":"1t1"},{"n":"2","t":"判断","q":"双子叶植物的种子都没有胚乳，单子叶植物的种子都有胚乳。","o":["正确","错误"],"a":"B","note":"本句改为“双子叶植物和单子叶植物均具有胚乳种子和无胚乳种子两种类型”。","b":0,"c":1,"id":"1t2"},{"n":"3","t":"判断","q":"无胚乳种子的养料贮存在子叶中。","o":["正确","错误"],"a":"A","b":0,"c":1,"id":"1t3"},{"n":"4","t":"判断","q":"面粉主要是由小麦种子的子叶加工而成的。","o":["正确","错误"],"a":"B","note":"“子叶”改为“胚乳”。","b":0,"c":1,"id":"1t4"},{"n":"5","t":"判断","q":"休眠种子内的代谢活动完全停止。","o":["正确","错误"],"a":"B","note":"“完全停止”改为“微弱”。","b":0,"c":1,"id":"1t5"},{"n":"6","t":"判断","q":"种子萌发时，所谓“出芽”就是指种子露出了胚芽。","o":["正确","错误"],"a":"B","note":"“胚芽”改为“胚根、胚芽鞘或胚根鞘”。","b":0,"c":1,"id":"1t6"},{"n":"7","t":"判断","q":"种子贮藏时，其含水量越低，代谢活动越弱，越利于贮藏。","o":["正确","错误"],"a":"B","note":"本句改为：“一般种子贮藏时，对含水量有一个安全系数，高于或低于安全系数都不利于贮藏”。","b":0,"c":1,"id":"1t7"},{"n":"8","t":"判断","q":"种子萌发所不可缺少的外界条件是水分、温度和氧气。","o":["正确","错误"],"a":"B","note":"将“水分、温度和氧气”改为“充足的水分，适宜的温度和足够的氧气”。","b":0,"c":1,"id":"1t8"},{"n":"10","t":"判断","q":"种子的基本构造包括胚芽、胚轴、胚根和子叶四部分。","o":["正确","错误"],"a":"B","note":"本句改为“种子的基本构造一般包括种皮、胚和胚乳三部分”。","b":0,"c":1,"id":"1t10"},{"n":"11","t":"判断","q":"所有的种子都具有种皮、胚和胚乳这三部分。","o":["正确","错误"],"a":"B","note":"“种子”改为“有胚乳种子”。","b":0,"c":1,"id":"1t11"},{"n":"12","t":"判断","q":"蚕豆是双子叶植物有胚乳种子。","o":["正确","错误"],"a":"B","note":"“有”改为“无”。","b":0,"c":1,"id":"1t12"},{"n":"13","t":"判断","q":"胚是由胚芽、胚根和胚轴三部分组成。","o":["正确","错误"],"a":"B","note":"本句改为“胚是由胚芽、胚根、胚轴和子叶四部分组成”。","b":0,"c":1,"id":"1t13"},{"n":"15","t":"判断","q":"休眠种子内的代谢活动完全停止。","o":["正确","错误"],"a":"B","note":"“完全停止”改为“微弱”。","b":0,"c":1,"id":"1t15"},{"n":"16","t":"判断","q":"子叶留土的幼苗是由于上胚轴伸长生长的结果。","o":["正确","错误"],"a":"A","b":0,"c":1,"id":"1t16"},{"n":"1","t":"单选","q":"在植物学上称为种子的是（　）。","o":["玉米籽粒","高粱籽粒","向日葵籽粒","花生仁"],"a":"D","note":"花生仁是种子，玉米、高粱的籽粒是颖果，向日葵籽粒是瘦果。","b":1,"c":1,"id":"1q1"},{"n":"2","t":"单选","q":"双子叶植物种子的胚包括（　）。","o":["胚根、胚芽、子叶、胚乳","胚根、胚轴、子叶、胚乳","胚根、胚芽、胚轴","胚根、胚轴、胚芽、子叶"],"a":"D","note":"胚由胚根、胚轴、胚芽和子叶组成，胚乳是胚以外的营养组织。","b":1,"c":1,"id":"1q2"},{"n":"6","t":"单选","q":"下列哪种植物的种子属于有胚乳种子？","o":["大豆","蚕豆","花生","蓖麻"],"a":"D","note":"蓖麻种子成熟时保留发达的胚乳，大豆、蚕豆和花生主要靠子叶贮存养分。","b":1,"c":1,"id":"1q6"},{"n":"11","t":"单选","q":"贮藏种子的最适条件是（　）。","o":["低温","干燥","低温和干燥","低温和避光"],"a":"C","note":"对于常规耐干藏种子，低温和干燥可减弱呼吸作用，减少养分消耗。","b":1,"c":1,"id":"1q11"},{"n":"20","t":"单选","q":"大豆种子萌发形成子叶出土的幼苗，其主要原因是由于（　）生长迅速。","o":["上胚轴","下胚轴","中胚轴","胚根"],"a":"B","note":"大豆的下胚轴伸长时把子叶顶出土面，豌豆则主要靠上胚轴伸长，子叶留土。","b":1,"c":1,"id":"1q20"},{"n":"1","t":"判断","q":"构成生物体结构和功能的基本单位是组织。","o":["正确","错误"],"a":"B","note":"将“组织”改为“细胞”。组织由具有共同来源、形态和功能相近的细胞组成。","b":1,"c":2,"id":"2t1"},{"n":"2","t":"判断","q":"生物膜的特性之一是其具有选择透性。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t2"},{"n":"3","t":"判断","q":"电镜下质膜呈现三层结构。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t3"},{"n":"4","t":"判断","q":"细胞是由细胞分裂或细胞融合而来的。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t4"},{"n":"5","t":"判断","q":"有丝分裂间期的细胞核可分为核膜、核仁和核质三部分。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t5"},{"n":"6","t":"判断","q":"线粒体是细胞内主要的供能细胞器。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t6"},{"n":"7","t":"判断","q":"原生质的各种化学成分中，蛋白质所占比例最大。","o":["正确","错误"],"a":"B","note":"将“蛋白质”改为“水”。按鲜重计算，原生质中含量最多的是水。","b":1,"c":2,"id":"2t7"},{"n":"8","t":"判断","q":"质体是植物特有的细胞器，一切植物都具有质体。","o":["正确","错误"],"a":"B","note":"将“一切植物”改为“除细菌、真菌和蓝藻以外的一切植物”。","b":0,"c":2,"id":"2t8"},{"n":"9","t":"判断","q":"所有植物细胞的细胞壁都具有胞间层、初生壁和次生壁三部分。","o":["正确","错误"],"a":"B","note":"本题可改为“植物细胞壁可分成三层：胞间层、初生壁和次生壁，但不是所有的细胞都具次生壁”。","b":1,"c":2,"id":"2t9"},{"n":"10","t":"判断","q":"质体是一类与碳水化合物合成及贮藏相关的细胞器。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t10"},{"n":"11","t":"判断","q":"胞质运动是胞基质沿一个方向作循环流动。","o":["正确","错误"],"a":"B","note":"本题改为“胞质运动是胞基质在细胞内作有规则的持续的流动，可朝一个方向作循环流动，也可有不同的流动方向”。","b":0,"c":2,"id":"2t11"},{"n":"12","t":"判断","q":"只有多细胞生物才有细胞分化现象。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t12"},{"n":"13","t":"判断","q":"有丝分裂过程中，每一纺锤丝都与染色体的着丝粒相连。","o":["正确","错误"],"a":"B","note":"将“每一纺锤丝都”改为“染色体牵丝”。","b":0,"c":2,"id":"2t13"},{"n":"14","t":"判断","q":"细胞有丝分裂后期无核膜。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t14"},{"n":"15","t":"判断","q":"有丝分裂中DNA复制在G1期进行。","o":["正确","错误"],"a":"B","note":"将“G1”改为“S”。G1 期主要为复制做准备，S 期才进行 DNA 复制。","b":1,"c":2,"id":"2t15"},{"n":"16","t":"判断","q":"细胞分裂可分为核分裂，胞质分裂和减数分裂三种。","o":["正确","错误"],"a":"B","note":"将“核分裂、胞质分裂”改为“无丝分裂、有丝分裂”。或将本题改为“有丝分裂包括核分裂和胞质分裂两个步骤”。","b":0,"c":2,"id":"2t16"},{"n":"17","t":"判断","q":"细胞分裂时，染色体数目减半发生在分裂后期。","o":["正确","错误"],"a":"B","note":"将“细胞”改为“减数”，同时将“分裂后期”改为“后期Ⅰ”。","b":0,"c":2,"id":"2t17"},{"n":"18","t":"判断","q":"减数分裂的结果总是使子细胞染色质只有母细胞的一半。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t18"},{"n":"19","t":"判断","q":"借助光学显微镜，可详细观察生活细胞有丝分裂的全过程。","o":["正确","错误"],"a":"B","note":"删去“生活”二字，因所观察的细胞须经固定染色等处理。","b":0,"c":2,"id":"2t19"},{"n":"20","t":"判断","q":"纺锤丝由微丝组成。","o":["正确","错误"],"a":"B","note":"将“微丝”改为“微管”。","b":0,"c":2,"id":"2t20"},{"n":"21","t":"判断","q":"皮孔是表皮上的通气组织。","o":["正确","错误"],"a":"B","note":"将“表皮”改为“周皮”。表皮上承担气体交换的是气孔。","b":1,"c":2,"id":"2t21"},{"n":"22","t":"判断","q":"水生植物储水组织很发达。","o":["正确","错误"],"a":"B","note":"将“水生植物”改为“旱生的肉质植物”。","b":0,"c":2,"id":"2t22"},{"n":"23","t":"判断","q":"成熟的导管分子和筛管分子都是死细胞。","o":["正确","错误"],"a":"B","note":"将“筛管分子”改为“管胞”或“石细胞”等。筛管分子成熟时虽无核，仍是活细胞。","b":1,"c":2,"id":"2t23"},{"n":"24","t":"判断","q":"活的植物体并非每一个细胞都是有生命的。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t24"},{"n":"25","t":"判断","q":"输导组织是植物体内运输养料的管状结构。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t25"},{"n":"26","t":"判断","q":"筛域即筛管分子的侧壁上特化的初生纹孔场。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t26"},{"n":"27","t":"判断","q":"成熟的筛管分子是无核、无液泡、管状的生活细胞。","o":["正确","错误"],"a":"A","note":"成熟筛管分子保留质膜和部分细胞质，依靠伴胞维持代谢。","b":1,"c":2,"id":"2t27"},{"n":"28","t":"判断","q":"分泌道和分泌腔均由细胞中层溶解而形成。","o":["正确","错误"],"a":"B","note":"将“均由……”改为“或因部分细胞解体后而形成，或因细胞中层溶解，细胞相互分开而形成，或这二种方式相结合而形成”。","b":0,"c":2,"id":"2t28"},{"n":"29","t":"判断","q":"维管植物的主要组织可归纳为皮系统、维管系统和基本系统。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t29"},{"n":"30","t":"判断","q":"细胞生命活动的调控中心是线粒体。","o":["正确","错误"],"a":"B","note":"将“线粒体”改为“细胞核”。","b":0,"c":2,"id":"2t30"},{"n":"31","t":"判断","q":"糊粉粒贮藏的物质是淀粉。","o":["正确","错误"],"a":"B","note":"将“淀粉”改为“蛋白质”或将“糊粉粒”改为“淀粉粒”。","b":1,"c":2,"id":"2t31"},{"n":"32","t":"判断","q":"厚角组织和厚壁组织都是死细胞。","o":["正确","错误"],"a":"B","note":"本题改为“厚角组织是生活细胞，而厚壁组织是死细胞”。","b":1,"c":2,"id":"2t32"},{"n":"33","t":"判断","q":"红海椒表现出红色是因为其果肉细胞中含有花青素。","o":["正确","错误"],"a":"B","note":"将“花青素”改为“有色体”。","b":0,"c":2,"id":"2t33"},{"n":"34","t":"判断","q":"维管束是指由木质部、韧皮部和形成层组成的束状分布的维管组织。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t34"},{"n":"35","t":"判断","q":"有限维管束无形成层，无限维管束有形成层。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t35"},{"n":"36","t":"判断","q":"减数分裂产生四个子细胞。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t36"},{"n":"37","t":"判断","q":"周皮中起保护作用的是木栓层。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t37"},{"n":"38","t":"判断","q":"表皮是一层不含质体的死细胞。","o":["正确","错误"],"a":"B","note":"将“死细胞”改为“生活细胞”。","b":0,"c":2,"id":"2t38"},{"n":"39","t":"判断","q":"植物细胞壁的胞间层主要由果胶物质组成。","o":["正确","错误"],"a":"A","b":0,"c":2,"id":"2t39"},{"n":"40","t":"判断","q":"植物幼嫩的茎通常呈现绿色，是由于其表皮细胞含有叶绿体。","o":["正确","错误"],"a":"B","note":"将“其表皮细胞”改为“紧接表皮的厚角组织”。","b":0,"c":2,"id":"2t40"},{"n":"1","t":"单选","q":"光学显微镜下可看到的细胞器是（　）。","o":["微丝","核糖体","叶绿体","内质网"],"a":"C","note":"叶绿体直径通常为数微米，普通光学显微镜下可辨认其形态。","b":1,"c":2,"id":"2q1"},{"n":"2","t":"单选","q":"光学显微镜下呈现出的细胞结构称（　）。","o":["显微结构","亚显微结构","超显微结构","亚细胞结构"],"a":"A","note":"光学显微镜下能看到的是显微结构，电子显微镜下可进一步观察亚显微结构。","b":1,"c":2,"id":"2q2"},{"n":"3-1","t":"多选","q":"下列细胞结构中，具单层膜结构的有哪些？","o":["叶绿体","线粒体","溶酶体","细胞壁","液泡","质膜","微管","染色体","高尔基体","内质网","核膜","核仁"],"a":"CEFIJ","note":"一层磷脂双分子层算一层生物膜，质膜和液泡膜都属于单层膜。","b":1,"c":2,"id":"2q3-1"},{"n":"3-2","t":"多选","q":"下列细胞结构中，具双层膜结构的有哪些？","o":["叶绿体","线粒体","溶酶体","细胞壁","液泡","质膜","微管","染色体","高尔基体","内质网","核膜","核仁"],"a":"ABK","note":"叶绿体、线粒体都有内膜和外膜，核膜也由内外两层生物膜构成。","b":1,"c":2,"id":"2q3-2"},{"n":"3-3","t":"多选","q":"下列细胞结构中，属于非膜结构的有哪些？","o":["叶绿体","线粒体","溶酶体","细胞壁","液泡","质膜","微管","染色体","高尔基体","内质网","核膜","核仁"],"a":"DGHL","note":"细胞壁在质膜外，微管、染色体和核仁也都没有自己的包膜。","b":1,"c":2,"id":"2q3-3"},{"n":"4","t":"单选","q":"植物细胞初生壁的主要成分是（　）。","o":["纤维素、半纤维素和果胶","木质、纤维素和半纤维素","果胶","角质和纤维素"],"a":"A","note":"初生壁中，纤维素微纤丝构成骨架，半纤维素和果胶构成基质。","b":1,"c":2,"id":"2q4"},{"n":"5","t":"单选","q":"初生纹孔场存在于（　）。","o":["次生壁","初生壁","胞间层","角质层"],"a":"B","note":"初生纹孔场是初生壁中较薄、常有许多胞间连丝穿过的区域。","b":1,"c":2,"id":"2q5"},{"n":"6","t":"单选","q":"糊粉粒贮藏的养分是（　）。","o":["淀粉","脂肪","蛋白质","核酸"],"a":"C","note":"糊粉粒是贮存蛋白质的颗粒，淀粉则贮存在淀粉粒中。","b":1,"c":2,"id":"2q6"},{"n":"7","t":"单选","q":"细胞进行呼吸作用的场所是（　）。","o":["线粒体","叶绿体","核糖体","高尔基体"],"a":"A","note":"线粒体是有氧呼吸的主要场所，糖酵解则在细胞质基质中进行。","b":1,"c":2,"id":"2q7"},{"n":"8","t":"单选","q":"与细胞分泌功能有关的细胞器是（　）。","o":["线粒体","高尔基体","溶酶体","白色体"],"a":"B","note":"高尔基体对分泌物进行加工、分类和包装，再由囊泡运送。","b":1,"c":2,"id":"2q8"},{"n":"9","t":"单选","q":"花生雌蕊柄能将花生的花推入土中，是因为其基部有下列哪种分生组织？","o":["顶端分生组织","侧生分生组织","居间分生组织","原分生组织"],"a":"C","note":"花生雌蕊柄基部的居间分生组织不断分裂，推动带有子房的顶端入土。","b":1,"c":2,"id":"2q9"},{"n":"10","t":"单选","q":"有丝分裂过程中，细胞内DNA含量在（　）加倍。","o":["间期","前期","中期","后期"],"a":"A","note":"DNA 在分裂间期的 S 期复制，此时 DNA 含量加倍，染色体数目不变。","b":1,"c":2,"id":"2q10"},{"n":"12","t":"单选","q":"在减数分裂过程中，由于（　），因而染色体数目减少了一半。","o":["细胞分裂两次，DNA未复制","细胞分裂两次，DNA复制一次","细胞分裂两次，DNA复制两次","细胞分裂一次，DNA复制一次"],"a":"B","note":"DNA 只复制一次，随后同源染色体和姐妹染色单体在两次分裂中分别分离。","b":1,"c":2,"id":"2q12"},{"n":"13","t":"单选","q":"减数分裂中，四联体形成于前期Ⅰ的（　）。","o":["细线期","偶线期","粗线期","双线期","终变期"],"a":"B","note":"偶线期同源染色体联会，每对共含四条染色单体，形成四联体。","b":1,"c":2,"id":"2q13"},{"n":"18","t":"单选","q":"裸子植物靠（　）输导水分。","o":["导管和管胞","管胞","筛管","筛胞"],"a":"B","note":"大多数裸子植物的木质部主要靠管胞输水，管胞也有支持作用。","b":1,"c":2,"id":"2q18"},{"n":"20","t":"单选","q":"次生分生组织可由（　）直接转变而成。","o":["原分生组织","初生分生组织","侧生分生组织","薄壁组织"],"a":"D","note":"已分化的薄壁细胞可以恢复分裂能力，形成次生分生组织。","b":1,"c":2,"id":"2q20"},{"n":"22","t":"单选","q":"周皮上的通气结构是（　）。","o":["气孔","皮孔","穿孔","纹孔"],"a":"B","note":"皮孔中的细胞排列疏松，便于气体通过周皮，表皮的通气结构则是气孔。","b":1,"c":2,"id":"2q22"},{"n":"24","t":"单选","q":"水稻和小麦等禾本科植物拔节、抽穗时，茎迅速长高，是借助（　）的活动。","o":["顶端分生组织","侧生分生组织","次生分生组织","居间分生组织"],"a":"D","note":"禾本科植物的节间基部保留居间分生组织，其细胞分裂后伸长，使节间迅速增长。","b":1,"c":2,"id":"2q24"},{"n":"26","t":"单选","q":"厚角组织与厚壁组织的差别，在于厚壁组织是（　）。","o":["死细胞，壁均匀地次生加厚","活细胞，壁均匀地次生加厚","死细胞，壁均匀地初生加厚","活细胞，壁均匀地初生加厚"],"a":"A","note":"原题题干及选项有缺字，已按上下文补全，沿用原答案 A。厚角组织由活细胞组成，初生壁不均匀加厚。","b":1,"c":2,"id":"2q26"},{"n":"31","t":"单选","q":"下列哪种组织常常有叶绿体，能进行光合作用？","o":["厚壁组织","厚角组织","输导组织","分泌组织"],"a":"B","note":"厚角组织由活细胞组成，常位于幼茎表皮下，含叶绿体时能兼行光合作用。","b":1,"c":2,"id":"2q31"},{"n":"34","t":"单选","q":"韭菜叶切断后，能继续生长，是因为下列何种生长的结果。","o":["顶端生长","侧生生长","居间生长","产生离层"],"a":"C","note":"韭菜叶基部的居间分生组织在叶片被割后仍能分裂，促使叶片继续生长。","b":1,"c":2,"id":"2q34"},{"n":"35","t":"单选","q":"胞间层的主要成份是（　）。","o":["纤维素","果胶质","蛋白质","淀粉"],"a":"B","note":"胞间层又称中层，富含果胶质，能把相邻细胞黏合起来。","b":1,"c":2,"id":"2q35"},{"n":"37","t":"单选","q":"下列哪一种导管木质化程度最高？","o":["孔纹导管","网纹导管","螺纹导管","梯纹导管"],"a":"A","note":"孔纹导管的次生壁除纹孔外几乎全部加厚并木质化，覆盖范围最大。","b":1,"c":2,"id":"2q37"},{"n":"1","t":"判断","q":"直根系多为深根系，须根系多为浅根系。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t1"},{"n":"2","t":"判断","q":"在作物的间作和套种中，往往将具须根系作物和具直根系的作物搭配。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t2"},{"n":"3","t":"判断","q":"根的初生结构中皮层发达，次生结构中仍有皮层存在。","o":["正确","错误"],"a":"B","note":"次生结构中无皮层存在。","b":0,"c":3,"id":"3t3"},{"n":"4","t":"判断","q":"不定根是由中柱鞘细胞恢复分裂产生的。","o":["正确","错误"],"a":"B","note":"本句改为：“不定根是由茎、叶、老根或胚轴上生出的根。不定根的起源可以是外生源，也可以是内生源。”","b":0,"c":3,"id":"3t4"},{"n":"5","t":"判断","q":"初生根、次生根在植物学上与农业上有不同的含义。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t5"},{"n":"6","t":"判断","q":"主根和侧根属初生根，不定根属次生根。","o":["正确","错误"],"a":"B","note":"本句可改为：“植物学上又把主根叫初生根，主根上生出的侧根叫次生根”。","b":0,"c":3,"id":"3t6"},{"n":"7","t":"判断","q":"根毛分布在根尖的伸长区和成熟区。","o":["正确","错误"],"a":"B","note":"删去“伸长区和”。","b":0,"c":3,"id":"3t7"},{"n":"8","t":"判断","q":"成熟区(根毛区)的每部分都具有很强的吸收力。","o":["正确","错误"],"a":"B","note":"本句可改为：“成熟区具根毛部分吸收力很强，失去根毛的成熟区部分主要是进行输导和支持的功能”。","b":0,"c":3,"id":"3t8"},{"n":"9","t":"判断","q":"根尖在生长过程中其四个部分逐渐长长。","o":["正确","错误"],"a":"B","note":"可将“逐渐长长”改为“保持一定长度”。","b":0,"c":3,"id":"3t9"},{"n":"10","t":"判断","q":"在初生根的横切面上，初生木质部和初生韧皮部各三束，故为“六原型”。","o":["正确","错误"],"a":"B","note":"将“故为‘六原型’”改为“有三个木质部脊，故为三原型”。","b":0,"c":3,"id":"3t10"},{"n":"11","t":"判断","q":"根的中柱鞘细胞具有凯氏带。","o":["正确","错误"],"a":"B","note":"将“中柱鞘”改为“内皮层”。","b":0,"c":3,"id":"3t11"},{"n":"12","t":"判断","q":"根中木质部发育方式为内始式，而韧皮部则为外始式。","o":["正确","错误"],"a":"B","note":"本句改为：“根中初生木质部和初生韧皮部发育成熟的方式均为外始式”。","b":0,"c":3,"id":"3t12"},{"n":"13","t":"判断","q":"根毛与侧根的来源是一致的。","o":["正确","错误"],"a":"B","note":"本句可改为：“根毛是根表皮细胞向外的突起，侧根是中柱鞘细胞分裂产生的”。","b":0,"c":3,"id":"3t13"},{"n":"14","t":"判断","q":"侧根为定根，起源于根毛区内中柱鞘的一定部位，即总是发生于原生木质部与原生韧皮部之间的地方。","o":["正确","错误"],"a":"B","note":"将“即总是发生于原生木质部与原生韧皮部之间的地方”改为“如在初生木质部为二原型的根上，侧根发生在对着初生韧皮部或初生韧皮部与初生木质部之间，在三原型的根上，侧根是正对着初生木质部发生的。”","b":0,"c":3,"id":"3t14"},{"n":"15","t":"判断","q":"侧根的发生与根的顶端分生组织无关。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t15"},{"n":"16","t":"判断","q":"根的初生木质部在次生木质部的内方。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t16"},{"n":"17","t":"判断","q":"根的木栓形成层最早起源于中柱鞘细胞。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t17"},{"n":"18","t":"判断","q":"木栓形成层只能来自中柱鞘。","o":["正确","错误"],"a":"B","note":"本句可改为“木栓形成层最早产生于中柱鞘部分，以后新木栓形成层逐渐内移，可深达次生韧皮部的外方。”","b":0,"c":3,"id":"3t18"},{"n":"19","t":"判断","q":"水稻、小麦根无次生生长。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t19"},{"n":"20","t":"判断","q":"根瘤是根瘤菌在植物根内寄生所形成的复合体。","o":["正确","错误"],"a":"B","note":"根瘤是根瘤菌与植物根共生形成的复合体。","b":0,"c":3,"id":"3t20"},{"n":"22","t":"判断","q":"根瘤只见于豆科植物根部。","o":["正确","错误"],"a":"B","note":"本句可改为“根瘤主要见于豆科植物的根上，桤木、杨梅、苏铁、罗汉松等非豆科植物的根上也具有根瘤”。","b":0,"c":3,"id":"3t22"},{"n":"23","t":"判断","q":"菌根是细菌与种子植物共生的根。","o":["正确","错误"],"a":"B","note":"将“细菌”改为“真菌”。","b":0,"c":3,"id":"3t23"},{"n":"24","t":"判断","q":"产生簇生叶序的主要原因是由于茎节间缩短的缘故。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t24"},{"n":"26","t":"判断","q":"一株植物只有一个顶芽，但可有多个腋芽。","o":["正确","错误"],"a":"B","note":"本句可改为：“一株植物主干和每一侧枝顶端通常各有一顶芽，部分或全部叶腋内各有一个或几个腋芽。”","b":0,"c":3,"id":"3t26"},{"n":"27","t":"判断","q":"叶芽将来发育成叶，花芽将来发育成花。","o":["正确","错误"],"a":"B","note":"“叶芽将发育成叶”可改为“叶芽(更合适的名称为枝芽)发育成枝条”。“花”改为“花或花序”。","b":0,"c":3,"id":"3t27"},{"n":"31","t":"判断","q":"侧根与侧枝的起源方式不同，前者为内起源，后者为外起源。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t31"},{"n":"32","t":"判断","q":"淀粉鞘是植物茎中普遍存在的结构。","o":["正确","错误"],"a":"B","note":"本句可改为：“淀粉鞘只见于部分植物如旱金莲、南瓜等的茎中”。","b":0,"c":3,"id":"3t32"},{"n":"33","t":"判断","q":"根的初生木质部成熟方式为外始式，而在茎中则为内始式。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t33"},{"n":"34","t":"判断","q":"植物的表皮细胞是一层不含质体的死细胞构成。","o":["正确","错误"],"a":"B","note":"本句可改为：“植物的表皮细胞是由一层活细胞组成，一般不具叶绿体”。","b":0,"c":3,"id":"3t34"},{"n":"35","t":"判断","q":"茎中无凯氏带。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t35"},{"n":"36","t":"判断","q":"维管束在初生木质部和初生韧皮部间存在形成层的叫有限维管束，无形成层的叫无限维管束。","o":["正确","错误"],"a":"B","note":"“有限维管束”改为“无限维管束”，“无限维管束”改为“有限维管束”。","b":0,"c":3,"id":"3t36"},{"n":"38","t":"判断","q":"玉米茎的维管束主要由维管束鞘和次生木质部，次生韧皮部构成。","o":["正确","错误"],"a":"B","note":"句中“次生”均改为“初生”。","b":0,"c":3,"id":"3t38"},{"n":"40","t":"判断","q":"维管射线包括木射线和韧皮射线。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t40"},{"n":"42","t":"判断","q":"植物的次生生长就是产生周皮和次生维管组织的过程。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t42"},{"n":"43","t":"判断","q":"观察茎的初生结构和次生结构都是从节处取横切面。","o":["正确","错误"],"a":"B","note":"“节”改为“节间”。","b":0,"c":3,"id":"3t43"},{"n":"44","t":"判断","q":"所谓树皮就是指木栓组织。","o":["正确","错误"],"a":"B","note":"本句可改为“树皮是木本植物茎的形成层以外的部分”。","b":0,"c":3,"id":"3t44"},{"n":"45","t":"判断","q":"树皮中的外树皮全是死组织，内树皮主要是活组织。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t45"},{"n":"46","t":"判断","q":"树皮上死的外树皮即周皮。","o":["正确","错误"],"a":"B","note":"“周皮”改为“木栓及其外方的死组织”。","b":0,"c":3,"id":"3t46"},{"n":"47","t":"判断","q":"根与茎的木栓形成层最早起源于中柱鞘。","o":["正确","错误"],"a":"B","note":"本句可改为“根的木栓形成层最早起源于中柱鞘，而茎第一次形成的木栓形成层，在各种植物中有不同起源，有些起源于皮层的第一细胞层，有些起源于皮层的第二、三细胞层，有些起源于表皮或近韧皮部的薄壁组织”。","b":0,"c":3,"id":"3t47"},{"n":"48","t":"判断","q":"玉米茎秆比大豆茎杆粗是因为玉米茎内维管形成层活动比大豆维管形成层活动快的缘故。","o":["正确","错误"],"a":"B","note":"玉米茎秆较粗与初生增厚分生组织的活动有关。玉米茎中没有维管形成层。","b":0,"c":3,"id":"3t48"},{"n":"49","t":"判断","q":"茎次生生长中，心材直径逐渐加大，边材则相对地保持一定的宽度。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t49"},{"n":"50","t":"判断","q":"早材又称春材或心材，晚材又称秋材或边材。","o":["正确","错误"],"a":"B","note":"删去句中“或心材”和“或边材”。","b":0,"c":3,"id":"3t50"},{"n":"51","t":"判断","q":"边材属次生木质部，心材属初生木质部","o":["正确","错误"],"a":"B","note":"边材和心材均属次生木质部。边材位于外侧，色泽较淡，心材位于内侧，色泽较深。","b":0,"c":3,"id":"3t51"},{"n":"53","t":"判断","q":"判断枝条的生长龄，可看芽鳞痕，而计算大树的生长龄，则可看年轮数。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t53"},{"n":"54","t":"判断","q":"不完全叶中有一类仅具叶柄。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t54"},{"n":"55","t":"判断","q":"等面叶即指叶内无栅栏组织和海绵组织的区别。","o":["正确","错误"],"a":"B","note":"本句应改为：“等面叶是指叶肉没有栅栏组织和海绵组织的分化或叶上下面都同样地具有栅栏组织。”","b":0,"c":3,"id":"3t55"},{"n":"56","t":"判断","q":"羽状三出复叶的顶端小叶柄比侧生小叶柄长。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t56"},{"n":"57","t":"判断","q":"单叶的叶柄与复叶小叶柄基部均有腋芽。","o":["正确","错误"],"a":"B","note":"本句应改为：“单叶的叶柄基部有腋芽，而复叶小叶柄基部则无腋芽”。","b":0,"c":3,"id":"3t57"},{"n":"59","t":"判断","q":"会落叶的树叫落叶树，不会落叶的树叫常绿树。","o":["正确","错误"],"a":"B","note":"本句应改为：“落叶树是指寒冷或干旱季节到来时，叶同时枯死脱落的树种；常绿树是指春、夏季时，新叶发生后老叶才逐渐脱落，终年常绿的树种。”","b":0,"c":3,"id":"3t59"},{"n":"60","t":"判断","q":"落叶树于深秋或早夏落叶是对植物本身有利的一种正常生物学现象。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t60"},{"n":"61","t":"判断","q":"叶脱落后留在茎上的痕迹称叶迹。","o":["正确","错误"],"a":"B","note":"“叶迹”改为“叶痕”。","b":0,"c":3,"id":"3t61"},{"n":"62","t":"判断","q":"叶一般正面颜色深，是因为上表皮细胞含叶绿体多。","o":["正确","错误"],"a":"B","note":"本句改为：“叶一般正面颜色深，是因为这类叶为异面叶，近上表皮为栅栏组织，近下表皮为海绵组织，和海绵组织相比栅栏组织含叶绿体较多，而且排列紧凑”。","b":0,"c":3,"id":"3t62"},{"n":"63","t":"判断","q":"双子叶植物中，有的植物具平行叶脉。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t63"},{"n":"64","t":"判断","q":"禾本科植物的叶多为等面叶。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t64"},{"n":"65","t":"判断","q":"气孔器具副卫细胞的现象在单子叶植物与双子叶植物中均存在。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t65"},{"n":"69","t":"判断","q":"植物的各个器官都有发生变态的例子。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t69"},{"n":"74","t":"判断","q":"花生与马铃薯(土豆)的果实均在土中发育成熟。","o":["正确","错误"],"a":"B","note":"本句可改为：“花生的果实和马铃薯(土豆)的块茎均在土中发育”。","b":0,"c":3,"id":"3t74"},{"n":"75","t":"判断","q":"南瓜和葡萄的卷须都是茎卷须。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t75"},{"n":"76","t":"判断","q":"文竹、天门冬进行光合作用的主要器官是叶状茎。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t76"},{"n":"77","t":"判断","q":"竹的竹鞭是根状茎，莲的藕也是根状茎。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t77"},{"n":"78","t":"判断","q":"成熟的大蒜主要食用部分是肥大的腋芽。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t78"},{"n":"79","t":"判断","q":"豌豆的卷须是小叶变态，属叶卷须。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t79"},{"n":"80","t":"判断","q":"食虫植物捕虫的结构是变态的叶。","o":["正确","错误"],"a":"A","b":0,"c":3,"id":"3t80"},{"n":"5","t":"单选","q":"根的吸收作用主要在（　）。","o":["根冠","分生区","根毛区","伸长区"],"a":"C","note":"根毛是表皮细胞的突起，能大幅增加根与土壤接触的面积。","b":1,"c":3,"id":"3q5"},{"n":"16","t":"单选","q":"禾本科植物根的内皮层细胞在发育后期常五面增厚只有（　）是薄的。","o":["横壁","径向壁","内切向壁","外切向壁"],"a":"D","note":"外切向壁朝向皮层，禾本科根的内皮层五面增厚后常在横切面上呈 U 形。","b":1,"c":3,"id":"3q16"},{"n":"19","t":"单选","q":"凯氏带是（　）的带状增厚","o":["木质化和栓质化","木质化和角质化","栓质化和角质化","木质化和矿质化"],"a":"A","note":"按本题库的传统表述，凯氏带是内皮层细胞径向壁和横壁上木质化、栓质化的带状加厚。","b":1,"c":3,"id":"3q19"},{"n":"23","t":"单选","q":"根部形成层产生之初为（　）。","o":["条状","环状","波状","圆环"],"a":"A","note":"形成层先在初生木质部与初生韧皮部之间分段出现，随后才连成波状环。","b":1,"c":3,"id":"3q23"},{"n":"24","t":"单选","q":"植物根和茎中，各种初生组织在次生生长产生的压力之下遭受破坏，但（　）例外。","o":["初生木质部","初生韧皮部","表皮","皮层"],"a":"A","note":"初生木质部位于次生木质部内侧，可随根、茎增粗保留下来。","b":1,"c":3,"id":"3q24"},{"n":"25","t":"单选","q":"根的木栓形成层最初由（　）细胞恢复分裂而形成。","o":["表皮","外皮层","内皮层","中柱鞘"],"a":"D","note":"双子叶植物根中，最早的木栓形成层通常由中柱鞘细胞恢复分裂形成。","b":1,"c":3,"id":"3q25"},{"n":"27","t":"单选","q":"根瘤细菌与豆科植物根的关系是（　）。","o":["共生","寄生","腐生","竞争"],"a":"A","note":"根瘤菌为植物固定氮，植物为根瘤菌提供有机养料和生活场所。","b":1,"c":3,"id":"3q27"},{"n":"31","t":"单选","q":"观察根的初生结构，最好是在根尖的（　）作横切制片。","o":["分生区","伸长区","根毛区","根冠"],"a":"C","note":"根毛区又称成熟区，表皮、皮层和维管柱等初生组织已分化，容易辨认。","b":1,"c":3,"id":"3q31"},{"n":"34","t":"单选","q":"柑桔的分枝方式为（　）。","o":["单轴分枝","合轴分枝","二叉分枝","分蘖"],"a":"B","note":"柑桔的顶芽停止生长后，由邻近侧芽接替延伸，主轴由多段枝条组成。","b":1,"c":3,"id":"3q34"},{"n":"35","t":"单选","q":"禾本科植物的分枝方式特称为（　）。","o":["单轴分枝","合轴分枝","二叉分枝","分蘖"],"a":"D","note":"禾本科植物从茎基部节上的腋芽长出分枝，这种分枝方式称为分蘖。","b":1,"c":3,"id":"3q35"},{"n":"36","t":"单选","q":"竹子的分枝方式为（　）。","o":["单轴分枝","合轴分枝","二叉分枝","分蘖"],"a":"D","note":"竹属于禾本科，按本题库口径，从地下茎的芽抽生新竹属于分蘖。","b":1,"c":3,"id":"3q36"},{"n":"40","t":"单选","q":"茎上叶和芽的发生属于（　）。","o":["外始式","内始式","外起源","内起源"],"a":"C","note":"叶和芽原基起源于茎尖表层或近表层组织，侧根则从根的中柱鞘内起源。","b":1,"c":3,"id":"3q40"},{"n":"42","t":"单选","q":"棉花的分枝方式为（　）。","o":["单轴分枝","合轴分枝","二叉分枝","分蘖"],"a":"B","note":"本题按棉花果枝的典型分枝方式作答，果枝顶芽形成花后，由侧芽接替生长。","b":1,"c":3,"id":"3q42"},{"n":"44","t":"单选","q":"茎和叶的初生保护组织是（　）。","o":["韧皮部","形成层","表皮","皮层"],"a":"C","note":"幼茎和叶的最外层是表皮，由原表皮发育而来。","b":1,"c":3,"id":"3q44"},{"n":"45","t":"单选","q":"根和茎的次生保护组织是（　）。","o":["韧皮部","形成层","表皮","周皮"],"a":"D","note":"次生生长时，木栓层、木栓形成层和栓内层共同组成周皮，接替表皮发挥保护作用。","b":1,"c":3,"id":"3q45"},{"n":"53","t":"单选","q":"植物的一个年轮包括（　）。","o":["心材与边材","早材与晚材","硬材与软材"],"a":"B","note":"同一生长季先形成的早材和后形成的晚材合为一个年轮，心材和边材则可各含多个年轮。","b":1,"c":3,"id":"3q53"},{"n":"60","t":"单选","q":"双子叶植物茎内的次生木质部由（　）分裂、生长和分化而成。","o":["束中形成层细胞","束间形成层细胞","纺锤状原始细胞","射线原始细胞"],"a":"C","note":"本题考查次生木质部的轴向系统，由纺锤状原始细胞形成，木射线则来自射线原始细胞。","b":1,"c":3,"id":"3q60"},{"n":"62","t":"单选","q":"产生根或茎的次生结构是靠（　）。","o":["顶端分生组织","侧生分生组织","居间分生组织","额外形成层"],"a":"B","note":"维管形成层和木栓形成层都属于侧生分生组织，活动时使根和茎增粗。","b":1,"c":3,"id":"3q62"},{"n":"64","t":"单选","q":"禾本科植物茎维管束中的维管束鞘为（　）。","o":["薄壁组织","厚壁组织","厚角组织","基本组织"],"a":"B","note":"禾本科茎的维管束鞘常含壁厚、木质化的纤维，能起机械支持作用。","b":1,"c":3,"id":"3q64"},{"n":"71","t":"单选","q":"禾谷类作物的叶包括（　）等部分。","o":["叶柄、叶鞘、叶片、托叶","叶柄、叶舌、叶耳、叶片","叶鞘、叶舌、叶耳、叶片","托叶、叶鞘、叶舌、叶耳、叶片"],"a":"C","note":"禾谷类叶鞘包住茎，叶片与叶鞘相接处可有叶舌和叶耳，通常没有明显叶柄。","b":1,"c":3,"id":"3q71"},{"n":"76","t":"单选","q":"（　）的叶为异面叶。","o":["叶上、下表皮色泽不同","叶上、下表皮气孔分布不同","叶上、下表皮分别为单层和多层细胞","叶肉分化为栅栏组织和海绵组织"],"a":"D","note":"典型异面叶的上、下两侧结构不同，近上表皮多为栅栏组织，近下表皮多为海绵组织。","b":1,"c":3,"id":"3q76"},{"n":"77","t":"单选","q":"叶片中可进行光合作用的结构是（　）。","o":["表皮","栅栏组织","海绵组织","栅栏组织和海绵组织","栅栏组织、海绵组织和保卫细胞"],"a":"E","note":"除两类叶肉细胞外，气孔的保卫细胞通常也有叶绿体，能进行光合作用。","b":1,"c":3,"id":"3q77"},{"n":"78","t":"单选","q":"栅栏组织属于（　）。","o":["薄壁组织","分生组织","保护组织","机械组织"],"a":"A","note":"栅栏细胞虽排列紧密，但细胞壁薄、富含叶绿体，属于同化薄壁组织。","b":1,"c":3,"id":"3q78"},{"n":"82","t":"单选","q":"旱生植物叶利于减少蒸腾的特征有（　）。","o":["叶小","多茸毛","角质层发达和气孔下陷","海绵组织发达","A、B和C","A、B、C和D"],"a":"E","note":"小叶减少蒸腾面积，茸毛、厚角质层和下陷气孔有助于减少失水，发达的海绵组织不属于此类特征。","b":1,"c":3,"id":"3q82"},{"n":"84","t":"单选","q":"叶片较大而薄，表皮的角质层薄，气孔较少，是（　）叶的特点。","o":["沉水植物","旱生植物","阴地植物","阳地植物"],"a":"C","note":"阴地植物的叶片大而薄，有利于在弱光下扩大受光面积。","b":1,"c":3,"id":"3q84"},{"n":"86","t":"单选","q":"在正常气候条件下，植物气孔一般（　）。","o":["保持开张状态","保持关闭状态","随时开闭","周期性开闭"],"a":"D","note":"多数植物的气孔在白天开放、夜间关闭，开闭随昼夜呈周期性变化。","b":1,"c":3,"id":"3q86"},{"n":"92","t":"单选","q":"我们食用的红薯是（　）。","o":["块根","块茎","肉质根","根状茎"],"a":"A","note":"红薯由不定根或侧根膨大贮藏养分形成，区别于有节和芽眼的马铃薯块茎。","b":1,"c":3,"id":"3q92"},{"n":"93","t":"单选","q":"榕树在侧枝上下垂，并扎入地面的根，属（　）。","o":["不定根","气生根","支柱根","A、B和C"],"a":"D","note":"按发生位置看是枝上长出的不定根，按生长环境看是气生根，入土后起支持作用，故也称支柱根。","b":1,"c":3,"id":"3q93"},{"n":"94","t":"单选","q":"马铃薯的食用部分是（　）。","o":["块根","块茎","根状茎","球茎"],"a":"B","note":"马铃薯由地下匍匐茎的末端膨大形成，表面有芽眼，是识别块茎的依据。","b":1,"c":3,"id":"3q94"},{"n":"95","t":"单选","q":"具有变态根的植物是（　）。","o":["马铃薯","生姜","大蒜","红薯"],"a":"D","note":"红薯为块根，马铃薯、生姜和大蒜的贮藏结构分别为块茎、根状茎和鳞茎。","b":1,"c":3,"id":"3q95"},{"n":"96","t":"单选","q":"生姜属于变态的（　）。","o":["根","茎","叶","果"],"a":"B","note":"生姜有明显的节、节间和芽，是横卧地下的根状茎。","b":1,"c":3,"id":"3q96"},{"n":"97","t":"单选","q":"马铃薯的块茎上凹陷处具有（　）。","o":["定芽","不定芽","定根","不定根"],"a":"A","note":"马铃薯芽眼中的芽生在退化鳞叶的叶腋，位置固定，属于定芽。","b":1,"c":3,"id":"3q97"},{"n":"98","t":"单选","q":"洋葱的主要食用部分是（　）。","o":["鳞茎","鳞叶","叶状茎","小鳞茎"],"a":"B","note":"洋葱整个贮藏器官叫鳞茎，其中层层包裹、肥厚多汁的食用部分主要是鳞叶。","b":1,"c":3,"id":"3q98"},{"n":"99","t":"单选","q":"刺槐的刺是（　）。","o":["茎刺","皮刺","托叶刺"],"a":"C","note":"刺槐的刺成对着生在叶柄基部，由托叶变态而来。","b":1,"c":3,"id":"3q99"},{"n":"100","t":"单选","q":"下列哪一组属于同源器官。","o":["马铃薯和红薯","葡萄和豌豆的卷须","月季和仙人掌上的刺","莲藕和荸荠"],"a":"D","note":"莲藕是根状茎，荸荠是球茎，二者都由茎变态而来，故为同源器官。","b":1,"c":3,"id":"3q100"},{"n":"1","t":"判断","q":"花是适应于生殖的变态短枝。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t1"},{"n":"2","t":"判断","q":"既有花萼又有花冠的花称为重瓣花。","o":["正确","错误"],"a":"B","note":"“重瓣花”改为“两被花”或“重被花”。","b":0,"c":4,"id":"4t2"},{"n":"3","t":"判断","q":"单雌蕊子房仅由一心皮构成一室，复雌蕊子房则可以由数个心皮形成数室或一室。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t3"},{"n":"4","t":"判断","q":"子房的心皮数目一定等于子房室数。","o":["正确","错误"],"a":"B","note":"一个心皮通常形成一室，合生心皮可形成一室或多室。侧膜胎座的子房就可由多个心皮合成一室。","b":0,"c":4,"id":"4t4"},{"n":"7","t":"判断","q":"禾本科植物的一个小穗就是一朵花。","o":["正确","错误"],"a":"B","note":"“一朵花”改为“一个穗状花序”。","b":0,"c":4,"id":"4t7"},{"n":"8","t":"判断","q":"禾本科植物例如水稻、小麦、玉米等的小穗，实际上代表一朵小花，其中的颖片、稃片、浆片等均是由花被演变而来的。","o":["正确","错误"],"a":"B","note":"本句可改为“禾本科植物例如水稻、小麦和玉米等的小穗，实际上是穗状花序，其中颖片是总苞，内、外稃是小苞片和苞片，浆片是小花的花被”。也有的教材认为稃片是花被片。","b":0,"c":4,"id":"4t8"},{"n":"10","t":"判断","q":"花粉粒是由造孢细胞经花粉母细胞阶段发育而来的，因此它的发育与花粉囊壁层的发育无关。","o":["正确","错误"],"a":"B","note":"“因此它的形成与花粉囊壁层的发育无关”。可改为：“花粉粒在发育过程中须从花粉囊壁中的绒毡层细胞取得营养，绒毡层功能失常可能导致花粉败育”。","b":0,"c":4,"id":"4t10"},{"n":"11","t":"判断","q":"花粉母细胞经过连续两次有丝分裂可形成四个精子。","o":["正确","错误"],"a":"B","note":"本句可改为“花粉母细胞经过减数分裂产生四个小孢子，每一个小孢子最后发育成具有两个精子的雄配子体（成熟花粉粒或花粉管）”。","b":0,"c":4,"id":"4t11"},{"n":"12","t":"判断","q":"卵细胞具有高度的极性。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t12"},{"n":"13","t":"判断","q":"一个胚囊母细胞只能产生一个胚囊。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t13"},{"n":"14","t":"判断","q":"闭花传粉属自花传粉，开花传粉属异花传粉。","o":["正确","错误"],"a":"B","note":"“开花传粉属异花传粉”可改为“开花传粉可进行自花传粉，也可异花传粉”。","b":0,"c":4,"id":"4t14"},{"n":"15","t":"判断","q":"花单性是实现异花传粉必不可少的条件。","o":["正确","错误"],"a":"B","note":"本句可改为“花单性是一些植物对异花传粉的适应方式之一，但不是异花传粉的必要条件，两性花也能实行异花传粉”。","b":0,"c":4,"id":"4t15"},{"n":"16","t":"判断","q":"卵细胞是雌配子，成熟的花粉粒是雄配子。","o":["正确","错误"],"a":"B","note":"“雄配子”可改为“雄配子体”，或将“成熟花粉粒”改为“精子”。","b":0,"c":4,"id":"4t16"},{"n":"17","t":"判断","q":"双受精是种子植物的重要特征之一。","o":["正确","错误"],"a":"B","note":"“种子”改为“被子”。","b":0,"c":4,"id":"4t17"},{"n":"19","t":"判断","q":"植物异花传粉依传粉媒介的不同，可分两大类，即风媒传粉和虫媒传粉。","o":["正确","错误"],"a":"B","note":"可改为“植物异花受粉依传粉媒介的不同，可分为风媒传粉、虫媒传粉、鸟媒传粉和水媒传粉等类型，其中以风媒传粉和虫媒传粉为主要形式”。","b":0,"c":4,"id":"4t19"},{"n":"20","t":"判断","q":"花芳香是吸引昆虫传粉的适应特性，花恶臭是驱避昆虫以实现自花传粉的一种适应特性。","o":["正确","错误"],"a":"B","note":"本句可改为“花芳香或恶臭，以吸引不同喜好的昆虫前来传粉”。","b":0,"c":4,"id":"4t20"},{"n":"21","t":"判断","q":"花粉粒外壁上的蛋白质和内壁上的蛋白质来源不同，前者来自绒毡层细胞的分泌物，后者由花粉细胞本身合成。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t21"},{"n":"22","t":"判断","q":"单歧聚伞花序属于有限花序类型。","o":["正确","错误"],"a":"A","note":"原答案表标为“错”，其改错内容实际对应下一题。单歧聚伞花序的顶花先开，属于有限花序。","b":0,"c":4,"id":"4t22"},{"n":"23","t":"判断","q":"有些植物不产生花器官也能结果，如无花果。","o":["正确","错误"],"a":"B","note":"原答案表标为“对”，根据原文改错内容订正为“错”。无花果有花，许多小花藏在隐头花序内。","b":0,"c":4,"id":"4t23"},{"n":"24","t":"判断","q":"佛焰花序属于肉穗花序。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t24"},{"n":"26","t":"判断","q":"二体雄蕊就是一朵花中只有两个离生的雄蕊。","o":["正确","错误"],"a":"B","note":"原答案表标为“对”，此处订正为“错”。二体雄蕊指雄蕊的花丝连合成两束，如豌豆的十枚雄蕊中九枚相连、一枚独立。","b":0,"c":4,"id":"4t26"},{"n":"27","t":"判断","q":"花粉管在雌蕊某些组织或细胞产生的化学物质的诱导下定向生长。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t27"},{"n":"28","t":"判断","q":"色、香、蜜是虫媒花对引诱昆虫传粉的适应性特征，虫媒花三者兼有，缺一不可。","o":["正确","错误"],"a":"B","note":"虫媒花可兼有色、香、蜜这三种特征，也可仅具有其中一两种。","b":0,"c":4,"id":"4t28"},{"n":"29","t":"判断","q":"无融合生殖产生的后代都是可育的。","o":["正确","错误"],"a":"B","note":"无融合生殖产生的后代并非都可育。例如，未受精的单倍体卵细胞直接发育成的单倍体植株通常高度不育。","b":0,"c":4,"id":"4t29"},{"n":"30","t":"判断","q":"由珠心或珠被的细胞直接发育而成的胚称不定胚。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t30"},{"n":"31","t":"判断","q":"无配子生殖指没有配子的参与，而形成胚的过程。","o":["正确","错误"],"a":"B","note":"本句可改为“无配子生殖指由助细胞、反足细胞或极核等非生殖细胞发育成胚的现象。而由珠心细胞直接发育成胚，虽无配子参与，但不称无配子生殖而属无孢子生殖”。","b":0,"c":4,"id":"4t31"},{"n":"32","t":"判断","q":"植物在某些情况下，自花传粉较异花传粉更优越。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t32"},{"n":"33","t":"判断","q":"无胚乳种子不形成胚乳。","o":["正确","错误"],"a":"B","note":"本句可改为：“无胚乳种子一般是在胚发育过程中已形成的胚乳，其营养被胚吸收，种子成熟时无胚乳，并非不形成胚乳，但也有些无胚乳种子根本不形成胚乳，即受精极核不发育而退化，如兰科植物”。","b":0,"c":4,"id":"4t33"},{"n":"36","t":"判断","q":"未受精也能形成种子的现象叫单性结实。","o":["正确","错误"],"a":"B","note":"“单性结实”改为“无融合生殖”。","b":0,"c":4,"id":"4t36"},{"n":"37","t":"判断","q":"所谓无籽果实就是经过单性结实产生的不含种子的果实。","o":["正确","错误"],"a":"B","note":"删去“所谓”一词，将“就是”改为“包括”。因为并非所有的无子果实都是单性结实的产物。有性生殖过程中，胚发育受阻也可形成无子果实。","b":0,"c":4,"id":"4t37"},{"n":"38","t":"判断","q":"植物的珠被层数与其种皮层总是相同的。","o":["正确","错误"],"a":"B","note":"本句可改为“植物的珠被仅一层时，种皮也只有一层；珠被二层时，种皮一层或二层”。","b":0,"c":4,"id":"4t38"},{"n":"39","t":"判断","q":"一串葡萄由一个圆锥花序发育而来，称为聚花果或花序果，也称复果。","o":["正确","错误"],"a":"B","note":"本句可改为“一串葡萄由一个圆锥花序发育而来。因花序轴未参与果实的形成，所以一串葡萄是数个单果的简单集合，而不是复果”。","b":0,"c":4,"id":"4t39"},{"n":"40","t":"判断","q":"种柄是由胚柄发育而来的。","o":["正确","错误"],"a":"B","note":"“胚柄”改为“珠柄”。","b":0,"c":4,"id":"4t40"},{"n":"41","t":"判断","q":"凤梨(菠萝)由花序发育而来，属假果。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t41"},{"n":"42","t":"判断","q":"桃和梨均具有假果。","o":["正确","错误"],"a":"B","note":"本句可改为“桃的果实是真果，而梨的果实是假果”。","b":0,"c":4,"id":"4t42"},{"n":"43","t":"判断","q":"被子植物的孢子体极为退化，不能独立生活。","o":["正确","错误"],"a":"B","note":"将“孢子体”改为“配子体”。","b":0,"c":4,"id":"4t43"},{"n":"44","t":"判断","q":"被子植物的孢子体阶段是从合子开始到大孢子母细胞和小孢子母细胞进行减数分裂前为止。","o":["正确","错误"],"a":"A","b":0,"c":4,"id":"4t44"},{"n":"8","t":"单选","q":"子房基部着生在花托上，花的其它部分都低于子房着生，这种花叫做（　）。","o":["上位子房下位花","上位子房周位花","下位子房上位花"],"a":"A","note":"花被和雄蕊的着生位置低于子房，故子房称上位，花称下位花。","b":1,"c":4,"id":"4q8"},{"n":"21","t":"单选","q":"花药发育过程中，单核花粉(即小孢子)形成的过程是（　）。","o":["造孢细胞→孢原细胞→花粉母细胞→小孢子","花粉母细胞→孢原细胞→造孢细胞→小孢子","孢原细胞→花粉母细胞→造孢细胞→小孢子","孢原细胞→造孢细胞→花粉母细胞→小孢子"],"a":"D","note":"孢原细胞分裂产生造孢细胞，造孢细胞发育为花粉母细胞，后者经减数分裂形成小孢子。","b":1,"c":4,"id":"4q21"},{"n":"22","t":"单选","q":"减数分裂发生在（　）的过程中。","o":["花粉母细胞→小孢子","造孢细胞→花粉母细胞","孢原细胞→造孢细胞","造孢细胞→小孢子"],"a":"A","note":"一个二倍体花粉母细胞通过减数分裂，通常形成四个单倍体小孢子。","b":1,"c":4,"id":"4q22"},{"n":"25","t":"单选","q":"与花药开裂有关的结构是（　）。","o":["纤维层","中层","表皮","绒毡层"],"a":"A","note":"花药成熟时，纤维层细胞壁不均匀加厚，失水后收缩不均，促使花药开裂。","b":1,"c":4,"id":"4q25"},{"n":"41","t":"单选","q":"卵细胞和助细胞均有极性，大液泡与核分别位于细胞两端，（　）。","o":["卵细胞和助细胞的核均位于近珠孔的一边","卵细胞和助细胞的核均位于近合点的一边","卵细胞的核位于近珠孔的一边，助细胞的核近合点","助细胞的核位于近珠孔的一边，卵细胞的核近合点"],"a":"D","note":"助细胞的大液泡近合点，核近珠孔，卵细胞的液泡和核恰好反向排列。","b":1,"c":4,"id":"4q41"},{"n":"43","t":"单选","q":"风媒花一般（　）。","o":["花粉结成花粉块","花两侧对称","花具杠杆雄蕊","多集成柔荑花序、穗状花序等"],"a":"D","note":"柔荑花序、穗状花序等常有许多小花集中排列，便于借风散布或接收花粉。","b":1,"c":4,"id":"4q43"},{"n":"44","t":"单选","q":"虫媒花一般（　）。","o":["具杠杆雄蕊","昼间开放","香味浓烈","花大而显著"],"a":"D","note":"大而显眼的花容易吸引传粉昆虫，杠杆雄蕊和浓香只见于部分虫媒花。","b":1,"c":4,"id":"4q44"},{"n":"50","t":"单选","q":"柑桔类植物可由珠心、珠被等处的细胞发育成胚，这种现象称为（　）。","o":["孤雌生殖","无配子生殖","无孢子生殖","无性生殖"],"a":"C","note":"按本题库分类，珠心或珠被的体细胞直接形成不定胚，归入无孢子生殖，也称不定胚生殖。","b":1,"c":4,"id":"4q50"},{"n":"59","t":"单选","q":"荔枝，龙眼的食用部分是假种皮，它是由（　）发育而来的。","o":["珠柄","珠被","珠心","子房内壁"],"a":"A","note":"荔枝和龙眼的肉质假种皮由珠柄处的组织增生形成，包在种子外面。","b":1,"c":4,"id":"4q59"},{"n":"62","t":"单选","q":"外胚乳的细胞内染色体数目为（　）。","o":["3N","2N","N"],"a":"B","note":"外胚乳由母体的珠心组织保留而成，通常为二倍体，普通胚乳则通常为三倍体。","b":1,"c":4,"id":"4q62"},{"n":"65","t":"单选","q":"假果是（　）。","o":["果实的变态","由花托发育而来","由花托和花被发育而来","由子房和其他部分共同发育而来"],"a":"D","note":"真果仅由子房发育形成，假果还可有花托、花被等其他花部参与。","b":1,"c":4,"id":"4q65"},{"n":"68","t":"单选","q":"荚果与角果的根本区别在于（　）。","o":["荚果果皮肉质可食，为肉果，角果的果皮干燥，属干果","荚果比角果粗壮或长","荚果由具边缘胎座的一室子房发育而来，而角果由具中轴胎座的二室子房发育而来","荚果由单心皮雌蕊发育而来，而角果由二心皮组成的雌蕊发育而成"],"a":"D","note":"荚果由一枚心皮发育而来，角果由两枚合生心皮发育而来，常具假隔膜。","b":1,"c":4,"id":"4q68"},{"n":"69","t":"单选","q":"蒴果是由（　）的雌蕊发育而成的果实。","o":["合生心皮","具侧膜胎座","具中轴胎座","A和B","A和B或C","A和C"],"a":"E","note":"蒴果由合生心皮的复雌蕊发育而来，胎座可为侧膜胎座或中轴胎座。","b":1,"c":4,"id":"4q69"},{"n":"82","t":"单选","q":"葵花子是（　）。","o":["坚果","瘦果","核果","蓇葖果"],"a":"B","note":"葵花子的硬壳是果皮，整个葵花子是成熟时不开裂、内含一粒种子的瘦果。","b":1,"c":4,"id":"4q82"},{"n":"87","t":"单选","q":"水稻谷粒去壳后的糙米为（　）。","o":["颖果","种子","胚","胚乳"],"a":"A","note":"谷壳是内外稃，脱壳后果皮与种皮仍紧密愈合，故糙米仍是一枚颖果。","b":1,"c":4,"id":"4q87"},{"n":"91","t":"单选","q":"草莓的主要食用部分是（　）。","o":["外果皮","中果皮","内果皮","肉质花托"],"a":"D","note":"草莓红色多汁的部分是膨大的花托，表面一粒粒小点才是真正的果实，即瘦果。","b":1,"c":4,"id":"4q91"},{"n":"92","t":"单选","q":"西瓜的主要食用部分是由（　）发育而来的。","o":["花萼","花冠","子房壁","胎座"],"a":"D","note":"按本题库口径，西瓜主要食用的瓜瓤由胎座发育而来，瓜皮主要来自子房壁。","b":1,"c":4,"id":"4q92"},{"n":"1","t":"判断","q":"蓝藻是最原始、最古老的光合自养原核植物。","o":["正确","错误"],"a":"A","note":"题库沿用传统称呼。蓝藻即蓝细菌，能进行光合作用，细胞没有核膜包围的细胞核。","b":1,"c":5,"id":"5t1"},{"n":"9","t":"判断","q":"苔藓植物是有胚植物。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t9"},{"n":"10","t":"判断","q":"苔藓植物绝大多数是陆生植物，受精过程摆脱了水的束缚。","o":["正确","错误"],"a":"B","note":"苔藓植物的受精过程仍需水。","b":0,"c":5,"id":"5t10"},{"n":"12","t":"判断","q":"蕨类植物既是高等的孢子植物，又是原始的维管植物。","o":["正确","错误"],"a":"A","note":"蕨类植物用孢子繁殖，体内已有分化的木质部和韧皮部。","b":1,"c":5,"id":"5t12"},{"n":"13","t":"判断","q":"从蕨类植物开始，植物才有了真正的根。","o":["正确","错误"],"a":"A","note":"苔藓的假根主要起固着作用，蕨类植物的真根具有维管组织。","b":1,"c":5,"id":"5t13"},{"n":"14","t":"判断","q":"蕨类植物的有性生殖器官仅为颈卵器。","o":["正确","错误"],"a":"B","note":"蕨类植物的有性生殖器官包括颈卵器和精子器。","b":1,"c":5,"id":"5t14"},{"n":"15","t":"判断","q":"蕨类植物的无性生殖器官为孢子。","o":["正确","错误"],"a":"B","note":"蕨类植物的无性生殖器官是孢子囊。","b":1,"c":5,"id":"5t15"},{"n":"36","t":"判断","q":"菌类植物是一群低等异养的真核生物。","o":["正确","错误"],"a":"B","note":"按原题分类，除细菌门以外，菌类植物是一群低等异养的真核生物。","b":0,"c":5,"id":"5t36"},{"n":"43","t":"判断","q":"苔藓植物是有胚植物。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t43"},{"n":"44","t":"判断","q":"苔藓植物绝大多数是陆生植物，受精过程摆脱了水的束缚。","o":["正确","错误"],"a":"B","note":"苔藓植物的受精过程仍需水。","b":0,"c":5,"id":"5t44"},{"n":"46","t":"判断","q":"苔藓植物一般没有维管组织，输导能力很弱。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t46"},{"n":"49","t":"判断","q":"苔藓植物的有性生殖器官是颈卵器。","o":["正确","错误"],"a":"B","note":"苔藓植物的有性生殖器官有颈卵器和精子器。","b":0,"c":5,"id":"5t49"},{"n":"50","t":"判断","q":"蕨类植物的茎都为根状茎。","o":["正确","错误"],"a":"B","note":"大多数蕨类植物的茎为根状茎。","b":0,"c":5,"id":"5t50"},{"n":"54","t":"判断","q":"从蕨类植物开始才有了真根。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t54"},{"n":"57","t":"判断","q":"蕨类植物既是高等的孢子植物，又是原始的维管植物。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t57"},{"n":"60","t":"判断","q":"蕨类植物的无性生殖器官为孢子。","o":["正确","错误"],"a":"B","note":"蕨类植物的无性生殖器官是孢子囊。","b":0,"c":5,"id":"5t60"},{"n":"62","t":"判断","q":"蕨类植物的叶有单叶、也有复叶。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t62"},{"n":"63","t":"判断","q":"植物界从蕨类植物开始才有了维管系统的分化。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t63"},{"n":"66","t":"判断","q":"蕨类植物的精子皆为多鞭毛，受精过程离不开水。","o":["正确","错误"],"a":"B","note":"蕨类植物的精子不全为多鞭毛。","b":0,"c":5,"id":"5t66"},{"n":"72","t":"判断","q":"裸子植物与被子植物的主要区别之一是：前者具大孢子叶，后者具心皮。","o":["正确","错误"],"a":"B","note":"裸子植物的大孢子叶不包被胚珠，胚珠裸露。被子植物的心皮组成雌蕊，包被胚珠。","b":0,"c":5,"id":"5t72"},{"n":"73","t":"判断","q":"裸子植物中无草本植物。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t73"},{"n":"75","t":"判断","q":"裸子植物比蕨类植物进化，而裸子植物的颈卵器却更为退化。","o":["正确","错误"],"a":"A","b":0,"c":5,"id":"5t75"},{"n":"76","t":"判断","q":"裸子植物无柱头、花柱，花粉不必萌发即可抵达胚珠，所以不形成花粉管。","o":["正确","错误"],"a":"B","note":"大多数裸子植物的花粉抵达珠心一段时间后会形成花粉管，将精子运抵雌配子体。","b":0,"c":5,"id":"5t76"},{"n":"77","t":"判断","q":"裸子植物的雄配子体只具一个精子，所以不能进行双受精。","o":["正确","错误"],"a":"B","note":"裸子植物的雄配子体产生两个精子，通常仅一个参与受精，不发生被子植物特有的双受精。","b":0,"c":5,"id":"5t77"},{"n":"15","t":"单选","q":"根瘤细菌生活在豆科植物根部细胞中，它们之间的关系是（　）。","o":["寄生","共生","兼性寄生","转主寄生"],"a":"B","note":"根瘤菌为豆科植物固定氮，植物为根瘤菌提供有机养料，双方互利。","b":1,"c":5,"id":"5q15"},{"n":"1","t":"判断","q":"配子体进一步退化是被子植物的一个进化特征。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t1"},{"n":"2","t":"判断","q":"种子植物的胚乳都具有相同的功能和来源。","o":["正确","错误"],"a":"B","note":"裸子植物的胚乳是雌配子体（n），来源于大孢子。被子植物的胚乳通常由受精极核（3n）发育而来。","b":0,"c":6,"id":"6t2"},{"n":"3","t":"判断","q":"被子植物大多为草本、灌木，而裸子植物大多为高大乔木。所以裸子植物孢子体更为发达，被子植物的进化趋势是孢子体逐渐退化。","o":["正确","错误"],"a":"B","note":"孢子体发达程度不能只看植株高度。被子植物在形态、结构和生活型等方面更加多样，对陆生环境的适应性更强。","b":0,"c":6,"id":"6t3"},{"n":"5","t":"判断","q":"木兰科植物的花序为总状花序。","o":["正确","错误"],"a":"B","note":"木兰科植物的花单生。","b":1,"c":6,"id":"6t5"},{"n":"6","t":"判断","q":"木兰目花被多3基数，显示了与单子叶植物的联系。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t6"},{"n":"10","t":"判断","q":"三出脉是樟科植物共有的一种特征。","o":["正确","错误"],"a":"B","note":"仅部分樟科植物的叶具三出脉。","b":1,"c":6,"id":"6t10"},{"n":"11","t":"判断","q":"毛茛科植物多为有毒植物和药用植物，因其含有多种生物碱。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t11"},{"n":"12","t":"判断","q":"毛茛属花瓣基部有一蜜腺穴，为虫媒传粉的标志之一。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t12"},{"n":"14","t":"判断","q":"有无乳汁是判断是否为桑科植物的一个关键性特征。","o":["正确","错误"],"a":"B","note":"乳汁仅是识别特征之一。并非所有桑科植物都有乳汁，其他许多科也有具乳汁的植物。","b":0,"c":6,"id":"6t14"},{"n":"17","t":"判断","q":"柔荑花序的特征之一是花序轴柔软下垂。","o":["正确","错误"],"a":"B","note":"柔荑花序的花序轴有的柔软下垂，也有的直立。","b":1,"c":6,"id":"6t17"},{"n":"28","t":"判断","q":"萝卜和胡萝卜都属于十字花科，为一种蔬菜。","o":["正确","错误"],"a":"B","note":"萝卜属于十字花科，胡萝卜属于伞形科。","b":1,"c":6,"id":"6t28"},{"n":"29","t":"判断","q":"景天科植物为肉质植物，属旱生植物类型。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t29"},{"n":"31","t":"判断","q":"玫瑰与蔷薇、月季的区别在于玫瑰茎上具皮刺。","o":["正确","错误"],"a":"B","note":"玫瑰的叶片上面有皱纹，下面有柔毛。蔷薇和月季的叶片较平滑。","b":0,"c":6,"id":"6t31"},{"n":"33","t":"判断","q":"紫荆的花具有假蝶形花冠。","o":["正确","错误"],"a":"A","note":"紫荆的花蕾中，旗瓣位于其他花瓣内侧，这是辨认假蝶形花冠的关键。","b":1,"c":6,"id":"6t33"},{"n":"34","t":"判断","q":"合欢花的观赏价值在于其花丝长而呈淡红色。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t34"},{"n":"35","t":"判断","q":"大豆花冠为蝶形花冠。","o":["正确","错误"],"a":"A","note":"大豆花有一枚旗瓣、两枚翼瓣和两枚龙骨瓣，花蕾中旗瓣包在最外层。","b":1,"c":6,"id":"6t35"},{"n":"36","t":"判断","q":"两体雄蕊就是10枚雄蕊中9枚合生，1枚单独着生。","o":["正确","错误"],"a":"B","note":"两体雄蕊指花丝联合成两束，既可以是 9 枚与 1 枚，也可以是 5 枚与 5 枚。","b":0,"c":6,"id":"6t36"},{"n":"39","t":"判断","q":"荚果由单心皮子房发育而来，而角果是由二心皮子房发育而来。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t39"},{"n":"40","t":"判断","q":"大豆原产我国，是重要的油料作物和食用植物蛋白来源。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t40"},{"n":"41","t":"判断","q":"相思树(台湾相思)的种子鲜红美丽，俗称“红豆”即“相思豆”。","o":["正确","错误"],"a":"B","note":"种子鲜红的植物是海红豆（孔雀豆）。","b":0,"c":6,"id":"6t41"},{"n":"42","t":"判断","q":"豆目(或豆科)三科(或三亚科)是1个以荚果联系起来的自然群。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t42"},{"n":"43","t":"判断","q":"红树林是由红树科植物组成的天然海岸防护林。","o":["正确","错误"],"a":"B","note":"红树林由红树科、海桑科、马鞭草科等多科植物组成。","b":0,"c":6,"id":"6t43"},{"n":"45","t":"判断","q":"大戟科植物的一个显著特征是均具乳状汁。","o":["正确","错误"],"a":"B","note":"大多数大戟科植物含乳汁，部分种类没有乳汁。","b":1,"c":6,"id":"6t45"},{"n":"50","t":"判断","q":"葫芦科植物与葡萄科植物均以卷须攀援，但二者的花、果显著不同。","o":["正确","错误"],"a":"A","note":"葫芦科多为单性花，结瓠果，葡萄科多为两性花，结浆果。","b":1,"c":6,"id":"6t50"},{"n":"52","t":"判断","q":"龙眼、荔枝、文冠果和芒果为无患子科的著名水果。","o":["正确","错误"],"a":"B","note":"龙眼、荔枝属于无患子科。文冠果通常不作水果，芒果属于漆树科。","b":1,"c":6,"id":"6t52"},{"n":"55","t":"判断","q":"单身复叶是芸香科植物共有的特征。","o":["正确","错误"],"a":"B","note":"单身复叶是芸香科柑橘属植物的特征。","b":0,"c":6,"id":"6t55"},{"n":"56","t":"判断","q":"芸香科植物叶常具透明腺点。","o":["正确","错误"],"a":"A","note":"把柑橘叶迎光观察，可以看到叶内的贮油腔呈透明小点。","b":1,"c":6,"id":"6t56"},{"n":"57","t":"判断","q":"芸香科植物均具柑果。","o":["正确","错误"],"a":"B","note":"芸香科中，柑橘属植物具柑果。","b":1,"c":6,"id":"6t57"},{"n":"58","t":"判断","q":"柑果食用部分为内果皮上突起的多汁毛囊。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t58"},{"n":"59","t":"判断","q":"柑桔属的叶为单身复叶，由三出复叶退化而来。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t59"},{"n":"61","t":"判断","q":"伞形科植物较易辨认，因为均具伞形花序。","o":["正确","错误"],"a":"B","note":"伞形科植物大多具典型的复伞形花序。","b":0,"c":6,"id":"6t61"},{"n":"62","t":"判断","q":"五加科与伞形科植物叶柄基部均常为鞘状。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t62"},{"n":"66","t":"判断","q":"辣椒的果实为浆果。","o":["正确","错误"],"a":"A","note":"辣椒的果皮肉质，成熟时通常不开裂，果内有多粒种子，符合浆果的特征。","b":1,"c":6,"id":"6t66"},{"n":"83","t":"判断","q":"头状花序即花序排成头状。","o":["正确","错误"],"a":"B","note":"头状花序由小花密集着生于花序轴顶端而形成，构成单位是花。","b":0,"c":6,"id":"6t83"},{"n":"85","t":"判断","q":"菊科筒状花亚科的缘花为舌状花，盘花为筒状花。","o":["正确","错误"],"a":"B","note":"筒状花亚科植物的头状花序有的全为管状花，有的缘花为假舌状花、盘花为筒状花。","b":1,"c":6,"id":"6t85"},{"n":"87","t":"判断","q":"菊科植物花中花药合生成筒状，称单体雄蕊。","o":["正确","错误"],"a":"B","note":"花药合生成筒状称聚药雄蕊。","b":0,"c":6,"id":"6t87"},{"n":"88","t":"判断","q":"菊科植物花均为虫媒花。","o":["正确","错误"],"a":"B","note":"菊科植物绝大多数是虫媒传粉，也有少数种类靠风传粉，如苍耳。","b":0,"c":6,"id":"6t88"},{"n":"90","t":"判断","q":"菊花头状花序全为舌状花，故属舌状花亚科。","o":["正确","错误"],"a":"B","note":"菊花头状花序具多列假舌状花，属管状花亚科。","b":1,"c":6,"id":"6t90"},{"n":"93","t":"判断","q":"天南星科许多植物有块茎。块茎常入药或食用。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t93"},{"n":"96","t":"判断","q":"马蹄莲为天南星科著名观赏植物，其洁白的“花瓣”实为佛焰苞。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t96"},{"n":"99","t":"判断","q":"天南星科的巨魔芋的佛焰苞高可达2米，是世界上最大的花之一。","o":["正确","错误"],"a":"B","note":"巨魔芋是世界上花序最大的植物之一。","b":0,"c":6,"id":"6t99"},{"n":"100","t":"判断","q":"棕榈科的大实椰子有巨大种子，直径约50厘米，号称世界最大的种子。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t100"},{"n":"101","t":"判断","q":"小麦的小穗是一个穗状花序。","o":["正确","错误"],"a":"A","note":"小麦的小穗由若干无柄小花沿小穗轴排列而成，多个小穗再组成复穗状花序。","b":1,"c":6,"id":"6t101"},{"n":"102","t":"判断","q":"玉米雌花序为佛焰苞所包藏。","o":["正确","错误"],"a":"B","note":"玉米雌花序由多数鞘状总苞片包藏。","b":1,"c":6,"id":"6t102"},{"n":"103","t":"判断","q":"玉米肉穗花序中，花柱丝状细长，伸出苞片外。","o":["正确","错误"],"a":"A","b":0,"c":6,"id":"6t103"},{"n":"4","t":"单选","q":"棉花是属于哪一科的植物？","o":["椴树科","锦葵科","大棉科","亚麻科"],"a":"B","note":"棉花的多数雄蕊花丝合生为筒，形成锦葵科常见的单体雄蕊。","b":1,"c":6,"id":"6q4"},{"n":"7","t":"单选","q":"十字花科和伞形科的心皮数均为（　）。","o":["2","4","3"],"a":"A","note":"十字花科和伞形科的子房均由两枚心皮合生而成。原题 D 项留空，仅列出有内容的三项。","b":1,"c":6,"id":"6q7"},{"n":"8","t":"单选","q":"裸子植物茎木质部大多数由（　）组成。","o":["导管","纤维","管胞","厚角组织"],"a":"C","note":"大多数裸子植物的木质部缺少导管，主要靠管胞输水并支撑植株。","b":1,"c":6,"id":"6q8"},{"n":"15","t":"单选","q":"菊科的花序为（　）。","o":["总状花序","圆锥花序","隐头花序","头状花序"],"a":"D","note":"菊科看似一朵花的结构，通常由许多无柄小花密集着生在共同的花序托上。","b":1,"c":6,"id":"6q15"},{"n":"20","t":"单选","q":"桑树的果实属于（　）。","o":["浆果","蒴果","聚合果","聚花果"],"a":"D","note":"桑葚由整个花序发育成聚花果，聚合果则来自一朵花的多个离生雌蕊。","b":1,"c":6,"id":"6q20"},{"n":"21","t":"单选","q":"木棉的雄蕊型属（　）。","o":["单体雄蕊","多体雄蕊","二体雄蕊"],"a":"B","note":"木棉的雄蕊多数，花丝在基部合生成多束，称为多体雄蕊。","b":1,"c":6,"id":"6q21"}];
+function botanical(){
+let seed=19,rand=()=> (seed=seed*16807%2147483647)/2147483647;
+let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 210" class="art" aria-hidden="true"><defs>
+${['#ffed92 #f8bf2e #df8210','#ffce4a #eb9d19 #c67111','#a3bd73 #568858 #29694b','#65a078 #31775a #114a37'].map((v,i)=>'<linearGradient id="g'+i+'" x2=".25" y2="1">'+v.split(' ').map((c,j)=>'<stop stop-color="'+c+'" offset="'+j*.5+'"/>').join('')+'</linearGradient>').join('')}
+<g id="lf"><path d="M0 0Q-27 -38 1 -100Q35 -38 0 0"/><path d="M0 0Q0 -50 1 -100Q35 -38 0 0" fill="#093b2d" opacity=".16"/><path stroke="#d3db9b" opacity=".65" stroke-width="1.2" fill="none" d="M0 0L1 -93M0 -17L12 -40M0 -36L11 -60M0 -55L8 -72 M0 -17L-10 -38M0 -36L-9 -56M0 -53L-6 -70"/></g>
+<g id="pt"><path d="M0 2C-5 -6 -19 -38 -13 -48Q-11 -55 -7 -51Q-3 -58 1 -52Q7 -56 9 -50Q16 -52 14 -41Q13 -20 0 2"/><path d="M0 0 Q-5 -25 -7 -45M0 0Q0 -29 1 -49M0 0Q9 -32 9 -44" stroke="#b96512" stroke-width=".72" fill="none" opacity=".34"/></g></defs>
+<circle cx="345" cy="139" r="123" fill="#fffae1" opacity=".86"/>
+<path d="M0 210Q110 182 160 156Q210 124 250 145T370 128Q475 62 570 103V210" fill="#cfe4c7"/>
+<path d="M49 210Q166 130 245 160Q375 208 467 128Q515 104 570 121V210Z" fill="#b2d2b6"/>
+<path d="M75 210Q196 183 255 179Q380 172 483 145Q537 137 570 117V210" fill="#99be9d"/>
+<path d="M367 210Q483 142 570 162V210" fill="#6ba381"/>`
+for(let i=0;i<76;i++)s+=`<circle cx="${98+rand()*470}" cy="${rand()*210}" r="${.6+rand()*1.6}" fill="${['#fff','#eabb4e','#93be96'][i%3]}" opacity=".72"/>`
+function stem([x,y,h,angle,c=2]){
+ s+=`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${h/100})" fill="url(#g${c})"><path d="M0 1Q-5 -58 0 -98" stroke="#366946" fill="none" stroke-width="1.8"/>`
+ for(let i=0;i<7;i++)s+=`<use href="#lf" transform="translate(-2 ${-i*11-8}) rotate(${(-1)**i*(51-i*3)}) scale(${.42-i*.021})"/>`
+ s+='<use href="#lf" transform="translate(-1 -82) scale(.33)"/></g>'
+}
+;[[230,254,153,-53],[453,248,170,26],[510,235,138,51,3],[310,256,125,-27,3],[242,242,128,17],[477,231,123,-8],[175,233,87,-66],[560,230,113,-30,3]].forEach(stem)
+s+=`<g stroke="#2b6843" stroke-width="3" fill="none"><path d="M360 243Q328 151 355 67M413 243Q397 166 453 122M323 224Q316 172 244 121M406 228Q413 116 480 42M300 230 Q309 157 294 89"/></g>
+<g fill="url(#g2)"><use href="#lf" transform="translate(343 170) rotate(-34) scale(.85 .8)"/><use href="#lf" transform="translate(348 191) rotate(27) scale(.92 .87)"/><use href="#lf" transform="translate(294 175) rotate(-74) scale(.56)"/><use href="#lf" transform="translate(414 145) rotate(-9) scale(.55)"/><use href="#lf" transform="translate(300 136) rotate(-41) scale(.44)"/></g>`
+for(let [x,y,a] of [[478,44,34],[294,89,-12]])s+=`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse cy="-9" rx="7" ry="11" fill="url(#g0)"/><path d="M0 3Q-9 -1 -9 -13L-2 -6L0 -13L3 -6L9 -13Q9 -1 0 3" fill="#577b3c"/></g>`
+function flower(x,y,z,angle,low){
+ s+=`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${z} ${z*low})">`
+ for(let i=0;i<16;i++)s+=`<use href="#pt" fill="url(#g${i>7?0:1})" transform="rotate(${i*45+Math.floor(i/8)*22+rand()*8-4}) scale(${.88+.22*rand()})"/>`
+ s+='<circle r="14" fill="#92451a"/><circle cy="-2" r="12" fill="#ae5a1c"/>'
+ for(let i=0;i<80;i++){
+ let r=Math.sqrt(i)*1.53
+ s+=`<circle cx="${Math.sin(i*2.4)*r}" cy="${Math.cos(i*2.4)*r-1}" r="1.45" fill="${['#d0841f','#793816',i>55?'#ffc847':'#703918'][Math.floor(rand()*3)]}"/>`
+ }
+ s+='</g>'
+}
+flower(245,122,.68,-23,.75);flower(355,78,1.18,12,.86);flower(451,127,.83,20,.81)
+;[[423,245,92,58,3],[358,246,82,-64,3],[196,230,85,46,3],[374,242,87,9,3],[550,242,96,-65]].forEach(stem)
+return s+`<path d="M56 111Q115 110 143 73C161 48 126 48 137 67Q157 87 205 52" fill="none" stroke="#689777" stroke-dasharray="4 5" stroke-linecap="round"/>
+<g transform="translate(218 44) rotate(-23)"><g fill="#fffef3" stroke="#82967b"><ellipse cx="-3" cy="-7" rx="4" ry="8" transform="rotate(-20)"/><ellipse cx="2" cy="-7" rx="4" ry="8" transform="rotate(19)"/></g><ellipse rx="10" ry="6" fill="#e2a224"/><path d="M-5 -5Q-3 1 -6 5M1 -6Q4 1 0 6" stroke="#473b22" stroke-width="3" fill="none"/><circle cx="8" cy="-1" r="4" fill="#473b22"/><path d="M9 -2Q10 -9 14 -7" fill="none" stroke="#473b22"/></g></svg>`
+}
+
+;
+const duplicateIDs={'1t15':'1t5','5t43':'5t9','5t44':'5t10','5t57':'5t12','5t60':'5t15'}
+function canonical(id){return duplicateIDs[id]||id}
+const uniqueBank=bank.filter(x=>!duplicateIDs[x.id])
+function normalizeRecords(raw){
+ const next={}
+ for(const [id,r] of Object.entries(raw)){
+  if(!Object.hasOwn(byID,id)||!r)continue
+  const k=canonical(id),older=next[k]||{}
+  const answerAt=r.answerAt??((r.last!=null||r.total||r.wrong!=null)?r.updated||1:0)
+  const starAt=r.starAt??(r.star!=null?r.updated||1:0)
+  let combined={...older}
+  if(answerAt>=(older.answerAt||0)&&answerAt){
+   for(let f of ['last','wrong'])if(r[f]!==undefined)combined[f]=r[f]
+   combined.answerAt=answerAt
+  }
+  if(starAt>=(older.starAt||0)&&starAt){combined.star=r.star;combined.starAt=starAt}
+  for(let f of ['total','correct','misses'])if(r[f]!=null)combined[f]=(older[f]||0)+r[f]
+  combined.updated=Math.max(combined.starAt||0,combined.answerAt||0)
+  next[k]=combined
+ }
+ return next
+}
+function distinctQuestions(arr){
+ const seen=new Set()
+ return arr.filter(x=>{let k=canonical(x.id);if(seen.has(k))return false;seen.add(k);return true})
+}
+
+;
+// 知识点按本题库的章节、题型和原题号归类。复习计划只在本机计算。
+const reviewPlan = (() => {
+  const skills = {
+    seed:['种子结构','画出种子剖面，标出胚、胚乳和种皮，再比较玉米与菜豆。'],
+    sprout:['休眠与萌发','沿着吸水、露白、出苗的顺序，说明各阶段的条件和变化。'],
+    cell:['细胞结构','按膜的层数给细胞结构分类，再为每个细胞器写出一项功能。'],
+    divide:['细胞分裂','按分裂时期分别记录染色体数和 DNA 含量，标明变化的原因。'],
+    tissue:['组织与功能','把组织名称、细胞特征和功能配成三列，重点对比易混的一对。'],
+    root:['根的结构','从根尖到成熟区画一条纵轴，再标出根横切面的组织层次。'],
+    stem:['茎与次生生长','从外到内标记茎的各层，再画出形成层分裂产生的组织。'],
+    leaf:['叶的形态与结构','分清单叶和复叶，再从横切面辨认表皮、叶肉与叶脉。'],
+    change:['营养器官的变态','先找节、芽或叶痕，再判断食用部分来自根、茎还是叶。'],
+    flower:['花与花序','画一朵花标出各轮花部，再按开花次序区分花序。'],
+    pollen:['花粉与胚囊','并排画出花粉和胚囊的发育过程，标出发生减数分裂的位置。'],
+    fertilize:['传粉与受精','沿花粉管的路径，分别说出两个精子的去向。'],
+    fruit:['果实与种子','把受精前的结构与成熟后形成的部分逐一连线，并举一个实例。'],
+    spore:['苔藓与蕨类','对照两类植物的优势世代、维管组织和受精条件。'],
+    gymno:['裸子植物','比较胚珠位置、传粉方式和种子外是否有果皮。'],
+    micro:['藻类与菌类','按细胞类型、营养方式和共生关系区分各类群。'],
+    legume:['豆科特征','从花冠、雄蕊和果实三个方面辨认典型豆科植物。'],
+    citrus:['芸香科特征','用叶的形态、油点和果实结构三个线索回想代表植物。'],
+    daisy:['菊科特征','画一朵头状花序，标出单朵小花与整个花序的区别。'],
+    monocot:['单子叶植物的分类','比较代表植物的花序、小花结构和果实类型。'],
+    family:['被子植物的分科','为每个科找一种代表植物，用花、叶、果的特征辨认。']
+  }
+  function topic(x){
+    const n=parseInt(x.n,10), t=x.t==='判断'
+    switch(x.c){
+      case 1:return (t?[5,6,7,8,15,16]:[11,20]).includes(n)?'sprout':'seed'
+      case 2:
+        if(t?[5,13,14,15,16,17,18,20,36].includes(n):[10,12,13].includes(n))return 'divide'
+        return (t?n<=19||[30,31,33,39].includes(n):n<=8||n===35)?'cell':'tissue'
+      case 3:return n<=(t?23:31)?'root':n<=(t?53:64)?'stem':n<=(t?65:86)?'leaf':'change'
+      case 4:
+        if(t?[10,11,12,13,16,21,43,44].includes(n):[21,22,25,41].includes(n))return 'pollen'
+        if(t?n>=33:n>=59)return 'fruit'
+        return (t?n<=8||[22,23,24,26].includes(n):n===8)?'flower':'fertilize'
+      case 5:return !t||n===1||n===36?'micro':n>=72?'gymno':'spore'
+      case 6:
+        if(!t)return n===15?'daisy':n===8?'gymno':'family'
+        return n>=93?'monocot':n>=83?'daisy':n>=55&&n<=59?'citrus':n>=33&&n<=42?'legume':'family'
+    }
+  }
+  const budgets=[5,10,15,20,30,45,60]
+  let minutes=15, source=[], days=[], expanded=false
+  try {
+    const saved=Number(localStorage.getItem((singleFile?'shisui.botany.portable.minutes':'shisui.botany.web.minutes')))
+    if(budgets.includes(saved))minutes=saved
+  } catch {}
+  function schedule(){
+    const blocks=new Map()
+    for(const [id,a] of source){
+      const x=byID[id], k=topic(x), r=record(x)
+      // 未作答也会进入错题本，但不据此认定某个概念反复出错。
+      const fails=Math.max(a?1:0,(r.total||0)-(r.correct||0))
+      const cost=({'判断':45,'单选':75,'多选':150})[x.t]
+      const priority=(a?4:0)+Math.min(5,fails)*3+(x.b?1:0)
+      if(!blocks.has(k))blocks.set(k,[])
+      blocks.get(k).push({x,a,k,fails,priority,cost})
+    }
+    // 先处理反复答错的知识点，再按每组错题数排序，尽量连续练同一个主题。
+    const groups=[...blocks.values()]
+    for(const group of groups)group.sort((a,b)=>b.priority-a.priority)
+    groups.sort((a,b)=>b[0].priority-a[0].priority||b.length-a.length)
+    days=[]
+    for(const row of groups.flat()){
+      let d=days[days.length-1]
+      if(!d||d.seconds+row.cost>minutes*60){
+        d={items:[],keys:new Set(),seconds:0}
+        days.push(d)
+      }
+      d.items.push(row)
+      d.keys.add(row.k)
+      d.seconds+=row.cost
+    }
+  }
+  const duration=d=>Math.ceil(d.seconds/60)
+  const subjects=d=>[...d.keys].slice(0,2).map(k=>skills[k][0]).join('、')+(d.keys.size>2?'等 '+d.keys.size+' 个知识点':'')
+  function render(){
+    schedule()
+    const today=days[0], first=today.items[0]
+    const repeat=days.flatMap(d=>d.items).filter(r=>r.fails>1).length
+    const desc=repeat?'有 '+repeat+' 题曾反复答错，先练':first.a?'先复习':'先补做'
+    const detail=days.map((d,i)=>`<div class="rpDay">
+       <div><b>第 ${i+1} 天 · ${subjects(d)}</b><small>${d.items.length} 题，约 ${duration(d)} 分钟。 ${skills[d.items[0].k][1]}</small></div>
+       <button class="sub" data-plan="day" data-idx="${i}" aria-label="练习第 ${i+1} 天的题目">练习</button>
+    </div>`).join('')
+    return `<section class="rp">
+      <div class="rpHead"><h2>${icon('leaf',20)}个性化复习计划</h2>
+      <select data-plan-budget aria-label="每日复习时间">${budgets.map(n=>`<option value="${n}" ${minutes===n?'selected':''}>每天 ${n} 分钟</option>`).join('')}</select></div>
+      <p>${desc}<strong>${skills[first.k][0]}</strong>。共 ${source.length} 题，预计 ${days.length} 天练完。</p>
+      <div class="rpActions"><button class="solid" data-plan="day" data-idx="0">今日练习 · ${today.items.length} 题 ${icon('arrow',16)}</button>
+        <button class="quiet" data-plan="toggle" aria-expanded="${expanded}">${expanded?'收起计划':'查看计划'} ${icon('next',15)}</button>
+        <button class="quiet rpChat" data-plan="analysis">用 ChatGPT 深入分析</button>
+      </div>
+      <div class="rpDetails" ${expanded?'':'hidden'}>${detail}</div>
+    </section>`
+  }
+  function promptText(items){
+    const lines=[
+      '请当我的植物学复习老师。每天可复习 '+minutes+' 分钟，下面有 '+items.length+' 道题。',
+      '按知识点整理题目并引用原题号。请区分判断题的错误限定词、单选干扰项、多选漏选和多选误选。未作答的题仅列为待补练，不推断错因。',
+      '优先分析反复答错的题，给出易混概念的对比和记忆方法。若题库答案有疑点，请单独指出并解释。',
+      '请给出符合每日时限的练习与复测安排，再针对薄弱点出三道变式题，等我回答后再揭晓答案。'
+    ]
+    for (const {x,a,k,fails} of items){
+      lines.push('',`第${x.c}章 ${skills[k][0]} · ${x.t}第${x.n}题　${x.q}`)
+      if(x.t!=='判断')lines.push(x.o.map((o,i)=>letters[i]+'. '+o).join('　'))
+      lines.push(`我的作答为${answer(x,a)}，参考答案为${answer(x,x.a)}。历次实际答错 ${fails} 次。`)
+      if(x.note)lines.push('题后说明　'+x.note)
+    }
+    return lines.join('\n')
+  }
+  function prepare(){
+    const rows=days.flatMap(d=>d.items),chunks=[]
+    for(let i=0;i<rows.length;i+=20)chunks.push(rows.slice(i,i+20))
+    const choose=chunks.length>1?`<select class="rpChunks" aria-label="选择分析题目">${chunks.map((chunk,i)=>`<option value="${i}">第 ${i*20+1}–${i*20+chunk.length} 题，共 ${rows.length} 题</option>`).join('')}</select>`:''
+    modal('用 ChatGPT 深入分析',`<div class="rpPrompt"><p>可以复制以下材料自行复习，或粘贴到对话中请 AI 分析。本页不会上传答题记录。</p>
+      ${choose}<textarea aria-label="可编辑的分析材料" spellcheck="false"></textarea>
+      <small role="status"></small><div><button class="primary" data-plan="copy">复制材料</button>
+      <button class="sub" data-do="close">关闭</button></div></div>`)
+    const text=dlg.querySelector('textarea'),pick=dlg.querySelector('.rpChunks')
+    text.value=promptText(chunks[0])
+    text.oninput=()=>dlg.querySelector('.rpPrompt small').textContent=''
+    if(pick)pick.onchange=()=>{text.value=promptText(chunks[+pick.value]);text.scrollTop=0;text.oninput()}
+  }
+  async function copyText(){
+    const t=dlg.querySelector('.rpPrompt textarea'),status=dlg.querySelector('.rpPrompt small')
+    let ok=false
+    try{await navigator.clipboard.writeText(t.value);ok=true}
+    catch{
+      t.focus();t.select();t.setSelectionRange(0,t.value.length)
+      try{ok=document.execCommand('copy')}catch{}
+    }
+    status.textContent=ok?'已复制。请在 ChatGPT 中粘贴发送。':'已选中材料，请手动复制。'
+  }
+  document.addEventListener('change',e=>{
+    if(!e.target.matches('[data-plan-budget]'))return
+    minutes=Number(e.target.value)
+    try{localStorage.setItem((singleFile?'shisui.botany.portable.minutes':'shisui.botany.web.minutes'),String(minutes))}catch{}
+    e.target.closest('.rp').outerHTML=render()
+  })
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-plan]')
+    if(!b)return
+    switch(b.dataset.plan){
+      case 'toggle':
+        expanded=!expanded
+        b.closest('.rp').querySelector('.rpDetails').hidden=!expanded
+        b.setAttribute('aria-expanded',String(expanded))
+        b.firstChild.textContent=expanded?'收起计划 ':'查看计划 '
+        break
+      case 'day':start(days[+b.dataset.idx].items.map(t=>t.x),'错题重练');break
+      case 'analysis':prepare();break
+      case 'copy':copyText();break
+    }
+  })
+  return rows=>{
+    source=[...new Map(rows).entries()].filter(([k,a])=>byID[k]&&byID[k].a!==a)
+    return source.length?render():''
+  }
+})()
+
+;
+const paths={
+ book:'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15',
+ paper:'M8 5H5v16h14V5h-3M9 3h6v4H9zM9 11h6M9 15h4',
+ err:'M5 3h14v18l-7-4-7 4zM12 7v4M12 14h.01',
+ star:'m12 2 3 6.4 7 .9-5.1 5 1.2 7-6.1-3.4-6.1 3.4 1.2-7-5.1-5 7-.9Z',
+ history:'M3 12a9 9 0 1 0 2-5L3 9M3 4v5h5M12 7v5l3 2',
+ moon:'M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z',
+ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ data:'M3 8h17l-4-4M21 16H4l4 4',
+ arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',next:'m9 6 6 6-6 6',
+ check:'m5 12 4.5 4.5 10-10',x:'M6 6l12 12m0-12L6 18',
+ sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',
+ layers:'m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ leaf:'M20 3C17 7 6 2 4 13s19 10 16-10ZM3 21l12-11',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9h.01',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l3 2',
+ shuffle:'M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3M14 9q2-3 5-3h2m-3-3 3 3-3 3',
+ list:'M4 6h.01M4 12h.01M4 18h.01M8 6h12M8 12h12M8 18h12'
+}
+const icon=(i,size=19,fill='none')=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`
+const logo=`<svg width="36" height="38" viewBox="0 0 36 40" aria-hidden="true" fill="currentColor"><path d="M7 37Q9 14 29 9M9 28Q12 22 21 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M7 33Q-1 25 2 16Q9 20 7 33M10 32Q15 20 27 24Q23 32 10 32"/><g fill="#d7a441"><path d="M12 21Q5 16 10 8Q15 12 12 21M17 15Q12 7 19 3Q22 11 17 15M22 11Q24 1 34 3Q33 10 22 11M16 17Q23 10 31 15Q24 20 16 17"/></g></svg>`
+const $=s=>document.querySelector(s),root=$('#app'),dlg=$('#dialog'),key='shisui.botany.v1',storageKey=singleFile?'shisui.botany.portable.v1':'shisui.botany.web.v1',
+ chapters=['全部章节','种子和幼苗','植物细胞和组织','植物营养器官','繁殖器官','植物基本类群','被子植物的分类'],
+ names=['专项练习','模拟考试','错题本','收藏夹'], icons=['book','paper','err','star'],letters='ABCDEFGHIJKL',
+ byID=Object.fromEntries(bank.map(x=>[x.id,x])),
+ buttons=(act,label,cls='',attr='')=>`<button data-do="${act}" class="${cls}" ${attr}>${label}</button>`,
+ ib=(act,ic,title,ext='',fill)=>buttons(act,icon(ic,20,fill)+ext,'iconBtn','title="'+title+'" aria-label="'+title+'"'),
+ fmt=n=>String(n).padStart(2,'0'),pct=(a,b)=>b?Math.round(100*a/b)+'%':'—',
+ bar=p=>`<div class="track"><i style="width:${p}%"></i></div>`,
+ answer=(x,a)=>!a?'未答':x.t=='判断'?x.o[letters.indexOf(a)]:[...a].join('、'),
+ date=t=>new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),
+ esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let db={rec:{},history:[],active:null,config:{c:0,b:0,t:0,n:20,r:1,fresh:1,min:30},dark:false},page=0,view='home',result,reviewAll=false,filter=0,search='',canSave=true
+let saved=null,seed=null
+try{saved=JSON.parse(localStorage.getItem(storageKey));if(saved)Object.assign(db,saved)}catch{canSave=false}
+try{const raw=document.getElementById('seed').textContent.trim();if(raw)seed=parseBackup(JSON.parse(raw))}catch{seed=null}
+const isFresh=!Object.keys(db.rec).length&&!db.active&&!db.history.length
+if(seed&&isFresh)Object.assign(db,seed)
+if(!db.autoNewV2){db.config.fresh=1;db.autoNewV2=true}
+db.rec=normalizeRecords(db.rec)
+const rec=db.rec,cfg=db.config,record=x=>rec[canonical(x.id)]||{},wrong=x=>!!record(x).wrong,starred=x=>!!record(x).star
+let toastTimer
+function toast(msg){$('#toast').textContent=msg;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2600)}
+function save(){checkpoint();try{localStorage.setItem(storageKey,JSON.stringify(db))}catch{canSave=false;toast('浏览器无法保存进度，请在离开前导出记录。')}}
+const artwork='<img aria-hidden="true" alt="" class="art" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(botanical())+'">'
+function siteHeader(){
+return `<header><div class="wrap row">${buttons('page:0',logo+'拾穗<span>植物学</span>','brand')}
+<nav>${names.map((n,i)=>buttons('page:'+i,icon(icons[i])+n+(i==2&&uniqueBank.some(wrong)?'<b>'+uniqueBank.filter(wrong).length+'</b>':''),page==i?'sel':'',page==i?'aria-current="page"':'')).join('')}</nav>
+<div class="tools">${ib('history','history','练习记录','<span>记录</span>')}${ib('backup','data','导入导出','<span>导入导出</span>')}${ib('theme',db.dark?'sun':'moon',db.dark?'浅色模式':'深色模式')}</div></div></header>`
+}
+function hero(){
+ const tried=uniqueBank.filter(x=>record(x).total),good=tried.reduce((a,x)=>a+rec[x.id].correct,0),total=tried.reduce((a,x)=>a+rec[x.id].total,0)
+ return `<section class="hero">${artwork}<div class="heroText"><h1>植物学复习${buttons('info',icon('info',17),'info','title="题库说明" aria-label="题库说明"')}</h1>
+ <div class="stats"><div>已练题目<strong>${tried.length}<small> / ${uniqueBank.length}</small></strong></div><div>剩余新题<strong>${uniqueBank.length-tried.length}</strong></div><div>正确率<strong>${pct(good,total)}</strong></div><div>待复习<strong>${uniqueBank.filter(wrong).length}</strong></div></div>
+ ${bar(tried.length*100/uniqueBank.length)}</div></section>`
+}
+const base=()=>uniqueBank.filter(x=>(!cfg.b||x.b)&&(!cfg.t||(cfg.t==1)==(x.t=='判断'))&&(!cfg.fresh||!record(x).total))
+const pool=()=>page===1?examPool():base().filter(x=>!cfg.c||x.c==cfg.c)
+function segment(k,title,opts){
+ const selection=page===1?examCfg:cfg
+ return `<div class="field"><div class="lbl">${title}</div><div class="seg">${opts.map(([v,t])=>buttons('set:'+k+':'+v,t,selection[k]==v?'on':'','aria-pressed="'+(selection[k]==v)+'"')).join('')}</div></div>`
+}
+function setup(){
+ if(page===1)return examSetup()
+ const list=base(),count=pool().length,n=Math.min(count,cfg.n||999)
+ const all=chapters.map((name,i)=>{
+ let arr=list.filter(x=>!i||x.c==i),done=arr.filter(x=>record(x).total).length
+ return buttons('set:c:'+i,`<span class="num">${i?fmt(i):icon('layers',18)}</span><span class="chName">${name}</span><small>${cfg.fresh?arr.length+' 题':done+' / '+arr.length}</small><span class="pick">${cfg.c==i?icon('check',14):''}</span>`,'chapter '+(cfg.c==i?'on':''),'aria-pressed="'+(cfg.c==i)+'"')
+ }).join('')
+ return `<div class="columns"><section class="card settings"><div class="row cap"><h2>${icon('sliders',21)}练习设置</h2><span class="count">可选 ${count} 题</span></div>
+ ${buttons('chap',icon('book')+chapters[cfg.c]+icon('next'),'mobileCh')}
+ ${segment('b','题库范围',[[0,'全部判断＋加粗选择'],[1,'仅加粗题']])}
+ ${segment('t','题型',[[0,'全部题型'],[1,'判断题'],[2,'选择题']])}
+ ${segment('n','每组题量',[[10,'10 题'],[20,'20 题'],[50,'50 题'],[0,'全部']])}
+ ${segment('r','出题顺序',[[1,icon('shuffle',16)+'随机练习'],[0,icon('list',16)+'顺序练习']])}
+ <div class="row extra"><button role="switch" aria-checked="${!!cfg.fresh}" data-do="set:fresh:${+!cfg.fresh}"><i></i>自动去重</button><small>${!count?'切换章节或关闭自动去重':cfg.fresh?'跳过已答题，错题可单独重练':'包含已答题'}</small></div>
+ ${buttons('start',n?'开始练习'+' · '+n+' 题'+icon('arrow'):'当前范围暂无题目','primary wide',n?'':'disabled')}</section>
+ <section class="card chapters" id="chapters"><div class="row cap"><h2>${icon('book',21)}选择章节</h2><small>${cfg.fresh?'剩余新题':'已练 / 总题数'}</small></div><div class="chList">${all}</div></section></div>`
+}
+function home(){
+ pauseClock()
+ exitStudy()
+ view='home'
+ const a=db.active
+ root.innerHTML=siteHeader()+'<main class="wrap">'+phoneStrip()+(page===1?examHero():page===0?hero():'')+
+ (a?`<div class="resume row"><div><b>${a.label}</b> · 第 ${a.i+1} / ${a.ids.length} 题${clockHTML(a)}</div>${buttons('resume','继续'+(a.exam?'考试':'练习')+icon('next',16),'solid')}</div>`:'')+
+ (page<2?setup():library())+
+ '<footer>拾穗 · 植物学　<span>本机保存 · 支持 JSON 与单文件 HTML 备份</span></footer></main>'
+ tick()
+}
+function modal(title,content){
+ dlg.innerHTML=`<div class="row cap"><h2>${title}</h2>${ib('close','x','关闭')}</div>${content}`
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
+}
+function confirmBox(title,msg,act,name='确定'){
+ modal(title,`<p>${msg}</p><div class="actions">${buttons('close','取消','sub')}${buttons(act,name,'primary')}</div>`)
+}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+let pending
+function start(arr,label,exam=false,minutes=examCfg.min){
+ arr=distinctQuestions(arr)
+ if(!arr.length)return
+ if(db.active){
+  pending=[arr,label,exam,minutes]
+  return confirmBox('开始新的一组？','当前未完成的'+(db.active.exam?'考试将被放弃，未交卷的答案不会计入成绩。':'练习将结束，已经确认的答题记录会保留。'),'replace','开始新的一组')
+ }
+ const time=Date.now()
+ db.active={label,exam,ids:arr.map(x=>x.id),i:0,picks:{},checked:{},elapsedMs:0,time,until:exam&&minutes?time+minutes*60000:0}
+ if(exam)db.active.paper=!!examCfg.paper
+ save();session()
+}
+function starBtn(x){return ib('star:'+x.id,'star',starred(x)?'取消收藏':'收藏本题','',starred(x)?'#efb63f':'none')}
+function meta(x){return `<div class="meta"><span>${x.t}题</span>${x.b?'<em>加粗</em>':''}${chapters[x.c]} · 第 ${x.n} 题</div>`}
+function choose(l){
+ const s=db.active,k=s.ids[s.i],x=byID[k]
+ if(s.until&&Date.now()>=s.until){tick();return}
+ if(s.checked[k]||letters.indexOf(l)>=x.o.length)return
+ let a=s.picks[k]||''
+ s.picks[k]=x.t!='多选'?l:a.includes(l)?a.replace(l,''):[...a,l].sort().join('')
+ save();session(false)
+}
+function log(k,a){
+ k=canonical(k)
+ let r=rec[k]||={},ok=a===byID[k].a
+ if(a){r.total=(r.total||0)+1;r.correct=(r.correct||0)+Number(ok)}
+ r.last=a;r.wrong=!ok;r.answerAt=r.updated=Date.now()
+ if(!ok)r.misses=(r.misses||0)+1
+}
+function check(){
+ const s=db.active,k=s.ids[s.i]
+ if(s.checked[k]||s.exam||!s.picks[k])return
+ s.checked[k]=true;log(k,s.picks[k]);save();session(false)
+
+}
+function go(i){db.active.i=i;save();session()}
+function sheet(){
+ const s=db.active
+ if(s.exam)return paperSheet(s)
+ modal('答题卡','<p>'+'绿色为正确，红色为错误，灰色为未确认。'+'</p><div class="sheet">'+s.ids.map((k,i)=>buttons('jump:'+i,i+1,(s.checked[k]?s.picks[k]==byID[k].a?'good':'bad':s.picks[k]?'chosen':'')+(s.i==i?' here':''))).join('')+'</div>')
+}
+function finish(){
+ const s=db.active,n=s.ids.filter(k=>s.exam?!s.picks[k]:!s.checked[k]).length
+ if(s.exam){
+  const i=s.ids.findIndex(k=>!s.picks[k])
+  return modal('确认交卷？','<p>共 '+s.ids.length+' 题，已答 '+(s.ids.length-n)+' 题。'+(n?'<strong class="red">还有 '+n+' 题未答</strong>，交卷后按零分计入错题本。':'全部答完，交卷后将统一评分。')+'</p><div class="actions submitActions">'+buttons('close','继续检查','sub')+(n?buttons('jump:'+i,'去补答','sub'):'')+buttons('submit','确认交卷','primary')+'</div>')
+ }
+ confirmBox('结束本轮练习？',n?'还有 '+n+' 题未确认，已确认的答案会保留。':'本组题目已全部完成。','submit','查看结果')
+}
+function submit(){
+ dlg.close()
+ const s=db.active,keys=s.ids.filter(k=>s.exam||s.checked[k])
+ checkpoint(true)
+ const elapsedMs=elapsed(s)
+ if(s.exam)keys.forEach(k=>log(k,s.picks[k]||''))
+ db.active=null
+ if(!keys.length){save();home();return}
+ const entry={at:Date.now(),elapsedMs,label:s.label,exam:s.exam,rows:keys.map(k=>[k,s.picks[k]||''])}
+ if(s.exam)entry.limitMin=s.until?Math.round((s.until-s.time)/60000):0
+ db.history.unshift(entry);db.history.length=Math.min(50,db.history.length)
+ save();summary(entry)
+}
+function item(x,a,hide){
+ const r=record(x)
+ return `<article class="card"><div class="row">${meta(x)}${starBtn(x)}</div><h3>${x.q}</h3>
+ ${x.t!='判断'?x.o.map((v,i)=>'<div class="line">'+letters[i]+'. '+v+'</div>').join(''):''}
+ <details ${hide?'':'open'}><summary>答案与解析</summary>
+ <div class="explain"><b>正确答案　${answer(x,x.a)}</b>${a!=null?'<span class="'+(a==x.a?'':'red')+'">我的答案　'+answer(x,a)+'</span>':''}${x.note?'<p>'+x.note+'</p>':''}</div></details>
+ <div class="row itemFoot"><small>${r.misses?'答错或未答 '+r.misses+' 次':''}</small><div class="actions">${view=='home'&&page==2?buttons('remove:'+x.id,'移出错题本','quiet'):''}${buttons('card:'+x.id,icon('pic',16)+'存图','quiet')+buttons('retry:'+x.id,'重练此题','sub')}</div></div></article>`
+}
+function libItems(){
+ return uniqueBank.filter(x=>(page==2?wrong(x):starred(x))&&(!filter||x.c==filter)&&(!search||[x.q,...x.o].join(' ').toLowerCase().includes(search.toLowerCase()))).sort((a,b)=>(record(b).updated||0)-(record(a).updated||0))
+}
+function entries(){
+ const arr=libItems()
+ return arr.length?(page==2?reviewPlan(arr.map(x=>[x.id,record(x).last||''])):'')+'<div class="row libnav"><small>共 '+arr.length+' 题</small><div class="actions">'+buttons('cards',icon('save',17)+'一键存图','sub')+buttons('retrain',page==2?'错题重练':'练习收藏','primary')+'</div></div>'+arr.map(x=>item(x,record(x).last,true)).join(''):`<div class="card empty">${icon(icons[page],36)}<h2>${filter||search?'没有符合条件的题目':page==2?'暂无错题':'暂无收藏'}</h2><p>${filter||search?'请换个关键词或章节。':page==2?'答错的题目会保存在这里，重练答对后自动移出。':'答题时点击星标，即可收藏题目。'}</p>${buttons('page:0','去练习'+icon('arrow'),'primary')}</div>`
+}
+function library(){
+ return `<div class="narrow"><h1>${names[page]}</h1><div class="filters"><input type="search" id="search" aria-label="搜索题目" placeholder="搜索题目或选项" value="${esc(search)}"><select id="filter" aria-label="筛选章节">${chapters.map((c,i)=>'<option value="'+i+'" '+(i==filter?'selected':'')+'>'+c+'</option>').join('')}</select></div><div id="entries">${entries()}</div></div>`
+}
+function misses(entry){return entry.rows.filter(([id,a])=>byID[id].a!=a)}
+function summary(entry,all=false,scroll=true){
+ exitStudy()
+ view='summary';result=entry;reviewAll=all
+ let bad=misses(entry),n=entry.rows.length,good=n-bad.length
+ root.innerHTML=`<main class="desk"><div class="row head">${buttons('home',icon('back')+'返回首页','quiet')}<b>${entry.label} · 复盘</b>${ib('history','history','练习记录')}</div>
+ <section class="card score"><small>${date(entry.at)} · ${n} 题</small><h1>${entry.exam?score100(good,n)+' 分':pct(good,n)+' 正确率'}</h1><p>答对 ${good} 题　答错 ${bad.filter(x=>x[1]).length} 题　未答 ${bad.filter(x=>!x[1]).length} 题</p>${durationReport(entry)}${entry.exam?paperReview(entry.rows):''}<div class="actions">${buttons('again',entry.exam?'原卷重考':'再练本组','sub')}${bad.length?buttons('cards',icon('save',17)+'保存错题图片','sub')+buttons('redo','重练错题 · '+bad.length+' 题','primary'):buttons('home','完成复习','primary')}</div></section>
+ 
+ ${reviewPlan(bad)}
+ <div class="row libnav"><h2>${all?'本组全部题目':'本组错题'}</h2>${buttons('toggleReview',all?'只看错题':'查看全部','quiet')}</div>
+ ${(all?entry.rows:bad).map(([k,a])=>item(byID[k],a,false)).join('')||'<div class="card empty">全部答对！</div>'}</main>`
+ if(scroll)window.scrollTo(0,0)
+}
+function historyBox(){modal('练习记录','<p>保留最近 50 次练习和考试，点击可查看复盘。</p>'+db.history.map((e,i)=>buttons('historyEntry:'+i,`<div>${e.label}<small>${date(e.at)}${e.elapsedMs==null?'':' · 用时 '+duration(e.elapsedMs)}</small></div><b>答对 ${e.rows.length-misses(e).length} / ${e.rows.length}</b>${icon('next',16)}`,'hist')).join('')+(!db.history.length?'<p>还没有完成的练习。</p>':''))}
+function updateStar(k,el){
+ const r=rec[canonical(k)]||={};r.star=!r.star;r.starAt=r.updated=Date.now();save()
+ if(view=='home'&&page==3)home()
+ else el.outerHTML=starBtn(byID[k])
+ toast(r.star?'已收藏':'已取消收藏')
+}
+function action(el){
+ const [act,v,w]=el.dataset.do.split(':'),s=db.active
+ if(act==='copyJSON'||act==='fromText'){useText(act);return}
+ if(dlg.open)dlg.close()
+ switch(act){
+ case 'close':return
+ case 'full':fullscreen();break
+ case 'cards':saveCards(view==='summary'?misses(result):libItems().map(x=>[x.id,record(x).last||'']));break
+ case 'card':saveCards([[v,view==='summary'?result.rows.find(p=>p[0]===v)[1]:record(byID[v]).last||'']]);break
+ case 'page':page=+v;filter=0;search='';home();scrollTo(0,0);break
+ case 'home':case 'pause':page=(act==='pause'?s?.exam:result?.exam)?1:0;home();scrollTo(0,0);break
+ case 'theme':db.dark=!db.dark;document.documentElement.classList.toggle('dark',db.dark);save();home();break
+ case 'chap':modal('选择章节',$('.chList').outerHTML);break
+ case 'set':if(page===1){handleExamSetting(v,+w);break}cfg[v]=+w;save();home();break
+ case 'rules':showExamRules();break
+ case 'applyQuota':examCfg.custom=[...dlg.querySelectorAll('.quotaEdit input')].map(f=>+f.value);examCfg.n=-1;save();home();break
+ case 'mode':if(s?.exam){s.paper=!s.paper;save();session()}break
+ case 'info':modal('题库说明',`<p>6 章共 310 个原题条目，合并 5 对重复判断题后，有 218 道判断题和 87 道选择练习。选「仅加粗题」可集中复习 117 道重点，其中判断题 30 道，选择题 87 道。</p><p>按题干是否加粗筛选。同题异号共用进度，历史与在练题组保留原编号，第 2 章选择题第 3 题分成 3 道多选。选择题选项保持原顺序。</p><p>第 4 章判断题第 22、23、26 题已订正，原答案见解析。第 6 章选择题第 7 题原卷 D 项空缺，仅列 A 至 C。</p><p>进度按已答过的题目数计算，正确率按累计作答次数计算。练习和不限时考试按实际停留在答题页的时间计时，返回首页或切到后台会暂停。限时考试继续倒计时。模拟考试未答题计零分并加入错题本。</p>`);break
+ case 'start':{
+  if(page===1){start(buildPaper(),names[1],true);break}
+  let arr=pool();if(cfg.r)shuffle(arr);start(arr.slice(0,cfg.n||arr.length),names[0]);break
+ }
+ case 'replace':db.active=null;start(...pending);break
+ case 'resume':session();break
+ case 'star':updateStar(v,el);break
+ case 'pick':choose(v);break
+ case 'confirm':check();break
+ case 'prev':go(s.i-1);break
+ case 'next':if(s.i+1<s.ids.length)go(s.i+1);else if(!s.exam&&s.ids.every(k=>s.checked[k]))submit();else finish();break
+ case 'finish':finish();break
+ case 'submit':submit();break
+ case 'sheet':sheet();break
+ case 'jump':go(+v);break
+ case 'toggleReview':summary(result,!reviewAll,false);break
+ case 'again':start(result.rows.map(([k])=>byID[k]),result.exam?names[1]:'本组重练',result.exam,result.limitMin??examCfg.min);break
+ case 'redo':start(misses(result).map(([k])=>byID[k]),'错题重练');break
+ case 'retry':start([byID[v]],'单题练习');break
+ case 'retrain':start(shuffle(libItems()),page==2?'错题重练':'收藏练习');break
+ case 'remove':rec[v].wrong=false;rec[v].answerAt=rec[v].updated=Date.now();save();home();break
+ case 'history':historyBox();break
+ case 'historyEntry':summary(db.history[+v]);break
+ case 'backup':backup();break
+ case 'saveJSON':sendFile(portableFile());break
+ case 'paste':pasteBox();break
+ case 'personalHTML':privateHTML();break
+ case 'seedData':if(seed)previewImport(seed);break
+ case 'aboutPhone':phoneInfo();break
+ case 'checkOffline':checkOffline();break
+ case 'export':download();break
+ case 'import':$('#file').click();break
+ case 'merge':merge();break
+ }
+}
+document.addEventListener('click',e=>{let el=e.target.closest('button[data-do]');if(el&&!el.disabled)action(el)})
+document.addEventListener('input',e=>{
+ if(e.target.id=='search')search=e.target.value
+ else if(e.target.id=='filter')filter=+e.target.value
+ else return
+ $('#entries').innerHTML=entries()
+})
+document.addEventListener('keydown',e=>{
+ if(view!='session'||db.active?.paper||dlg.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+ let k=e.key.toUpperCase()
+ if(k.length==1&&letters.includes(k))choose(k)
+ if(/^[1-9]$/.test(k))choose(letters[+k-1])
+ if(k=='ARROWLEFT')$('.bottom [data-do="prev"]')?.click()
+ if(k=='ARROWRIGHT')$('.bottom [data-do="next"]')?.click()
+ if(k=='ENTER'&&document.activeElement.tagName!='BUTTON'){e.preventDefault();$('.bottom .primary')?.click()}
+})
+document.documentElement.classList.toggle('dark',db.dark)
+if(location.hash==='#exam')page=1
+window.addEventListener('hashchange',()=>{if(location.hash==='#exam'&&view==='home'){page=1;home();scrollTo(0,0)}})
+
+
+;
+// Only accumulated milliseconds travel in a backup. The monotonic start time
+// is local to a single visible tab. Timed exams keep their wall-clock deadline.
+let runningSince=null
+const monoNow=()=>Math.floor(performance.now())
+function duration(ms){
+ const seconds=Math.floor(ms/1000),hours=Math.floor(seconds/3600)
+ return (hours?hours+':':'')+fmt(Math.floor(seconds/60)%60)+':'+fmt(seconds%60)
+}
+function elapsed(s){
+ if(s.until)return Math.max(0,Math.min(s.until,Date.now())-s.time)
+ return (s.elapsedMs||0)+(runningSince===null?0:Math.max(0,monoNow()-runningSince))
+}
+function resumeClock(){
+ const s=db.active
+ if(s&&!s.until&&view==='session'&&!document.hidden&&runningSince===null){
+  s.elapsedMs??=0
+  runningSince=monoNow()
+ }
+}
+function checkpoint(stop=false){
+ if(runningSince===null||!db.active)return
+ const now=monoNow()
+ db.active.elapsedMs=(db.active.elapsedMs||0)+Math.max(0,now-runningSince)
+ runningSince=stop?null:now
+}
+function pauseClock(){
+ if(runningSince===null)return
+ checkpoint(true)
+ save()
+}
+function clockHTML(s){
+ const title=s.until?'剩余时间':view==='session'?'本组用时':'已用时间'
+ return '<span class="studyTimer" title="'+title+'" role="timer" aria-label="'+title+'">'+icon('clock',17)+'<span class="clockLabel">'+(s.until?'剩余':'用时')+'</span><b id="clock"></b></span>'
+}
+function durationReport(entry){
+ if(entry.elapsedMs==null)return ''
+ const total=duration(entry.elapsedMs),answered=entry.rows.filter(([,a])=>a).length
+ const avg=answered?'<span>平均每题 <b>'+duration(Math.round(entry.elapsedMs/answered/1000)*1000)+'</b></span>':''
+ return '<div class="durationReport">'+icon('clock',17)+'<span>本次用时 <b>'+total+'</b></span>'+avg+'</div>'
+}
+function tick(){
+ const s=db.active
+ if(!s)return
+ const rest=s.until?Math.ceil((s.until-Date.now())/1000):null
+ if(rest!==null&&rest<=0){submit();toast('考试时间到，已自动交卷');return}
+ const node=$('#clock')
+ if(node){
+  const text=rest===null?duration(elapsed(s)):fmt(Math.floor(rest/60))+':'+fmt(rest%60)
+  if(node.textContent!==text)node.textContent=text
+ }
+ if(runningSince!==null&&monoNow()-runningSince>=10000)save()
+}
+function onVisibility(){
+ if(document.hidden)pauseClock()
+ else{resumeClock();tick()}
+}
+document.addEventListener('visibilitychange',onVisibility)
+window.addEventListener('pagehide',pauseClock)
+window.addEventListener('pageshow',onVisibility)
+setInterval(tick,250)
+
+;
+Object.assign(paths,{
+ plus:'M5 12h14M12 5v14',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+ contract:'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ pic:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1',
+ chevron:'M15 6l-6 6 6 6',pause:'M8 5v14m8-14v14'
+})
+function compactSheet(s){
+ const n=s.ids.length,margin=3,left=Math.max(0,Math.min(s.i-margin,n-7))
+ return '<div class="jumpStrip">'+s.ids.slice(left,left+7).map((id,i)=>{
+ const p=i+left,state=s.checked[id]?(s.picks[id]==byID[id].a?'good':'bad'):s.picks[id]?'chosen':''
+ return buttons('jump:'+p,p+1,state+(s.i==p?' here':''),'aria-label="第 '+(p+1)+' 题"'+(s.i==p?' aria-current="step"':''))
+ }).join('')+'</div>'
+}
+let pseudoFull=false
+const nativeFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)
+function fullButton(){
+ const b=$('[data-do="full"]')
+ if(!b)return
+ const f=pseudoFull||nativeFull()
+ b.title=f?'退出全屏':'全屏答题';b.setAttribute('aria-label',b.title)
+ b.innerHTML=icon(f?'contract':'expand',20)
+}
+async function fullscreen(){
+ const e=document.documentElement
+ try{
+  if(nativeFull())await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  else if(pseudoFull)pseudoFull=false
+  else await (e.requestFullscreen||e.webkitRequestFullscreen).call(e)
+ }catch{
+  pseudoFull=!pseudoFull
+  if(pseudoFull)toast('已进入专注布局。可添加到主屏幕以隐藏浏览器工具栏。')
+ }
+ e.classList.toggle('focusView',pseudoFull)
+ fullButton()
+}
+function exitStudy(){
+ pseudoFull=false;document.documentElement.classList.remove('focusView','studying')
+ if(nativeFull())try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)?.catch(()=>{})}catch{}
+}
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,fullButton)
+function explanation(x,a){
+ const ok=x.a==a
+ return '<div role="status" class="feedback '+(ok?'good':'bad')+'"><b>'+icon(ok?'check':'x',18)+(ok?'回答正确':'回答错误')+'<span>正确答案　'+answer(x,x.a)+'</span></b>'+(!ok&&x.t=='多选'?'<div class="mine">我的答案　'+answer(x,a)+'</div>':'')+(x.note?'<p>'+x.note+'</p>':'')+'</div>'
+}
+function optionsHTML(x,a,checked){
+ const tf=x.t=='判断'
+ return x.o.map((opt,j)=>{
+ const l=letters[j],picked=a.includes(l),correct=x.a.includes(l)
+ const state=checked?(correct?'good':picked?'bad':''):(picked?'chosen':'')
+ return buttons('pick:'+l,
+ '<i>'+l+'</i>'+(tf?'<span class="tfpic">'+icon(j?'x':'check',26)+'</span>':'')+
+ '<span class="optText">'+opt+'</span><span class="indicator">'+(checked&&(picked||correct)?icon(correct?(picked?'check':'plus'):'x',17):!checked&&picked?icon('check',16):'')+'</span>',
+ 'opt '+state,'aria-pressed="'+picked+'" '+(checked?'disabled':''))
+ }).join('')
+}
+function session(scroll=true){
+ view='session'
+ resumeClock()
+ document.documentElement.classList.add('studying')
+ if(db.active.exam&&db.active.paper)return renderPaper(db.active,scroll)
+ const s=db.active,{ids,i,exam}=s,id=ids[i],x=byID[id],a=s.picks[id]||'',checked=!!s.checked[id],multi=x.t=='多选'
+ const count=ids.filter(k=>exam?s.picks[k]:s.checked[k]).length
+ const forward=exam||checked
+ root.innerHTML=`<main class="study">
+ <div class="studyTop"><div class="actions">${buttons('pause',s.until?icon('chevron')+'返回':icon('pause',17)+'暂停','quiet',s.until?'title="返回首页，考试继续计时"':'title="暂停并返回首页"')}<b>${s.label}</b></div>
+ <div class="studyCount"><strong>${i+1} <small>/ ${ids.length}</small></strong>${bar(count*100/ids.length)}<small>已答 ${count} 题</small></div>
+ <div class="actions">${clockHTML(s)}${ib('full','expand','全屏答题')}${buttons('sheet',icon('grid',17)+'答题卡','quiet')}${buttons('finish',exam?'交卷':'结束练习','quit')}</div></div>
+ <div class="studyMain"><section class="problem ${checked?'marked':''} ${multi?'multiple':''} ${x.t=='判断'?'binary':''}">
+ <div class="questionBlock"><div class="row">${exam?examMeta(s):meta(x)}${exam?buttons('mode',icon('paper',17)+'整卷','quiet examSwitch'):starBtn(x)}</div>
+ <h2>${x.q}</h2>
+ ${checked?explanation(x,a):''}<div class="botanic">${artwork}</div></div>
+ <div class="answerBlock"><div class="inst"><b>${multi?'请选择所有正确选项':x.t=='判断'?'判断正误':'请选择一项'}</b><small>${checked?'已确认':multi?'已选 '+a.length+' 项':exam?'交卷前可修改':'确认后查看答案'}</small></div>
+ <div class="opts ${multi?'many':''}">${optionsHTML(x,a,checked)}</div></div></section></div>
+ <div class="row bottom"><div class="buttonsLeft">${buttons('prev',icon('back',17)+'上一题','sub',i?'':'disabled')}</div>
+ ${compactSheet(s)}
+ <div class="buttonsRight">${forward?buttons('next',i+1==ids.length?(exam?'交卷':'查看结果'):'下一题'+icon('arrow',18),'primary'):buttons('confirm','确认答案'+icon('check',18),'primary',a?'':'disabled')}</div>
+ </div></main>`
+ fullButton()
+ if(!scroll&&checked&&matchMedia('(max-width:819px), (orientation:portrait)').matches){
+  const block=$('.feedback')
+  if(block)block.scrollIntoView({block:'nearest'})
+ }
+ if(scroll)window.scrollTo(0,0)
+ tick()
+}
+
+;
+// Exam filters never inherit a practice session's new-only rule.
+const examCfg=db.examCfg=Object.assign({c:0,b:1,t:0,n:0,min:cfg.min??30,fresh:0,paper:1},db.examCfg||{})
+const examTypes=['判断','单选','多选']
+const inType=(x,t)=>!t||(t===1?x.t==='判断':x.t!=='判断')
+function examPool(config=examCfg){
+ return uniqueBank.filter(x=>(!config.b||x.b)&&(!config.c||x.c===config.c)&&inType(x,config.t)&&(!config.fresh||(config.fresh===2)===!!record(x).total))
+}
+function typeGroups(arr){return examTypes.map(t=>arr.filter(x=>x.t===t))}
+function quota(groups){
+ const counts=groups.map(g=>g.length),total=counts.reduce((n,v)=>n+v,0)
+ if(examCfg.n===-1&&examCfg.custom)return counts.map((n,i)=>Math.min(n,examCfg.custom[i]||0))
+ if(!examCfg.n||examCfg.n>=total)return counts
+ // Stratify the draw by question type, ensuring every enabled type appears.
+ const ideal=counts.map(n=>n*examCfg.n/total)
+ const nums=counts.map(n=>Number(n>0))
+ for(let available=examCfg.n-nums.reduce((n,v)=>n+v,0);available>0;available--){
+  const priority=ideal.map((n,i)=>nums[i]===counts[i]?-Infinity:n-nums[i])
+  nums[priority.indexOf(Math.max(...priority))]++
+ }
+ return nums
+}
+function buildPaper(){
+ const groups=typeGroups(examPool()),take=quota(groups)
+ return groups.flatMap((group,i)=>shuffle(group).slice(0,take[i]))
+}
+function score100(n,total){return total?Math.round(n*1000/total)/10:0}
+function examParts(ids){
+ const parts=[]
+ for(let i=0;i<ids.length;i++){
+  const type=byID[ids[i]].t
+  let last=parts[parts.length-1]
+  if(!last||last.type!==type){
+   const count=parts.length
+   last={type,offset:i,ids:[],title:('一二三'[count]||String(count+1))+'、'+type+'题'}
+   parts.push(last)
+  }
+  last.ids.push(ids[i])
+ }
+ // Cumulative rounding allocates exactly 100 points for the complete paper.
+ for(let part of parts)part.points=Math.round((score100(part.offset+part.ids.length,ids.length)-score100(part.offset,ids.length))*10)/10
+ return parts
+}
+function examMeta(s){
+ const part=examParts(s.ids).find(p=>p.offset<=s.i&&s.i<p.offset+p.ids.length)
+ return '<div class="meta"><span>'+part.title+'</span>第 '+(s.i+1)+' 题</div>'
+}
+function examHero(){
+ const take=quota(typeGroups(examPool())),n=take.reduce((a,b)=>a+b,0)
+ return `<section class="hero examHero">${artwork}<div class="heroText"><h1>植物学模拟考试${buttons('rules',icon('info',17),'info','title="考试说明" aria-label="考试说明"')}</h1>
+ <div class="stats"><div>本卷题量<strong>${n}<small> 题</small></strong></div>${take.map((v,i)=>'<div>'+examTypes[i]+'题<strong>'+v+'</strong></div>').join('')}</div>
+ <div class="examRule">满分 100 分　·　题型分节　·　交卷后统一判分</div></div></section>`
+}
+function examSetup(){
+ const list=examPool(),avail=list.length,done=list.filter(x=>record(x).total).length
+ const n=quota(typeGroups(list)).reduce((a,b)=>a+b,0)
+ const chaptersHtml=chapters.map((name,i)=>{
+   const size=examPool({...examCfg,c:i}).length
+   return buttons('set:c:'+i,`<span class="num">${i?fmt(i):icon('layers',18)}</span><span class="chName">${name}</span><small>${size} 题</small><span class="pick">${examCfg.c===i?icon('check',14):''}</span>`,'chapter '+(examCfg.c===i?'on':''),'aria-pressed="'+(examCfg.c===i)+'"')
+ }).join('')
+ let hint=examCfg.fresh===2?'只从已做过的题目中抽取':examCfg.fresh===1?'只从还没作答的题目中抽取':'包含 '+done+' 道已做题，可反复考核'
+ const reset=examCfg.fresh?'set:fresh:0':'set:c:0'
+ if(!avail)hint=examCfg.fresh===1?'该范围的新题已做完，可重新考已做题。':examCfg.fresh===2?'该范围还没有已做题。':'该章没有符合条件的题目。'
+ else if(!n)hint='请重新设置各题型题量。'
+ else if(examCfg.n>avail)hint='该范围共 '+avail+' 题，本次全部考核。'
+ return `<div class="columns examSettings"><section class="card settings">
+ <div class="row cap"><h2>${icon('paper',21)}考试设置</h2><span class="count">可选 ${avail} 题</span></div>
+ ${buttons('chap',icon('book')+chapters[examCfg.c]+icon('next'),'mobileCh')}
+ ${segment('b','考核范围',[[1,'加粗题考核'],[0,'全部题目考核']])}
+ ${segment('fresh','做题记录',[[0,'含已做题'],[2,'只考已做'],[1,'只考新题']])}
+ ${segment('t','考核题型',[[0,'全部题型'],[1,'判断题'],[2,'选择题']])}
+ ${segment('n','试卷题量',[[10,'10 题'],[20,'20 题'],[50,'50 题'],[0,'全部'],[-1,'自定']])}
+ ${segment('min','考试时间',[[15,'15 分'],[30,'30 分'],[60,'60 分'],[90,'90 分'],[0,'不限时']])}
+ ${segment('paper','答题方式',[[1,icon('paper',16)+'整卷作答'],[0,icon('grid',16)+'逐题作答']])}
+ <div class="row examHint"><small>${hint}</small>${buttons('rules','考试说明','quiet')}</div>
+ ${buttons(n?'start':avail?'set:n:0':reset,n?'开始考试 · '+n+' 题'+icon('arrow'):avail?'改为考全部可选题':examCfg.fresh?'改为含已做题':'切换至全部章节','primary wide')}
+ </section><section class="card chapters"><div class="row cap"><h2>${icon('book',21)}选择章节</h2><small>可考题量</small></div><div class="chList">${chaptersHtml}</div></section></div>`
+}
+function showExamRules(){
+ modal('考试说明',`<p>题目来自六章植物学复习资料。加粗题共 117 道，全部题库共 305 道，含 218 道判断和 87 道选择。可再按章节、题型和做题记录筛选。</p>
+ <p>默认包含已做题，每次开考按题型随机抽题，同一卷内不重复。选「自定」可分别指定判断、单选和多选题量。复盘中的「原卷重考」保留原题顺序。</p>
+ <p>每题等权，按答对题数折算为百分制，保留一位小数。多选题全部选对才得分。未答计零分，答错和未答均进入错题本。</p>
+ <p>两种答题方式可随时切换。交卷前可修改答案，限时考试离开页面仍会计时。题库未注明正式考试的分值和时长，以上为本次模拟规则。</p>`)
+}
+function editQuota(){
+ const groups=typeGroups(examPool()),take=quota(groups)
+ modal('自定试卷题量','<div class="quotaEdit">'+groups.map((g,i)=>`<label class="row"><b>${examTypes[i]}题</b><small>可选 ${g.length} 题</small><input type="number" inputmode="numeric" min="0" max="${g.length}" value="${take[i]}" ${g.length?'':'disabled'}></label>`).join('')+
+ '<p role="status" id="quotaHint"></p><div class="actions">'+buttons('close','取消','sub')+buttons('applyQuota','确认题量','primary')+'</div></div>')
+ const fields=[...dlg.querySelectorAll('.quotaEdit input')]
+ function update(){
+  const ok=fields.every(x=>x.value!==''&&x.validity.valid),n=fields.reduce((s,x)=>s+Number(x.value),0)
+  $('#quotaHint').textContent=ok&&n?'本卷共 '+n+' 题，满分 100 分。':'请在可选题量内填写整数，至少选 1 题。'
+  dlg.querySelector('[data-do="applyQuota"]').disabled=!ok||!n
+ }
+ fields.forEach(x=>x.oninput=update);update()
+}
+function handleExamSetting(k,v){
+ if(k==='n'&&v===-1){editQuota();return}
+ examCfg[k]=v
+ if(examCfg.n===-1&&['c','b','fresh','t'].includes(k)){
+  const take=quota(typeGroups(examPool()))
+  if(!take.some(Boolean))examCfg.n=0
+ }
+ save();home()
+}
+function paperSheet(s){
+ const missing=s.ids.findIndex(k=>!s.picks[k])
+ const parts=examParts(s.ids)
+ const groups=parts.length<=3?parts:[{offset:0,ids:s.ids,title:'全卷'}]
+ const body=groups.map(part=>{
+  const done=part.ids.filter(k=>s.picks[k]).length
+  return '<div class="row sheetTitle"><b>'+part.title+'</b><small>已答 '+done+' / '+part.ids.length+'</small></div><div class="sheet">'+part.ids.map((k,j)=>{
+   const i=part.offset+j
+   return buttons('jump:'+i,i+1,(s.picks[k]?'chosen':'')+(s.i===i?' here':''),'aria-label="第 '+(i+1)+' 题，'+(s.picks[k]?'已答':'未答')+'"')
+  }).join('')+'</div>'
+ }).join('')
+ modal('考试答题卡','<div class="row sheetTools"><small>已答 '+s.ids.filter(k=>s.picks[k]).length+' / '+s.ids.length+' 题</small>'+(missing>=0?buttons('jump:'+missing,'定位首道未答题','quiet'):'<small>全部已答</small>')+'</div>'+body)
+ const current=dlg.querySelector('.here')
+ if(current)current.scrollIntoView({block:'nearest'})
+}
+function paperReview(rows){
+ const groups=examTypes.map(t=>rows.filter(([id])=>byID[id].t===t)).filter(g=>g.length)
+ return '<div class="scoreParts">'+groups.map(g=>{
+   const ok=g.filter(([id,a])=>byID[id].a===a).length
+   return '<div><small>'+byID[g[0][0]].t+'题</small><b>'+ok+' / '+g.length+' 答对</b>'+bar(ok*100/g.length)+'</div>'
+ }).join('')+'</div>'
+}
+
+;
+// The paper and the single-question view share one set of selections and one clock.
+// The scroll container owns the listeners, so replacing it also removes the event handlers.
+const renderPaper=(()=>{
+ const papers=new WeakMap()
+ const instructions={
+  判断:'判断下列说法是否正确。',
+  单选:'每题只有一个正确选项。',
+  多选:'每题有多个正确选项，全部选对才得分。'
+ }
+ function question(id,i,s){
+  const x=byID[id],answer=s.picks[id]||'',tf=x.t==='判断',multi=x.t==='多选'
+  const options=x.o.map((option,j)=>{
+   const l=letters[j]
+   return `<button type="button" data-paper="${l}" aria-pressed="${answer.includes(l)}"><span>${tf?icon(j?'x':'check',16):l}</span>${esc(option)}</button>`
+  }).join('')
+  const style=tf?'pvJudge':multi?'pvMulti':x.o.some(o=>o.length>15)?'pvLong':'pvSingle'
+  return `<div class="pvQ ${style}" role="group" data-paper-index="${i}" aria-labelledby="pvStem${i}">
+   <div class="pvStem" id="pvStem${i}"><span>${i+1}.</span><div>${esc(x.q)}</div></div>
+   <div class="pvOptions">${options}</div></div>`
+ }
+ function partHTML(p,s){
+  const detail=[p.ids.length+' 题',p.points!=null?p.points+' 分':''].filter(Boolean).join(' · ')
+  return `<section class="pvSection"><div class="pvPartHead">
+   <div><h2>${esc(p.title)}</h2><span>${detail}</span></div>
+   <p>${instructions[p.type]}</p></div>
+   ${p.ids.map((id,j)=>question(id,p.offset+j,s)).join('')}</section>`
+ }
+ function paperHTML(s,parts){
+  const mins=s.until?Math.round((s.until-s.time)/60000):0
+  const info=[s.ids.length+' 题','满分 100 分',mins?'限时 '+mins+' 分钟':'不限时']
+  return `<main class="pv">
+   <div class="pvBar"><div class="pvTools">
+    ${buttons('pause',icon('chevron',18)+'返回','pvTool',s.until?'title="返回首页，考试继续计时"':'title="暂停并返回首页"')}
+    ${clockHTML(s)}
+    <div class="pvProgress"><span id="pvCount" aria-live="polite"></span>${bar(0)}</div>
+    ${ib('full','expand','全屏答题')}
+    ${buttons('mode',icon('layers',18)+'逐题','pvTool','title="切换为逐题作答"')}
+    ${buttons('sheet',icon('grid',18)+'答题卡','pvTool')}
+    ${buttons('finish','交卷','pvFinish')}
+   </div></div>
+   <div class="pvScroll"><div class="pvPage">
+    <div class="pvTitle"><div class="pvBrand">${logo}拾穗</div>
+     <h1>植物学模拟试卷</h1><div class="pvInfo">${info.map(x=>'<span>'+x+'</span>').join('')}</div>
+     <p>点击选项作答，交卷前可修改。未答题计零分，交卷后统一判分。</p>
+     ${parts.length>1&&parts.length<=3?'<div class="pvJump">'+parts.map(p=>`<button type="button" data-part="${p.offset}">${p.type}题<span></span></button>`).join('')+'</div>':''}
+    </div>
+    ${parts.map(p=>partHTML(p,s)).join('')}
+    <div class="pvEnd"><button type="button" data-paper-home>回到卷首</button>
+     <button type="button" data-paper-next></button>${buttons('finish','交卷','pvFinish')}</div>
+   </div></div>
+  </main>`
+ }
+ function create(s){
+  const parts=examParts(s.ids)
+  root.innerHTML=paperHTML(s,parts)
+  const page=root.querySelector('.pv'),box=page.querySelector('.pvScroll')
+  const questions=Array.from(page.querySelectorAll('.pvQ'))
+  const jump=Array.from(page.querySelectorAll('[data-part] span'))
+  const count=page.querySelector('#pvCount'),track=page.querySelector('.track i'),find=page.querySelector('[data-paper-next]')
+  let focused,atRest=0,frame=0
+  function focus(i){
+   if(focused===i)return
+   questions[focused]?.removeAttribute('aria-current')
+   questions[i].setAttribute('aria-current','step')
+   focused=i;s.i=i
+  }
+  function refresh(){
+   focus(s.i)
+   const a=s.picks[s.ids[s.i]]||''
+   for(const b of questions[s.i].querySelectorAll('[data-paper]'))b.setAttribute('aria-pressed',String(a.includes(b.dataset.paper)))
+   let total=0
+   parts.forEach((p,j)=>{
+    const n=p.ids.reduce((v,k)=>v+Number(!!s.picks[k]),0)
+    if(jump[j])jump[j].textContent=n+' / '+p.ids.length
+    total+=n
+   })
+   count.textContent='已答 '+total+' / '+s.ids.length
+   track.style.width=100*total/s.ids.length+'%'
+   find.disabled=total===s.ids.length
+   find.textContent=find.disabled?'已全部作答':'查看未答题（'+(s.ids.length-total)+'）'
+  }
+  function align(i,section=false){
+   focus(i)
+   const element=section?questions[i].closest('.pvSection'):questions[i]
+   const top=element.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop
+   box.scrollTop=i===0?0:Math.max(0,top-16)
+   atRest=box.scrollTop
+  }
+  // Remember the first visible question after scrolling, even on a 305-question paper.
+  box.addEventListener('scroll',()=>{
+   if(frame)return
+   frame=requestAnimationFrame(()=>{
+    frame=0
+    if(!page.isConnected||Math.abs(box.scrollTop-atRest)<1||db.active!==s)return
+    atRest=box.scrollTop
+    const y=box.getBoundingClientRect().top+Math.min(112,box.clientHeight*.2)
+    let lo=0,hi=questions.length-1
+    while(lo<hi){
+     const mid=(lo+hi)>>1
+     if(questions[mid].getBoundingClientRect().bottom<=y)lo=mid+1
+     else hi=mid
+    }
+    if(lo!==s.i){focus(lo);save()}
+   })
+  },{passive:true})
+  page.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b||b.disabled||db.active!==s)return
+   if(s.until&&Date.now()>=s.until){e.stopPropagation();tick();return}
+   if(b.hasAttribute('data-paper')){
+    focus(+b.closest('.pvQ').dataset.paperIndex)
+    choose(b.dataset.paper)
+   }else if(b.hasAttribute('data-part')){
+    align(+b.dataset.part,true);save()
+   }else if(b===find){
+    const i=s.ids.findIndex(k=>!s.picks[k])
+    if(i!==-1){align(i);save()}
+   }else if(b.hasAttribute('data-paper-home')){
+    align(0);save()
+   }
+  })
+  window.scrollTo(0,0)
+  fullButton()
+  return {s,page,refresh,align}
+ }
+ // Reuse the current document on selections or answer-sheet jumps; never lose scroll.
+ return function renderPaper(s,scroll=true){
+  let displayed=papers.get(root.firstElementChild)
+  const build=displayed?.s!==s
+  if(build){displayed=create(s);papers.set(displayed.page,displayed)}
+  displayed.refresh()
+  if(build||scroll)displayed.align(s.i)
+  tick()
+ }
+})()
+
+;
+// Backups are snapshots. A repeated import must not count any attempt twice.
+function parseBackup(d){
+ const known=new Set(Object.keys(byID))
+ const labels=[...names,'错题重练','本组重练','单题练习','收藏练习']
+ const check=b=>{if(!b)throw Error('invalid backup')}
+ const dict=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)
+ const shape=(o,fields)=>dict(o)&&Object.keys(o).every(k=>fields.includes(k))
+ const time=n=>Number.isSafeInteger(n)&&n>=0&&n<=8640000000000000
+ function valid(id,a){
+  if(!known.has(id)||typeof a!=='string')return false
+  const x=byID[id],validLetters=letters.slice(0,x.o.length)
+  return a.length<=(x.t==='多选'?x.o.length:1)&&[...a].every((v,i)=>validLetters.includes(v)&&(!i||a[i-1]<v))
+ }
+ check(shape(d,['app','rec','history','active'])&&d.app===key&&dict(d.rec))
+ const fields=['total','correct','misses','updated','last','wrong','star','starAt','answerAt']
+ for(const [k,r] of Object.entries(d.rec)){
+  check(known.has(k)&&shape(r,fields)&&time(r.updated))
+  check(['starAt','answerAt'].every(f=>r[f]===undefined||time(r[f])))
+  check(['wrong','star'].every(f=>r[f]===undefined||typeof r[f]==='boolean'))
+  check(['total','correct','misses'].every(f=>r[f]===undefined||(Number.isSafeInteger(r[f])&&r[f]>=0&&r[f]<1e9)))
+  check((r.correct||0)<=(r.total||0)&&(!r.total||r.correct!==undefined))
+  check(r.last===undefined||valid(k,r.last))
+ }
+ check(Array.isArray(d.history)&&d.history.length<=50)
+ for(const h of d.history){
+  check(shape(h,['at','label','exam','rows','elapsedMs','limitMin'])&&(h.elapsedMs===undefined||time(h.elapsedMs))&&time(h.at)&&labels.includes(h.label)&&typeof h.exam==='boolean')
+  check(h.limitMin===undefined||h.exam&&Number.isInteger(h.limitMin)&&h.limitMin>=0&&h.limitMin<=1440)
+  check(Array.isArray(h.rows)&&h.rows.length&&h.rows.length<=known.size)
+  for(const row of h.rows)check(Array.isArray(row)&&row.length===2&&valid(...row))
+ }
+ const s=d.active
+ if(s!=null){
+  check(shape(s,['label','exam','ids','i','picks','checked','time','until','elapsedMs','paper'])&&(s.elapsedMs===undefined||time(s.elapsedMs))&&labels.includes(s.label)&&typeof s.exam==='boolean')
+  check(s.paper===undefined||s.exam&&typeof s.paper==='boolean')
+  check(Array.isArray(s.ids)&&s.ids.length&&s.ids.length<=known.size&&s.ids.every(k=>known.has(k)))
+  const ids=new Set(s.ids)
+  check(ids.size===s.ids.length&&Number.isInteger(s.i)&&s.i>=0&&s.i<s.ids.length)
+  check(time(s.time)&&time(s.until)&&(!s.until||s.exam&&s.until>=s.time))
+  check(dict(s.picks)&&dict(s.checked))
+  for(const [k,a] of Object.entries(s.picks))check(ids.has(k)&&valid(k,a))
+  for(const [k,v] of Object.entries(s.checked))check(!s.exam&&v===true&&ids.has(k)&&s.picks[k])
+ }
+ return {rec:normalizeRecords(d.rec),history:d.history,active:s||null}
+}
+let incoming
+function previewImport(d){
+  const s=d.active
+  const rows=Object.values(d.rec)
+  if(!rows.length&&!d.history.length&&!d.active)throw Error()
+  let msg='已练 '+rows.filter(r=>r.total).length+' 题，错题 '+rows.filter(r=>r.wrong).length+'，收藏 '+rows.filter(r=>r.star).length+'，共 '+d.history.length+' 次复盘。已有记录按答题和收藏各自的更新时间合并。'
+  if(s)msg+=db.active?'将保留本机未完成的题组。':s.until&&s.until<=Date.now()?'备份中的考试已到期，无法续考。':'将恢复「'+s.label+'」第 '+(s.i+1)+' / '+s.ids.length+' 题。'+(s.until?'计时仍按原截止时间。':'')
+  incoming=d
+  confirmBox('合并备份？',msg,'merge','确认合并')
+}
+$('#file').onchange=async e=>{
+ const f=e.target.files[0]
+ e.target.value=''
+ if(!f)return
+ incoming=null
+ try{
+  if(f.size>5000000)throw Error()
+  const d=parseBackup(JSON.parse(await f.text()))
+  previewImport(d)
+ }catch{
+  dlg.close();toast('请选择植物学判断与选择题项目导出的 JSON 备份。')
+ }
+}
+function merge(){
+ if(!incoming)return
+ const data=incoming
+ incoming=null
+ const merged={...rec}
+ // v1 used one timestamp for both fields. An absent field is never a deletion.
+ const answered=r=>r.answerAt??(r.last!==undefined||r.wrong!==undefined||r.total?r.updated:0)
+ const marked=r=>r.starAt??(r.star!==undefined?r.updated:0)
+ for(const [id,b] of Object.entries(data.rec)){
+  const a=rec[id]
+  if(!a){merged[id]=b;continue}
+  const attempt=answered(b)>answered(a)?b:a
+  const flag=marked(b)>marked(a)?b:a
+  if(attempt===a&&flag===a)continue
+  const r={...attempt,answerAt:answered(attempt),starAt:marked(flag)}
+  if(flag.star!==undefined)r.star=flag.star
+  r.updated=Math.max(r.answerAt,r.starAt)
+  merged[id]=r
+ }
+ const history=[...new Map([...data.history,...db.history].map(e=>[e.at,e])).values()].sort((a,b)=>b.at-a.at).slice(0,50)
+ const active=db.active||(data.active?.until&&data.active.until<=Date.now()?null:data.active)
+ // Only commit after storage succeeds, so a quota error keeps the old state intact.
+ try{localStorage.setItem(storageKey,JSON.stringify({...db,rec:merged,history,active}))}
+ catch{canSave=false}
+ Object.assign(rec,merged)
+ db.history=history;db.active=active
+ home();toast(canSave?'已合并学习记录':'仅本次会话已合并，请手动导出备份')
+}
+
+;
+// iPad-friendly PNG cards. Adapted from the user's shisui-ai-quiz card layout.
+const saveCards = (() => {
+  let saving = false
+  function compose(rows) {
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    const width = 1080, maxHeight = 3520, top = 180, gap = 32, inset = 76
+    const green = '#09674d', ink = '#163b33', muted = '#546d66', red = '#ac392e'
+    const family = 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif'
+    const font = (size, bold) => (bold ? '700 ' : '400 ') + size + 'px ' + family
+
+    function lines(value, size, limit, bold = false) {
+      ctx.font = font(size, bold)
+      const result = []
+      for (const block of value.split('\n')) {
+        let line = ''
+        // Keep closing punctuation and short Latin words with the preceding text.
+        const tokens = block.match(/(?:[（(“《]?(?:[A-Za-z0-9]{1,20}|.))[，。！？；：、,.!?;:）)”》]*/gu) || []
+        for (const token of tokens) {
+          if (line && ctx.measureText(line + token).width > limit) {
+            result.push(line)
+            line = ''
+          }
+          line += token
+        }
+        result.push(line)
+      }
+      return result
+    }
+
+    // Size the entire question before starting a page. Never split an explanation off.
+
+    const pages = []
+    for (const [id, pick] of rows) {
+      const x = byID[id]
+      if (!x) continue
+      const question = lines(x.q, 44, width - inset * 2, true)
+      const options = x.o.map((value, i) => ({
+        label: String.fromCharCode(65+i), body: lines(value, 38, width - 2 * inset - 106)
+      }))
+      const explanation = lines(x.note || (x.t === '判断' && x.a === 'A' ? '题中表述正确。' : ''), 37, width - 2 * inset)
+      const yours = lines(pick == null ? '无记录' : answer(x,pick), 35, width - 2 * inset - 206, true)
+      const correct = lines(answer(x,x.a), 35, width - 2 * inset - 206, true)
+      const height = 106 + question.length * 64 + 24 +
+        options.reduce((h, o) => h + o.body.length * 54 + 34, 0) +
+        (yours.length + correct.length) * 56 + 120 + explanation.length * 54 + 38
+      let page = pages[pages.length - 1]
+      if (!page || page.height + height + gap > maxHeight) {
+        page = { items: [], height: top }
+        pages.push(page)
+      }
+      page.items.push({ x, pick, yours, correct, question, options, explanation, height })
+      page.height += height + gap
+    }
+
+    function box(x, y, w, h, r, color) {
+      ctx.fillStyle = color
+      ctx.beginPath()
+      // arcTo works on older versions of iPadOS without roundRect.
+      ctx.moveTo(x + r, y)
+      ctx.arcTo(x + w, y, x + w, y + h, r)
+      ctx.arcTo(x + w, y + h, x, y + h, r)
+      ctx.arcTo(x, y + h, x, y, r)
+      ctx.arcTo(x, y, x + w, y, r)
+      ctx.fill()
+    }
+
+    function text(value, x, y, size, color, bold = false, align = 'left') {
+      ctx.font = font(size, bold)
+      ctx.textBaseline = 'middle'
+      ctx.textAlign = align
+      ctx.fillStyle = color
+      ctx.fillText(value, x, y)
+    }
+
+
+    function drawCard({ x, pick, question, options, yours, correct, explanation, height }, y) {
+      box(gap, y, width - gap * 2, height, 36, 'white')
+      box(inset,y+30,138,56,12,'#e4f4ea')
+      text(x.t+'题', inset+69, y+58, 32, green, true, 'center')
+      if (x.b) {
+        box(inset+152,y+30,106,56,12,'#fff3d4')
+        text('加粗', inset+205, y+58, 32, '#906515', true, 'center')
+      }
+      text('第 ' + x.c + ' 章  ' + chapters[x.c] + '  ·  原题 ' + x.n, width - inset, y + 58, 32, muted, false, 'right')
+      y += 106
+      for (const line of question) {
+        text(line, inset, y + 32, 44, ink, true)
+        y += 64
+      }
+      y += 24
+      for (const { label, body } of options) {
+        const correct = x.a.includes(label), wrong = !correct && pick?.includes(label)
+        const h = body.length * 54 + 22
+        if (correct || wrong) box(inset, y, width - 2 * inset, h, 16, correct ? '#def6e9' : '#ffebe6')
+        box(inset + 12, y + 11, 54, 54, 12, correct ? green : wrong ? red : '#eef2f0')
+        text(label, inset + 39, y + 38, 32, correct || wrong ? 'white' : muted, true, 'center')
+        body.forEach((line, i) => text(line, inset + 86, y + 38 + i * 54, 38, correct ? green : wrong ? red : ink))
+        y += h + 12
+      }
+
+      y += 12
+      function answerRow(label, values, color) {
+        text(label, inset, y + 28, 35, muted)
+        for (const line of values) {
+          text(line, inset+206, y + 28, 35, color, true)
+          y += 56
+        }
+      }
+      answerRow('我的答案',yours, pick === x.a ? green : red)
+      answerRow('正确答案',correct,green)
+      box(inset, y+20, width-2*inset, 2, 1, '#dbe7e2')
+      text('解析', inset, y+67, 33, green, true)
+      explanation.forEach((line,i) => text(line, inset, y+135+i*54, 37, muted))
+    }
+
+    canvas.width = width
+    return {
+      count: pages.length,
+      async render(i) {
+        const page = pages[i]
+        canvas.height = page.height
+        ctx.fillStyle = '#edf4f0'
+        ctx.fillRect(0, 0, width, page.height)
+        ctx.fillStyle = '#104a3f'
+        ctx.fillRect(0, 0, width, 148)
+        text('拾穗', inset, 72, 46, '#f0d586', true)
+        text('植物学 · 错题复习', inset+132, 72, 46, 'white', true)
+        text((i+1)+'  /  '+pages.length, width-inset, 72, 36, 'white', true, 'right')
+        let y = top
+        for (const item of page.items) {
+          drawCard(item,y)
+          y += item.height + gap
+        }
+        const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
+        if (!png) throw new Error('图片生成失败')
+        return new File([png], '拾穗-植物学-错题-'+String(i+1).padStart(3,'0')+'.png', {type:'image/png'})
+      },
+      release() {canvas.width=canvas.height=0}
+    }
+
+  }
+
+  function downloadFile(blob,name) {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = name
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href),60000)
+  }
+
+  function canShare(files) {
+    try {return !!navigator.share && !!navigator.canShare?.({files})}
+    catch {return false}
+  }
+
+  async function downloadAll(files) {
+    if (files.length === 1) downloadFile(files[0],files[0].name)
+    else downloadFile(await quizImageZip(files),'拾穗-植物学-错题复习.zip')
+  }
+
+  function preview(files) {
+    modal('错题图片',`
+      <div id="cardPreview">
+        <div class="row">
+          <button class="quiet" data-card="prev">上一张</button>
+          <b></b>
+          <button class="quiet" data-card="next">下一张</button>
+        </div>
+        <div style="overflow-y:auto;max-height:43vh;border-radius:12px">
+          <img alt="错题复习图，可长按保存" style="width:100%;display:block;-webkit-touch-callout:default">
+        </div>
+        <p style="font-size:14px;margin:10px 0">长按图片可存入相册。</p>
+        <div class="actions" style="margin-top:8px;flex-wrap:wrap">
+          ${canShare([files[0]])?'<button class="sub" data-card="share">分享本张</button>':''}
+          <button class="primary" data-card="save">${files.length>1?'下载全部 ZIP':'下载 PNG'}</button>
+        </div>
+      </div>`)
+    const view = document.querySelector('#cardPreview')
+    const img = view.querySelector('img')
+    let i = 0, url
+    function show() {
+      if (url) URL.revokeObjectURL(url)
+      img.src = url = URL.createObjectURL(files[i])
+      img.parentElement.scrollTop = 0
+      view.querySelector('b').textContent = (i+1)+' / '+files.length
+      view.querySelector('[data-card=prev]').disabled = i === 0
+      view.querySelector('[data-card=next]').disabled = i+1 === files.length
+    }
+    view.onclick = async e => {
+      const button = e.target.closest('button[data-card]')
+      if (!button) return
+      const action = button.dataset.card
+      if (action === 'prev' || action === 'next') {
+        i += action === 'prev' ? -1 : 1
+        show()
+        return
+      }
+      button.disabled = true
+      try {
+        if (action === 'share') await navigator.share({files:[files[i]]})
+        if (action === 'save') await downloadAll(files)
+      } catch(err) {
+        if (err.name !== 'AbortError') view.querySelector('p').textContent = '无法直接保存，请长按图片存入相册。'
+      } finally {button.disabled=false}
+    }
+    view.closest('dialog').addEventListener('close',()=>{
+      URL.revokeObjectURL(url)
+      view.onclick = null
+    },{once:true})
+    show()
+  }
+
+  return async function saveCards(rows) {
+    if (saving) return toast('正在生成错题图片，请稍候')
+    if (!rows?.length) return toast('当前没有可保存的错题')
+    saving = true
+    let layout
+    try {
+      layout = compose(rows)
+      if (!layout.count) return toast('没有找到相应题目')
+      const files=[]
+      for (let i=0;i<layout.count;i++) {
+        if (layout.count > 2 && i % 5 === 0) toast('正在生成错题图片  '+(i+1)+' / '+layout.count)
+        files.push(await layout.render(i))
+      }
+      if (navigator.maxTouchPoints > 0) {
+        if (canShare(files)) {
+          try {await navigator.share({files}); return}
+          catch { /* Share may require a fresh gesture after encoding. */ }
+        }
+        preview(files)
+      } else {
+        await downloadAll(files)
+        toast(files.length > 1 ? '已生成 '+files.length+' 张图片，正在下载压缩包' : '正在下载错题图片')
+      }
+    } catch {
+      toast('无法生成图片，请缩小筛选范围后重试')
+    } finally {
+      layout?.release()
+      saving = false
+    }
+  }
+
+  // ZIP "store" mode: PNGs are already compressed. One download avoids browser
+  // blocks on repeated downloads. Retain the original blobs to keep memory bounded.
+  async function quizImageZip(files) {
+    const data = [], directory = []
+    const table = Uint32Array.from({ length: 256 }, (_, n) => {
+      for (let bit = 0; bit < 8; bit++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0)
+      return n
+    })
+    let offset = 0
+    for (const file of files) {
+      let crc = 0xffffffff
+      for (const byte of new Uint8Array(await file.arrayBuffer())) crc = table[(crc ^ byte) & 255] ^ (crc >>> 8)
+      const name = new TextEncoder().encode(file.name)
+      const header = new DataView(new ArrayBuffer(30))
+      header.setUint32(0, 0x04034b50, true)
+      header.setUint16(4, 20, true)
+      header.setUint16(6, 0x800, true) // UTF-8 names
+      header.setUint16(12, 33, true) // DOS date 1980-01-01
+      header.setUint32(14, ~crc, true)
+      header.setUint32(18, file.size, true)
+      header.setUint32(22, file.size, true)
+      header.setUint16(26, name.length, true)
+      data.push(header, name, file)
+
+      const entry = new DataView(new ArrayBuffer(46))
+      entry.setUint32(0, 0x02014b50, true)
+      entry.setUint16(4, 20, true)
+      new Uint8Array(entry.buffer, 6).set(new Uint8Array(header.buffer, 4))
+      entry.setUint32(42, offset, true)
+      directory.push(entry, name)
+      offset += header.byteLength + name.length + file.size
+    }
+    const end = new DataView(new ArrayBuffer(22))
+    end.setUint32(0, 0x06054b50, true)
+    end.setUint16(8, files.length, true)
+    end.setUint16(10, files.length, true)
+    end.setUint32(12, directory.reduce((size, part) => size + part.byteLength, 0), true)
+    end.setUint32(16, offset, true)
+    return new Blob([...data, ...directory, end], { type: 'application/zip' })
+  }
+})();
+
+
+;const onHome=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches
+let offlineMode=singleFile?'ok':'pending',offlineTitle=singleFile?'单文件 · 离线可用':'正在准备离线题库'
+function phoneStrip(){
+ const fresh=!Object.keys(rec).length&&!db.history.length&&!db.active
+ const hint=!canSave?'当前浏览器不会保存进度。离开前请导出 HTML 或 JSON。':singleFile?'':fresh?(onHome?'从「文件」里选取以前的 JSON 备份，在这台设备恢复。':'iPhone 用 Safari 分享到主屏幕，从新图标打开后再导入记录。'):''
+ return '<section class="phoneStrip'+(hint?' migrate':'')+'"><div class="phoneRow">'+buttons('aboutPhone','<i class="readyDot '+offlineMode+'"></i><span id="offlineStatus" role="status">'+offlineTitle+'</span>','connection')+
+ '<div class="phoneTools">'+(!onHome&&!singleFile?buttons('aboutPhone','安装说明','install'):'')+
+ (fresh?buttons('import','导入记录','restore'):buttons('backup','保存与导入','install'))+'</div></div>'+
+ (hint?'<div class="installHint">'+hint+'</div>':'')+'</section>'
+}
+function phoneInfo(){
+ let body=singleFile?'<p>题库与答题程序已在这个 HTML 文件内，可直接断网使用。答题会更新浏览器里的进度，不会改写原文件。</p><p>更换设备、浏览器或文件位置前，点「保存与导入」导出带进度的 HTML 或 JSON。含记录的文件请自己保管。</p>':
+ '<p>'+offlineTitle+'。'+(offlineMode==='ok'?'题库与答题页面已缓存，可以开飞行模式重开验证。':'首次安装请保持联网。若未能缓存，可在「导入导出」中另存单文件 HTML。')+'</p>'
+ if(!singleFile&&!onHome)body+='<ol><li>在 Safari 点分享，选择「添加到主屏幕」。若有「作为网页 App 打开」，保持开启。</li><li>从新图标联网打开一次，等待「离线就绪」。</li><li>点「导入记录」，选择 JSON 文件并核对数量。确认后只合并到当前应用。</li></ol>'
+ body+='<p>数据保存在当前浏览器。定期备份，避免移除应用或清理网站数据后丢失记录。</p>'
+ modal(singleFile?'单文件使用说明':'iPhone 离线使用',body+'<div class="actions">'+buttons('close','知道了','sub')+(!singleFile&&offlineMode!=='ok'?buttons('checkOffline','重新检查','primary'):buttons('backup','导入导出','primary'))+'</div>')
+}
+function snapshot(){checkpoint();return {app:key,rec,history:db.history,active:db.active}}
+function backup(){
+ modal('保存与导入','<p>已练 '+uniqueBank.filter(x=>record(x).total).length+' 题，错题 '+uniqueBank.filter(wrong).length+'，收藏 '+uniqueBank.filter(starred).length+'。进度只保存在当前设备。</p>'+
+ '<div class="actions">'+buttons('import','导入 JSON','sub')+buttons('saveJSON','保存 JSON','primary')+'</div>'+
+ buttons('personalHTML','另存 HTML（含本机进度）','primary wide')+
+ '<small>文件含题库、答题记录、收藏、错题及复盘，请勿公开上传。电脑可用浏览器打开，iPhone 需用支持脚本的 HTML 应用。</small>'+
+ '<div class="actions">'+buttons('export','直接下载 JSON','quiet')+buttons('paste','复制或粘贴记录','quiet')+'</div>'+(seed?buttons('seedData','核对并合并文件内的记录','quiet'):''))
+}
+function portableFile(){
+ const total=Object.keys(rec).length+db.history.length+Number(!!db.active)
+ if(!total){toast('当前没有记录，未导出空备份');return}
+ return new File([JSON.stringify(snapshot())],'botany-'+Date.now()+'.json',{type:'application/json'})
+}
+async function sendFile(file,share=true){
+ if(!file)return
+ try{
+  if(share&&navigator.canShare?.({files:[file]})&&navigator.share){
+   await navigator.share({files:[file]});return
+  }
+ }catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function download(){sendFile(portableFile(),false)}
+function privateHTML(){
+ const payload=JSON.stringify(snapshot()).replaceAll('<','\\u003c')
+ const copy=document.implementation.createHTMLDocument()
+ copy.documentElement.innerHTML=shell
+ copy.querySelector('#seed').textContent=payload
+ copy.querySelector('#kind').content='file'
+ copy.querySelectorAll('link').forEach(link=>link.remove())
+ copy.querySelector('title').textContent='拾穗 · 植物学单文件版'
+ const policy=copy.querySelector('meta[http-equiv="Content-Security-Policy"]')
+ if(policy)policy.content=policy.content.replace("connect-src 'self'","connect-src 'none'")
+ const body='<!doctype html>\n<html lang="zh-CN">'+copy.documentElement.innerHTML+'</html>'
+ sendFile(new File([body],'botany-'+Date.now()+'.html',{type:'text/html;charset=utf-8'}))
+}
+function pasteBox(){
+ modal('复制或粘贴记录','<p>下面是本机备份，可长按复制。也可替换为其他设备导出的完整 JSON，再核对后合并。</p><textarea id="textBackup" spellcheck="false" aria-label="JSON 记录"></textarea><p id="pasteInfo" role="status"></p><div class="actions">'+buttons('copyJSON','复制记录','sub')+buttons('fromText','核对导入','primary')+'</div>')
+ $('#textBackup').value=JSON.stringify(snapshot())
+}
+async function useText(act){
+ const input=$('#textBackup'),msg=$('#pasteInfo')
+ if(act==='copyJSON'){
+  try{await navigator.clipboard.writeText(input.value);msg.textContent='已复制。'}catch{input.focus();input.select();msg.textContent='请长按选中文字复制。'}
+ }else{
+  try{if(input.value.length>5e6)throw Error();previewImport(parseBackup(JSON.parse(input.value)))}catch{msg.textContent='没有读到有效的植物学 JSON 记录，本机进度未改动。'}
+ }
+}
+
+function phoneStatus(label,state){
+ offlineTitle=label;offlineMode=state
+ const s=$('#offlineStatus')
+ if(s){s.textContent=label;s.previousElementSibling.className='readyDot '+state}
+}
+async function checkOffline(){
+ if(!navigator.serviceWorker||!window.isSecureContext||!('caches' in window))return phoneStatus('未启用离线缓存','bad')
+ phoneStatus('正在检查离线题库','pending')
+ let timer
+ try{
+  const setup=async()=>{
+   const url=new URL('./',document.baseURI)
+   const r=await navigator.serviceWorker.register('sw.js',{scope:'./'})
+   if(r.scope!==url.href)throw Error('scope')
+   const ready=await navigator.serviceWorker.ready
+   if(ready.scope!==r.scope)throw Error('scope')
+   if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}))
+   if(navigator.serviceWorker.controller?.scriptURL!==new URL('sw.js',url).href)throw Error('controller')
+   const response=await fetch(new URL('./offline-check',url),{cache:'no-store'})
+   if(!response.ok||(await response.text())!=='botany-phone-ok')throw Error('offline')
+  }
+  await Promise.race([setup(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),16000)})])
+  phoneStatus('离线就绪','ok')
+ }catch{phoneStatus('离线未就绪 · 重试','bad')}
+ finally{clearTimeout(timer)}
+}
+
+;home()
+document.getElementById('launch').remove()
+if(!singleFile)checkOffline()
+</script></body></html>
